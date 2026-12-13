@@ -3,5 +3,11 @@
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./site"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "garden.yuhaodou307.cv",
+      "custom_domain": true
+    }
+  ]
 }
