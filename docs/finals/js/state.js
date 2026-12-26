@@ -7,6 +7,7 @@
 
   const VERSION = 1;
   const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const SLOT_NAMES = ["morning", "afternoon", "evening"];
   const SAFE_URL_RE = /^https?:\/\//i;
 
   function isSafeAction(action) {
@@ -48,6 +49,10 @@
     return JSON.stringify(value);
   }
 
+  function nowIso() {
+    return new Date().toISOString();
+  }
+
   function blankState() {
     return {
       version: VERSION,
@@ -59,13 +64,33 @@
       focusMinutes: {},
       focusMinutesByDay: {},
       reflections: {},
-      updatedAt: new Date().toISOString(),
+      taskOrderByDate: {},
+      slotOverrides: {},
+      updatedAt: nowIso(),
     };
   }
 
   function normalizeState(input) {
     const base = blankState();
     const value = input && typeof input === "object" ? input : {};
+    const taskOrderByDate = {};
+    for (const [date, record] of Object.entries(value.taskOrderByDate || {})) {
+      if (record && typeof record === "object" && Array.isArray(record.order)) {
+        taskOrderByDate[date] = {
+          order: record.order.map(String),
+          updatedAt: String(record.updatedAt || value.updatedAt || base.updatedAt),
+        };
+      }
+    }
+    const slotOverrides = {};
+    for (const [taskId, record] of Object.entries(value.slotOverrides || {})) {
+      if (record && typeof record === "object" && SLOT_NAMES.includes(record.slot)) {
+        slotOverrides[taskId] = {
+          slot: record.slot,
+          updatedAt: String(record.updatedAt || value.updatedAt || base.updatedAt),
+        };
+      }
+    }
     return {
       ...base,
       ...clone(value),
@@ -78,6 +103,8 @@
       focusMinutes: { ...(value.focusMinutes || {}) },
       focusMinutesByDay: { ...(value.focusMinutesByDay || {}) },
       reflections: { ...(value.reflections || {}) },
+      taskOrderByDate,
+      slotOverrides,
       updatedAt: value.updatedAt || base.updatedAt,
     };
   }
@@ -96,11 +123,36 @@
     }
     if (input.backlog != null && !Array.isArray(input.backlog)) throw new Error("backlog 字段格式无效");
     if (input.customTasks != null && !Array.isArray(input.customTasks)) throw new Error("customTasks 字段格式无效");
+    if (input.taskOrderByDate != null && (typeof input.taskOrderByDate !== "object" || Array.isArray(input.taskOrderByDate))) {
+      throw new Error("taskOrderByDate 字段格式无效");
+    }
+    if (input.slotOverrides != null && (typeof input.slotOverrides !== "object" || Array.isArray(input.slotOverrides))) {
+      throw new Error("slotOverrides 字段格式无效");
+    }
+    for (const [date, record] of Object.entries(input.taskOrderByDate || {})) {
+      if (!DAY_RE.test(date) || !record || typeof record !== "object" || !Array.isArray(record.order)) {
+        throw new Error("taskOrderByDate 记录格式无效");
+      }
+      if (record.order.some((id) => typeof id !== "string" || !id)) {
+        throw new Error("taskOrderByDate.order 必须是非空任务 id");
+      }
+      if (record.updatedAt != null && typeof record.updatedAt !== "string") {
+        throw new Error("taskOrderByDate.updatedAt 格式无效");
+      }
+    }
+    for (const [taskId, record] of Object.entries(input.slotOverrides || {})) {
+      if (!taskId || !record || typeof record !== "object" || !SLOT_NAMES.includes(record.slot)) {
+        throw new Error("slotOverrides 记录包含非法 slot");
+      }
+      if (record.updatedAt != null && typeof record.updatedAt !== "string") {
+        throw new Error("slotOverrides.updatedAt 格式无效");
+      }
+    }
     for (const task of input.customTasks || []) {
       if (!task || typeof task !== "object" || !task.id || !DAY_RE.test(task.date || "")) {
         throw new Error("自定义任务缺少有效 id 或 date");
       }
-      if (!task.title || !["morning", "afternoon", "evening"].includes(task.slot)) {
+      if (!task.title || !["morning", "afternoon", "evening", "flex"].includes(task.slot)) {
         throw new Error("自定义任务缺少有效标题或时段");
       }
       if (task.actions != null) {
@@ -135,42 +187,70 @@
     return records;
   }
 
+  function naturalTaskSort(a, b) {
+    const slotOrder = { morning: 1, afternoon: 2, evening: 3, flex: 4 };
+    return (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9)
+      || String(a.time || "").localeCompare(String(b.time || ""))
+      || String(a.id).localeCompare(String(b.id));
+  }
+
+  function applyTaskOrder(tasks, state, date) {
+    const record = state.taskOrderByDate[date];
+    if (!record || !Array.isArray(record.order)) return tasks.sort(naturalTaskSort);
+    const byId = new Map(tasks.map((task) => [task.id, task]));
+    const ordered = [];
+    for (const id of record.order) {
+      const task = byId.get(id);
+      if (task) {
+        ordered.push(task);
+        byId.delete(id);
+      }
+    }
+    return ordered.concat([...byId.values()].sort(naturalTaskSort));
+  }
+
   function getTasksForDate(schedule, stateInput, date) {
     const state = normalizeState(stateInput);
     const index = indexSchedule(schedule);
     const records = allTaskRecords(schedule, state);
     const result = [];
-    for (const task of Object.values(index.byId)) {
-      if (task.date === date && !state.postponed[task.id] && !state.backlog.some((item) => item.id === task.id)) {
-        result.push({ ...clone(task), completed: Boolean(state.completed[task.id]) });
+    const backlogIds = new Set(state.backlog.map((item) => item.id));
+    const addEffective = (task, effectiveDate, postponedFrom) => {
+      if (!task || task.date !== effectiveDate || state.deletedCustom[task.id] || state.postponed[task.id] !== undefined || backlogIds.has(task.id)) {
+        return;
       }
+      const override = state.slotOverrides[task.id];
+      result.push({
+        ...clone(task),
+        date,
+        slot: override?.slot || task.slot,
+        postponedFrom,
+        postponed: Boolean(postponedFrom && postponedFrom !== date),
+        completed: Boolean(state.completed[task.id]),
+      });
+    };
+    for (const task of Object.values(index.byId)) {
+      if (task.date === date && !state.postponed[task.id]) addEffective(task, date);
     }
     for (const task of state.customTasks || []) {
-      if (
-        !state.deletedCustom[task.id] &&
-        task.date === date &&
-        !state.postponed[task.id] &&
-        !state.backlog.some((item) => item.id === task.id)
-      ) {
-        result.push({ ...clone(task), custom: true, completed: Boolean(state.completed[task.id]) });
+      if (!state.deletedCustom[task.id] && task.date === date && !state.postponed[task.id]) {
+        addEffective({ ...clone(task), custom: true }, date);
       }
     }
     for (const [taskId, targetDate] of Object.entries(state.postponed)) {
-      if (targetDate === date && records[taskId] && !state.backlog.some((item) => item.id === taskId)) {
-        const isActuallyPostponed = targetDate !== records[taskId].date;
-        result.push({
-          ...clone(records[taskId]),
-          date,
-          postponedFrom: isActuallyPostponed ? records[taskId].date : undefined,
-          postponed: isActuallyPostponed,
-          completed: Boolean(state.completed[taskId]),
-        });
-      }
+      if (targetDate !== date || !records[taskId] || backlogIds.has(taskId)) continue;
+      const source = records[taskId];
+      const override = state.slotOverrides[taskId];
+      result.push({
+        ...clone(source),
+        date,
+        slot: override?.slot || source.slot,
+        postponedFrom: source.date,
+        postponed: source.date !== date,
+        completed: Boolean(state.completed[taskId]),
+      });
     }
-    return result.sort((a, b) => {
-      const slotOrder = { morning: 1, afternoon: 2, evening: 3, flex: 4 };
-      return (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9) || String(a.time || "").localeCompare(String(b.time || ""));
-    });
+    return applyTaskOrder(result, state, date);
   }
 
   function getBacklog(schedule, stateInput) {
@@ -184,7 +264,7 @@
   function mutate(stateInput, fn) {
     const state = normalizeState(stateInput);
     fn(state);
-    state.updatedAt = new Date().toISOString();
+    state.updatedAt = nowIso();
     return state;
   }
 
@@ -285,12 +365,56 @@
 
   function saveReflection(state, date, text) {
     return mutate(state, (next) => {
-      next.reflections[date] = { text: String(text || ""), updatedAt: new Date().toISOString() };
+      next.reflections[date] = { text: String(text || ""), updatedAt: nowIso() };
     });
   }
 
-  function mergeMap(left, right, preferRight = false) {
-    return { ...(left || {}), ...(right || {}) };
+  function reorderTask(state, schedule, date, taskId, targetSlot, targetTaskId, position) {
+    if (!SLOT_NAMES.includes(targetSlot)) throw new Error("目标时段无效");
+    if (!["before", "after", "end"].includes(position)) throw new Error("排序位置无效");
+    const normalized = normalizeState(state);
+    const preview = getTasksForDate(schedule, normalized, date);
+    const existing = preview.find((item) => item.id === taskId);
+    if (!existing) throw new Error("找不到待移动任务");
+    if (targetTaskId === taskId && existing.slot === targetSlot) return normalized;
+    return mutate(normalized, (next) => {
+      const current = getTasksForDate(schedule, next, date);
+      const task = current.find((item) => item.id === taskId);
+      if (!task) throw new Error("找不到待移动任务");
+      if (targetTaskId && !current.some((item) => item.id === targetTaskId)) throw new Error("找不到目标任务");
+      const baseRecord = allTaskRecords(schedule, next)[taskId];
+      const baseSlot = baseRecord ? baseRecord.slot : task.slot;
+      const moved = { ...task, slot: targetSlot };
+      const without = current.filter((item) => item.id !== taskId);
+      const targetIndex = targetTaskId && targetTaskId !== taskId ? without.findIndex((item) => item.id === targetTaskId) : -1;
+      let insertAt = without.length;
+      if (position === "before" && targetIndex >= 0) insertAt = targetIndex;
+      if (position === "after" && targetIndex >= 0) insertAt = targetIndex + 1;
+      if (position === "end" || targetIndex < 0) {
+        const sameSlotIndexes = without
+          .map((item, index) => (item.slot === targetSlot ? index : -1))
+          .filter((index) => index >= 0);
+        insertAt = sameSlotIndexes.length ? sameSlotIndexes.at(-1) + 1 : without.length;
+      }
+      without.splice(Math.max(0, Math.min(insertAt, without.length)), 0, moved);
+      const timestamp = nowIso();
+      if (baseSlot === targetSlot) delete next.slotOverrides[taskId];
+      else next.slotOverrides[taskId] = { slot: targetSlot, updatedAt: timestamp };
+      next.taskOrderByDate[date] = { order: without.map((item) => item.id), updatedAt: timestamp };
+    });
+  }
+
+  function mergeTimestampedMap(left, right) {
+    const result = { ...(left || {}) };
+    for (const [key, candidate] of Object.entries(right || {})) {
+      const current = result[key];
+      const candidateAt = String(candidate?.updatedAt || "");
+      const currentAt = String(current?.updatedAt || "");
+      if (!current || candidateAt > currentAt || (candidateAt === currentAt && stableStringify(candidate) > stableStringify(current))) {
+        result[key] = clone(candidate);
+      }
+    }
+    return result;
   }
 
   function mergeStates(leftInput, rightInput) {
@@ -314,13 +438,22 @@
       }
     }
     const customById = new Map();
-    for (const task of [...left.customTasks, ...right.customTasks]) customById.set(task.id, task);
+    for (const task of [...left.customTasks, ...right.customTasks]) {
+      const current = customById.get(task.id);
+      if (!current || stableStringify(task) >= stableStringify(current)) customById.set(task.id, task);
+    }
     const backlogById = new Map();
-    for (const item of [...left.backlog, ...right.backlog]) backlogById.set(item.id, item);
+    for (const item of [...left.backlog, ...right.backlog]) {
+      const current = backlogById.get(item.id);
+      if (!current || stableStringify(item) >= stableStringify(current)) backlogById.set(item.id, item);
+    }
     const reflections = { ...left.reflections };
     for (const [date, value] of Object.entries(right.reflections)) {
       const current = reflections[date];
-      if (!current || String(value?.updatedAt || "") >= String(current?.updatedAt || "")) reflections[date] = value;
+      if (!current || String(value?.updatedAt || "") > String(current?.updatedAt || "")
+        || (String(value?.updatedAt || "") === String(current?.updatedAt || "") && stableStringify(value) > stableStringify(current))) {
+        reflections[date] = value;
+      }
     }
     return {
       version: VERSION,
@@ -328,11 +461,13 @@
       postponed,
       backlog: [...backlogById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
       customTasks: [...customById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
-      deletedCustom: mergeMap(left.deletedCustom, right.deletedCustom),
+      deletedCustom: { ...left.deletedCustom, ...right.deletedCustom },
       focusMinutes,
       focusMinutesByDay,
       reflections,
-      updatedAt: [left.updatedAt, right.updatedAt].sort().at(-1) || new Date().toISOString(),
+      taskOrderByDate: mergeTimestampedMap(left.taskOrderByDate, right.taskOrderByDate),
+      slotOverrides: mergeTimestampedMap(left.slotOverrides, right.slotOverrides),
+      updatedAt: [left.updatedAt, right.updatedAt].sort().at(-1) || nowIso(),
     };
   }
 
@@ -354,7 +489,13 @@
     const tasks = getTasksForDate(schedule, state, date);
     const total = tasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
     const done = tasks.filter((task) => task.completed).reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
-    return { tasks, doneCount: tasks.filter((task) => task.completed).length, totalCount: tasks.length, doneHours: done, totalHours: total };
+    return {
+      tasks,
+      doneCount: tasks.filter((task) => task.completed).length,
+      totalCount: tasks.length,
+      doneHours: done,
+      totalHours: total,
+    };
   }
 
   return {
@@ -376,6 +517,7 @@
     deleteCustomTask,
     logFocus,
     saveReflection,
+    reorderTask,
     mergeStates,
     exportState,
     importState,

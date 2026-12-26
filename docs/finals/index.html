@@ -3,97 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23faf9f5' font-size='16' font-weight='700' font-family='sans-serif'%3E%E5%86%B2%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c3aed'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='16' font-weight='700' font-family='sans-serif'%3E冲%3C/text%3E%3C/svg%3E">
   <title>期末冲刺总控台 · 2026–2027 秋冬</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">跳到主内容</a>
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-mark">冲</span>
-        <div><strong>期末冲刺</strong><small>12/27 – 01/15</small></div>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button rail-toggle" id="sidebarToggle" type="button" aria-label="折叠桌面侧栏" aria-expanded="true">◧</button>
+        <button class="icon-button mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="打开移动端侧栏">☰</button>
+        <a class="brand" href="#today" data-view-link="today">
+          <span class="brand-mark">冲</span>
+          <span><strong>期末冲刺</strong><small>12/27 – 01/15</small></span>
+        </a>
       </div>
-      <nav class="side-nav" aria-label="主导航">
-        <a href="#today" data-view-link="today">今日执行</a>
-        <a href="#overview" data-view-link="overview">20天全景</a>
-        <a href="#subjects" data-view-link="subjects">六科弹药库</a>
-        <a href="#sync" data-view-link="sync">同步与日历</a>
-      </nav>
-      <div class="sidebar-foot">
-        <div id="companionPill" class="companion-pill"><i class="status-dot"></i><span>检测本机…</span></div>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗主题">◐ <span>明暗</span></button>
+      <div class="topbar-right">
+        <div id="companionPill" class="companion-pill topbar-pill"><i class="status-dot"></i><span>检测本机…</span></div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗主题">◐</button>
       </div>
-    </aside>
-
-    <header class="mobile-header">
-      <div class="brand"><span class="brand-mark">冲</span><strong>期末冲刺</strong></div>
-      <button class="icon-button" id="mobileThemeToggle" type="button" aria-label="切换明暗主题">◐</button>
     </header>
 
-    <main class="main-content">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-mobile-head">
+          <strong>冲刺导航</strong>
+          <button class="icon-button" id="closeMobileMenu" type="button" aria-label="关闭侧栏">×</button>
+        </div>
+        <nav class="side-nav" aria-label="主导航">
+          <section class="nav-group">
+            <h2>视图</h2>
+            <a href="#today" data-view-link="today"><span class="nav-icon">⌂</span><span class="label">今日执行</span><span class="nav-count" id="todayNavCount">0/0</span></a>
+            <a href="#overview" data-view-link="overview"><span class="nav-icon">▦</span><span class="label">20天全景</span><span class="nav-count" id="rangeNavCount">0/0</span></a>
+            <a href="#subjects" data-view-link="subjects"><span class="nav-icon">◈</span><span class="label">六科弹药库</span></a>
+            <a href="#sync" data-view-link="sync"><span class="nav-icon">⇄</span><span class="label">同步与日历</span></a>
+          </section>
+          <section class="nav-group">
+            <h2>全局冲刺</h2>
+            <div class="nav-summary">
+              <div class="nav-summary-row"><span>任务完成</span><strong id="globalTaskProgress">0/0</strong></div>
+              <div class="nav-mini-bar"><i id="globalTaskBar"></i></div>
+              <div class="nav-summary-row"><span>净工时</span><strong id="globalHourProgress">0.0/0.0h</strong></div>
+              <div class="nav-mini-bar nav-mini-bar-purple"><i id="globalHourBar"></i></div>
+            </div>
+            <button class="nav-link-button backlog-link" id="backlogShortcut" type="button"><span class="nav-icon">⇄</span><span class="label">机动池</span><span class="nav-count" id="backlogCount">0</span></button>
+          </section>
+          <section class="nav-group">
+            <h2>近期统考</h2>
+            <div id="examNavList" class="exam-nav-list"></div>
+          </section>
+          <section class="nav-group">
+            <h2>科目直达</h2>
+            <div id="subjectNavList" class="subject-nav-list"></div>
+          </section>
+        </nav>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <main class="main-content" id="mainContent">
       <div id="notice" class="toast-region" aria-live="polite"></div>
 
       <section id="view-today" class="view" data-view="today">
         <div class="page-head">
           <div>
+            <div class="eyebrow">20 天冲刺 · 2026–2027 秋冬</div>
             <h1>今日执行</h1>
             <p id="todaySubtitle" class="muted"></p>
           </div>
           <div class="head-actions">
             <button class="secondary" id="previewDailyPlan" type="button" hidden>当日详规</button>
-            <button class="secondary" id="openDailyPlan" type="button" hidden>打开MD</button>
-            <button class="secondary" id="jumpToday" type="button">当前日</button>
+            <button class="secondary" id="openDailyPlan" type="button" hidden>打开 MD</button>
           </div>
         </div>
-        <div class="date-switcher">
-          <button class="round-button" id="prevDay" type="button" aria-label="前一天">‹</button>
-          <div class="date-center"><strong id="selectedDateLabel"></strong><span id="selectedWeekday" class="muted"></span></div>
-          <button class="round-button" id="nextDay" type="button" aria-label="后一天">›</button>
-        </div>
-        <div id="dayPills" class="day-pills" aria-label="20天日期切换"></div>
+        <section class="calendar-card card">
+          <div class="calendar-head">
+            <div><strong id="calendarTitle">冲刺日历</strong><span class="muted">按周查看 20 天排程</span></div>
+            <div class="head-actions">
+              <button class="round-button" id="prevDay" type="button" aria-label="前一天">‹</button>
+              <button class="secondary small" id="jumpToday" type="button">当前日</button>
+              <button class="round-button" id="nextDay" type="button" aria-label="后一天">›</button>
+              <button class="secondary small" id="calendarToggle" type="button" aria-expanded="true">收起日历</button>
+            </div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid" aria-label="20天纵向日历"></div>
+        </section>
         <div id="todayContent"></div>
       </section>
 
       <section id="view-overview" class="view" data-view="overview" hidden>
         <div class="page-head">
-          <h1>20天全景</h1>
+          <div><div class="eyebrow">全期排程</div><h1>20天全景</h1></div>
           <div class="head-actions">
             <button class="secondary" id="previewMasterPlan" type="button" hidden>速览总规划</button>
-            <button class="secondary" id="openMasterPlan" type="button" hidden>打开MD</button>
+            <button class="secondary" id="openMasterPlan" type="button" hidden>打开 MD</button>
           </div>
         </div>
         <div id="examGrid" class="exam-grid"></div>
-        <div class="section-head">
-          <h2>关键节点</h2>
-          <div id="milestoneFilters" class="filter-pills"></div>
-        </div>
+        <div class="section-head"><h2>关键节点</h2><div id="milestoneFilters" class="filter-pills"></div></div>
         <div id="milestoneList" class="milestone-list"></div>
-        <div class="section-head">
-          <h2>逐日排程</h2>
-          <div id="overviewSubjectFilter" class="filter-pills"></div>
-        </div>
+        <div class="section-head"><h2>逐日排程</h2><div id="overviewSubjectFilter" class="filter-pills"></div></div>
         <div id="scheduleTable" class="table-wrap"></div>
       </section>
 
       <section id="view-subjects" class="view" data-view="subjects" hidden>
-        <div class="page-head"><h1>六科弹药库</h1></div>
+        <div class="page-head"><div><div class="eyebrow">资料、题库与视频</div><h1>六科弹药库</h1></div></div>
         <div id="subjectTabs" class="subject-tabs"></div>
         <div id="subjectContent"></div>
       </section>
 
       <section id="view-sync" class="view" data-view="sync" hidden>
-        <div class="page-head"><h1>同步与日历</h1></div>
+        <div class="page-head"><div><div class="eyebrow">连接与备份</div><h1>同步与日历</h1></div></div>
         <div id="syncContent"></div>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="移动端主导航">
-      <a href="#today" data-view-link="today">今日</a>
-      <a href="#overview" data-view-link="overview">全景</a>
-      <a href="#subjects" data-view-link="subjects">弹药库</a>
-      <a href="#sync" data-view-link="sync">同步</a>
+      <a href="#today" data-view-link="today"><span>⌂</span>今日</a>
+      <a href="#overview" data-view-link="overview"><span>▦</span>全景</a>
+      <a href="#subjects" data-view-link="subjects"><span>◈</span>弹药库</a>
+      <a href="#sync" data-view-link="sync"><span>⇄</span>同步</a>
     </nav>
   </div>
 
