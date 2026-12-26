@@ -33,6 +33,7 @@ copyright: Copyright © 2026~2026 Lumner All Rights Reserved
 # 导航栏配置（地址要和你的文件名对应）
 nav:
   - 首页: index.md
+  - 期末冲刺: https://garden.yuhaodou307.cv/finals/
   - 分类A:
     - 文章1: A/A1.md
     - 文章2: A/A2.md
