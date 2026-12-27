@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27 23:57",
+  "generatedAt": "2026-12-28 00:44",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -307,8 +307,8 @@
       "campus": "玉泉校区",
       "format": "全英闭卷（80单选+20大题；无A4、禁计算器；平50%+末50%）",
       "redlines": [
-        "预计高艺命题：不考实验代码/CLI，首部图卷面提供",
-        "新增：SDN（控制/数据分离、OpenFlow）；回考：STP 三步选举 & 自适应树",
+        "预计高艺命题：不考实验代码/CLI，首部图卷面提供；Obsidian 7 章与 cn-exercises 995 题已精简超纲并内置 35 条 26-27 口径提醒",
+        "新增：SDN（控制/数据分离、OpenFlow，Ch4 题库已补 10 题）；回考：STP 三步选举 & 自适应树",
         "不考：5.6拥塞/5.7 QoS/5.8三层交换(仅VPN)、Reno +3 MSS、BBR、QUIC/RTP、加密底层",
         "五大陷阱：Nyquist/Shannon 取小(先转dB)、Reno 超时、Jacobson α×旧SRTT、未满窗不+1、IP 1B/4B/8B + 先签名后加密",
         "12-29 追看高艺 87042 L16（SDN + 总复习）"
@@ -330,7 +330,7 @@
       ],
       "weapons": [
         {
-          "label": "CN 练习站 (879全英题)",
+          "label": "CN 练习站 (995全英题·已滤超纲)",
           "kind": "exercise",
           "url": "https://dou307.github.io/cn-exercises/"
         },
@@ -338,6 +338,21 @@
           "label": "LKJ 核心英文百题 (直达)",
           "kind": "exercise",
           "url": "https://dou307.github.io/cn-exercises/#/zju/lkj100"
+        },
+        {
+          "label": "韩劲松 26-27 本班作业 (51题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/cn-exercises/#/zju/hjs-hw"
+        },
+        {
+          "label": "浙大历年期末真题库 (57题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+        },
+        {
+          "label": "智云实拍陷阱题 (7题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/cn-exercises/#/zju/zju-extra"
         },
         {
           "label": "40题浙大英文仿真模考",
@@ -1647,7 +1662,7 @@
           "time": "08:00-12:00",
           "hours": 4.0,
           "title": "CN Ch4 网络层（跳过 5.6/5.7/5.8）",
-          "detail": "精读 Ch4：CIDR/VLSM、最长前缀、IPv4 1B/4B/8B 分片、NAT、ICMP、RIP/OSPF/BGP 热土豆、RPF、IPv6；刷通 Ch4。",
+          "detail": "精读已精简定稿 Obsidian Ch4：CIDR/VLSM、最长前缀、IPv4 1B/4B/8B 分片、NAT、ICMP、RIP/OSPF/BGP 热土豆、RPF、IPv6 与 SDN；刷通 Ch4（含新增 SDN 10 题）。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -1658,7 +1673,7 @@
               "previewable": true
             },
             {
-              "label": "CN Ch4 刷题",
+              "label": "CN Ch4 刷题 (含SDN)",
               "kind": "exercise",
               "url": "https://dou307.github.io/cn-exercises/#/ch/4"
             }
@@ -3457,11 +3472,21 @@
           "slot": "morning",
           "time": "08:00-12:00",
           "hours": 4.0,
-          "title": "CN 平行班作业小测全清（114 题 + hw1-6）",
-          "detail": "刷 xht-quiz(20) + xht-hw(70) + lkj-hw(24，含 7 连十六进制抓包)；过韩劲松 hw1-6 53 题。",
+          "title": "CN 平行班与本班作业小测全清（172 题）",
+          "detail": "在线全清 xht-quiz(20) + xht-hw(70) + lkj-hw(24，含 7 连十六进制抓包) + 韩劲松 26-27 本班 HW1-6(51) + 智云陷阱题(7)。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "韩劲松 HW1-6 (51)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju/hjs-hw"
+            },
+            {
+              "label": "智云陷阱题 (7)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-extra"
+            },
             {
               "label": "许海涛小测 (20)",
               "kind": "exercise",
@@ -4364,10 +4389,20 @@
           "time": "18:30-23:25",
           "hours": 4.8,
           "title": "CN 决战启动：25-26 & 24-25 回忆卷 + 五大陷阱",
-          "detail": "无计算器限时刷两套计院回忆卷；复盘五大低分率陷阱与 STP/自适应树/海明距离。",
+          "detail": "无计算器限时刷两套计院回忆卷 + 在线刷浙大历年期末真题(57)与智云陷阱题(7)；复盘五大低分率陷阱与 STP/自适应树/海明距离。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "浙大历年期末真题 (57)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+            },
+            {
+              "label": "智云陷阱题 (7)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-extra"
+            },
             {
               "label": "25-26 计院回忆卷",
               "kind": "local",
@@ -4450,10 +4485,15 @@
           "time": "08:00-12:00",
           "hours": 4.0,
           "title": "CN 历年真题 (23-24/21-22/18-19A) + 两套 40 题仿真",
-          "detail": "刷三套大题；在 cn-exercises 跑两套 40 题英文仿真（目标 ≥90%）。",
+          "detail": "刷三套大题与在线浙大历年期末真题(57)；在 cn-exercises 跑两套 40 题英文仿真（目标 ≥90%）。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "浙大历年期末真题 (57)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+            },
             {
               "label": "历年回忆卷导航",
               "kind": "local",
