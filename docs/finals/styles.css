@@ -245,32 +245,52 @@ h3 { font-size: 14px; }
 .chip-ico { flex: 0 0 auto; opacity: .85; }
 .redlines-box { margin-top: 8px; font-size: 12px; color: var(--text-dim); }
 .redlines-box summary { cursor: pointer; font-weight: 650; color: var(--text); }
-.timer-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 15px; align-items: center; padding: 15px 17px; }
+.timer-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 13px 15px; align-items: center; padding: 15px 17px; }
 .timer-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.timer-head-right { display: flex; align-items: center; gap: 6px; }
 .timer-title { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 750; }
 .timer-status { padding: 3px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-dim); font-size: 10px; font-weight: 700; }
 .timer-status.running { color: var(--ok); background: var(--ok-soft); }
 .timer-status.paused { color: var(--warn); background: var(--warn-soft); }
-.timer-today { color: var(--text-dim); font: 11px var(--mono); }
+.timer-status.break { color: var(--cyan); background: var(--cyan-soft); }
+.timer-today { color: var(--text-dim); font: 11px var(--mono); white-space: nowrap; }
+.timer-sound {
+  width: 24px; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface-2); color: var(--text-dim); font-size: 11px; line-height: 1;
+  display: inline-grid; place-items: center;
+}
+.timer-sound.is-muted { opacity: .55; }
 .timer-ring { position: relative; width: 96px; height: 96px; }
 .timer-ring svg { width: 96px; height: 96px; transform: rotate(-90deg); }
 .timer-ring-track, .timer-ring-fill { fill: none; stroke-width: 7; }
 .timer-ring-track { stroke: var(--surface-3); }
 .timer-ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
 .timer-ring.running .timer-ring-fill { stroke: var(--ok); }
-.timer-ring-center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; }
+.timer-ring.is-break .timer-ring-fill { stroke: var(--cyan); }
+.timer-ring-center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; padding: 0 8px; }
 .timer-clock { display: block; font: 700 18px/1.1 var(--mono); letter-spacing: -.04em; }
-.timer-mode { display: block; margin-top: 3px; color: var(--text-faint); font-size: 9px; }
-.timer-controls { display: grid; gap: 8px; min-width: 0; }
-.timer-task-select { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: 11px; }
-.timer-presets { display: flex; gap: 5px; }
-.timer-presets button { flex: 1; padding: 5px 4px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--text-dim); font: 700 10px var(--mono); }
-.timer-presets button.active { border-color: var(--accent-ring); background: var(--accent-soft); color: var(--accent); }
+.timer-clock.is-long { font-size: 14.5px; letter-spacing: -.03em; }
+.timer-mode { display: block; margin-top: 3px; color: var(--text-faint); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 74px; }
+.timer-controls { display: grid; gap: 7px; min-width: 0; }
+.timer-task-select { width: 100%; min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: 11px; }
+.timer-presets, .timer-tools { display: flex; gap: 5px; }
+.timer-presets button, .timer-tools button {
+  flex: 1; min-width: 0; padding: 5px 4px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface-2); color: var(--text-dim); font: 700 10px/1.2 var(--mono); white-space: nowrap;
+}
+.timer-presets button.timer-task-dur { flex: 1.45; font-family: var(--sans); }
+.timer-presets button.active, .timer-tools button.active { border-color: var(--accent-ring); background: var(--accent-soft); color: var(--accent); }
+.timer-tools button.is-break.active { border-color: color-mix(in srgb, var(--cyan) 35%, transparent); background: var(--cyan-soft); color: var(--cyan); }
+.timer-tools button:hover:not(:disabled), .timer-presets button:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text); }
+.timer-custom-row { display: flex; gap: 5px; align-items: center; }
+.timer-custom-row input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--text); font: 600 11px var(--mono); }
+.timer-custom-row button { flex: 0 0 auto; padding: 5px 10px; border: 1px solid var(--accent-ring); border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 700; }
 .timer-actions { display: flex; gap: 6px; }
-.timer-actions button { flex: 1; padding: 8px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+.timer-actions button { flex: 1; min-width: 0; padding: 8px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .timer-actions .timer-main { border: 1px solid var(--cyan-btn); background: var(--cyan-btn); color: #fff; }
 .timer-actions .timer-main.running { border-color: var(--warn); background: var(--warn); color: #fff; }
-.timer-actions .timer-reset { flex: 0 0 auto; border: 1px solid var(--border); background: transparent; color: var(--text-dim); }
+.timer-actions .timer-finish { flex: 0 0 auto; border: 1px solid rgba(22, 163, 74, .32); background: var(--ok-soft); color: var(--ok); padding: 8px 9px; }
+.timer-actions .timer-reset { flex: 0 0 auto; border: 1px solid var(--border); background: transparent; color: var(--text-dim); padding: 8px 9px; }
 .alert { margin-bottom: 14px; padding: 11px 14px; border-left: 3px solid var(--warn); background: var(--warn-soft); font-size: 12px; }
 .slots { display: grid; gap: 12px; }
 .slot { padding: 14px 16px; box-shadow: none; }

@@ -485,6 +485,40 @@
     return validateState(parsed);
   }
 
+  function parseTimeSpanMinutes(timeText) {
+    const match = String(timeText || "").trim().match(/^(\d{1,2}):(\d{2})\s*[-–—~]\s*(\d{1,2}):(\d{2})$/);
+    if (!match) return 0;
+    const start = Number(match[1]) * 60 + Number(match[2]);
+    const end = Number(match[3]) * 60 + Number(match[4]);
+    const diff = end - start;
+    return diff > 0 ? Math.max(1, Math.min(480, diff)) : 0;
+  }
+
+  function taskDurationMinutes(task, fallback = 25) {
+    const hours = Number(task?.hours);
+    if (Number.isFinite(hours) && hours > 0) {
+      return Math.max(1, Math.min(480, Math.round(hours * 60)));
+    }
+    const span = parseTimeSpanMinutes(task?.time);
+    if (span > 0) return span;
+    const fb = Number(fallback);
+    return Number.isFinite(fb) && fb > 0 ? Math.max(1, Math.min(480, Math.round(fb))) : 25;
+  }
+
+  function formatClock(seconds) {
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
+    const pad = (value) => String(value).padStart(2, "0");
+    if (total >= 3600) {
+      const hours = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      return `${hours}:${pad(mins)}:${pad(secs)}`;
+    }
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${pad(mins)}:${pad(secs)}`;
+  }
+
   function progressForDay(schedule, state, date) {
     const tasks = getTasksForDate(schedule, state, date);
     const total = tasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
@@ -523,5 +557,8 @@
     importState,
     progressForDay,
     isoToday,
+    parseTimeSpanMinutes,
+    taskDurationMinutes,
+    formatClock,
   };
 });
