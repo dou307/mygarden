@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 04:07",
+  "generatedAt": "2026-12-28 04:35",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -497,7 +497,7 @@
           "url": "https://dou307.github.io/toc-exercises/"
         },
         {
-          "label": "TOC 真题客观题库 (107题)",
+          "label": "TOC 真题客观题库 (107全英题)",
           "kind": "exercise",
           "url": "https://dou307.github.io/toc-exercises/#/bank"
         },
@@ -603,6 +603,12 @@
           "label": "Obsidian TOC 笔记 (Ch1)",
           "kind": "local",
           "resourceId": "toc-obs-1",
+          "previewable": true
+        },
+        {
+          "label": "TOC 笔记精简清单与恢复说明",
+          "kind": "local",
+          "resourceId": "toc-obs-trim-log",
           "previewable": true
         }
       ]
@@ -2183,7 +2189,7 @@
           "time": "08:00-09:40",
           "hours": 1.6,
           "title": "TOC 考纲红线 + Ch1 集合/关系/可数性",
-          "detail": "读速查手册红线与勘误榜；读 Obsidian Ch1（对角线/等价关系/闭包）；刷郑乾 Quiz1 基础题。",
+          "detail": "读速查手册红线与勘误榜；读已精简定稿 Obsidian Ch1（5 章 3,249→2,871 行、51 图零丢失）；刷 toc-exercises 全英客观题与郑乾 Quiz1 基础题。",
           "priority": "core",
           "tag": null,
           "actions": [
@@ -3026,7 +3032,7 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "TOC Ch4 图灵机 + UTM + 原始/μ-递归",
-          "detail": "读 Ch4 + 顾实补全；看金小刚 L15；在线刷 Ch4 真题与机制自测卡（按 Lewis 5.2 三带 UTM 规范，避 p.37 互换勘误）+ 练格局/a^nb^nc^n Bug/递归对角线。",
+          "detail": "读已精简定稿 Obsidian Ch4（已移出不考 RAM 汇编与逐位公式，并按 Lewis P238-239 补齐 μ-递归最小化严谨辨析）+ 顾实补全；看金小刚 L15；在线刷 Ch4 真题与机制自测卡（按 Lewis 5.2 三带 UTM 规范，避 p.37 互换勘误）+ 练格局/a^nb^nc^n Bug/递归对角线。",
           "priority": "must",
           "tag": null,
           "actions": [
