@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 04:35",
+  "generatedAt": "2026-12-28 04:48",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -418,6 +418,12 @@
           "kind": "local",
           "resourceId": "cn-obs-1",
           "previewable": true
+        },
+        {
+          "label": "CN 笔记精简清单与恢复说明",
+          "kind": "local",
+          "resourceId": "cn-obs-trim-log",
+          "previewable": true
         }
       ]
     },
@@ -641,7 +647,7 @@
       ],
       "weapons": [
         {
-          "label": "Python 练习站 (501全量题库)",
+          "label": "Python 练习站 (500题·366理论+134编程)",
           "kind": "exercise",
           "url": "https://dou307.github.io/py-exercises/"
         },
@@ -699,6 +705,12 @@
           "kind": "local",
           "resourceId": "py-mbq-29p",
           "previewable": false
+        },
+        {
+          "label": "Python 笔记精简清单与恢复说明",
+          "kind": "local",
+          "resourceId": "py-obs-trim-log",
+          "previewable": true
         }
       ]
     },
@@ -1557,7 +1569,7 @@
           "time": "21:10-22:40",
           "hours": 1.5,
           "title": "Python 补章：Ch6 函数 + Ch7 文件异常 + Ch8 OOP",
-          "detail": "读 Ch6-8 与易错清单：可变默认参数、r/w/a/with open、try-except-else-finally、__init__/self、冒泡/选择/二分。",
+          "detail": "读已精简定稿 Obsidian Ch6-8（2,882→2,799 行，0 断链）与易错清单：可变默认参数、r/w/a/with open、try-except-else-finally、__init__/self、冒泡/选择/二分；练习站已升级至 500 题（34 题归正、第 7-8 章 0 编程题、22 题按需显示浙大口径提醒）。",
           "priority": "core",
           "tag": null,
           "actions": [
