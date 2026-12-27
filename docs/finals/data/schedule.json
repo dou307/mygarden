@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27 22:16",
+  "generatedAt": "2026-12-27 23:57",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -424,7 +424,7 @@
         "60p 分类题集跳过超纲页 p.49 与 p.58-59 部分判断（留 p.50）；避开 p.46 漏印上划线、p.37 UTM带1/2互换及 24-25 民间卷 3 处硬错",
         "12-29 追看郑乾 87205 L16（20题模考+讲评）"
       ],
-      "exerciseUrl": null,
+      "exerciseUrl": "https://dou307.github.io/toc-exercises/",
       "videos": [
         {
           "tier": "S1",
@@ -476,6 +476,36 @@
         }
       ],
       "weapons": [
+        {
+          "label": "TOC 练习站 (107真题+速判+18卡)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/"
+        },
+        {
+          "label": "TOC 真题客观题库 (107题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/bank"
+        },
+        {
+          "label": "语言五档速判 & 封闭性盲测",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/classify"
+        },
+        {
+          "label": "原书证明 & Ch5 归约自测卡 (18)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/cards"
+        },
+        {
+          "label": "20题 30m 分层限时模考",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/exam"
+        },
+        {
+          "label": "TOC 错题与薄弱卡",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/wrong"
+        },
         {
           "label": "期末考点与题型速查手册",
           "kind": "local",
@@ -2210,10 +2240,15 @@
           "time": "13:15-17:30",
           "hours": 4.2,
           "title": "TOC Ch2 自动机与正则语言",
-          "detail": "读 Ch2（子集构造含空集死态、Myhill-Nerode、RE 互转、正则泵引理、封闭性）；刷正则专题题集、顾实 Quiz1 与 60p 分类题集 Ch2 + 看金小刚 L08 6 陷阱。",
+          "detail": "读 Ch2（子集构造含空集死态、Myhill-Nerode、RE 互转、正则泵引理、封闭性）；在线刷 toc-exercises Ch2 真题与顾实 Quiz1 + 60p 分类题集 + 金小刚 L08 6 陷阱。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "TOC 真题库 (Ch2)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank"
+            },
             {
               "label": "Obsidian TOC Ch2",
               "kind": "local",
@@ -2700,10 +2735,20 @@
           "time": "08:00-12:00",
           "hours": 4.0,
           "title": "TOC Ch3 CFL + PDA + 强版泵引理 (|vxy|≤n)",
-          "detail": "读 Ch3 + 顾实补页（看 L11 03:40-14:48）；背 Lemma 3.4.1 (CFG↔PDA)；刷本班顾实 Quiz 1 (10题)、郑乾 40 题 Ch1-3 与 60p 分类题集对应章。",
+          "detail": "读 Ch3 + 顾实补页（看 L11 03:40-14:48）；用自测卡手写 Lemma 3.4.1 与强版泵；在线刷 Ch3 真题、顾实 Quiz 1 与郑乾 40 题。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "TOC 真题库 (Ch3)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank"
+            },
+            {
+              "label": "证明自测卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
             {
               "label": "Obsidian TOC Ch3",
               "kind": "local",
@@ -2955,10 +3000,20 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "TOC Ch4 图灵机 + UTM + 原始/μ-递归",
-          "detail": "读 Ch4 + 顾实补全；看金小刚 L15（UTM 四码字+三带 U'）；结合 60p 分类题集（注意 p.37 带1/2按原书约定）练格局规范、宏组合、a^nb^nc^n Bug、递归对角线。",
+          "detail": "读 Ch4 + 顾实补全；看金小刚 L15；在线刷 Ch4 真题与机制自测卡（按 Lewis 5.2 三带 UTM 规范，避 p.37 互换勘误）+ 练格局/a^nb^nc^n Bug/递归对角线。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "TOC 真题库 (Ch4)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank"
+            },
+            {
+              "label": "UTM/NTM 自测卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
             {
               "label": "Obsidian TOC Ch4",
               "kind": "local",
@@ -3162,10 +3217,15 @@
           "time": "08:00-12:00",
           "hours": 4.0,
           "title": "TOC Ch5 不可判定性与归约（禁一句 Rice）",
-          "detail": "读 Ch5 + 顾实补全；看郑乾 L15 + 金小刚 L16（归约方向、Rice M_e/M*/M** 证法）；刷 COMP481 前半与 60p 分类题集 Ch5（注意 p.46 补集上划线勘误）。",
+          "detail": "读 Ch5 + 顾实补全；看郑乾 L15 + 金小刚 L16；用 Ch5 归约自测卡手写核对五要素（含 p.46 上划线修正），刷 COMP481 前半与 60p 分类题集 Ch5。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "Ch5 归约自测卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
             {
               "label": "Obsidian TOC Ch5",
               "kind": "local",
@@ -3450,10 +3510,15 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "TOC COMP481 后半 + 65 页精华 + 郑乾 20 题模考",
-          "detail": "清 COMP481 后半；过 65 页名师合集与 8 个原书证明骨架；看 12-29 郑乾 L16 20 题模考与讲评。",
+          "detail": "清 COMP481 后半；过 65 页名师合集与 8 证明骨架；在线跑 20 题 30m 限时模考并看 12-29 郑乾 L16 20 题讲评。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "20题 30m 限时模考",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/exam"
+            },
             {
               "label": "COMP481 官方详解",
               "kind": "local",
@@ -4511,10 +4576,15 @@
           "time": "21:10-23:10",
           "hours": 2.0,
           "title": "TOC 预热：封闭性 3/5/4 表 + 勘误榜 + HW2",
-          "detail": "过速查手册全书框架与勘误榜（含分类题集与 24-25 民间卷勘误）、复盘顾实 Quiz 1 与 HW2 12 题。",
+          "detail": "在 toc-exercises 交互刷 40 题语言五档速判与 12×4 封闭性盲测；过速查手册勘误榜、顾实 Quiz 1 与 HW2 12 题。",
           "priority": "core",
           "tag": null,
           "actions": [
+            {
+              "label": "语言速判 & 封闭性盲测",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/classify"
+            },
             {
               "label": "TOC 考点速查手册",
               "kind": "local",
@@ -4657,10 +4727,20 @@
           "time": "13:30-18:00",
           "hours": 4.3,
           "title": "TOC 决战上：21-26 真题 + 60p 分类题集 + 朋辈精讲",
-          "detail": "精刷 21-26 回忆卷、60p 分类英文详解（补 17-20 全解与 25-26 图灵班 Ch2-5；跳超纲 p.49 与 p.58-59 部分判断，避 24-25 民间卷 3 硬错）及 23-24 朋辈 PDF。",
+          "detail": "在 toc-exercises 刷通 107 题真题库 + 跑 20 题限时模考；配合 21-26 回忆卷、60p 分类英文详解（跳 p.49/p.58-59 部分超纲，避 24-25 民间卷 3 硬错）与朋辈 PDF。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "TOC 107真题库",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank"
+            },
+            {
+              "label": "20题限时模考",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/exam"
+            },
             {
               "label": "21-26 历年回忆卷",
               "kind": "local",
@@ -4718,10 +4798,20 @@
           "time": "19:00-22:15",
           "hours": 3.2,
           "title": "TOC 决战下：默写 8 个原书证明 + 归约五要素",
-          "detail": "盲默 Lemma 3.4.1、强版 CFL 泵 |vxy|≤n、Thm 5.7.2/5.7.4、停机对角线、Rice 通用证法；过 6 处勘误。",
+          "detail": "用 18 张遮答案自测卡盲默 8 个原书证明与 8 道高频归约（标掌握状态）；清零错题本与薄弱卡，过勘误榜。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "证明/归约自测卡 (18)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
+            {
+              "label": "错题与薄弱卡清零",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/wrong"
+            },
             {
               "label": "TOC 考点速查手册",
               "kind": "local",
@@ -4826,10 +4916,20 @@
           "time": "07:00-07:45",
           "hours": 0.7,
           "title": "TOC 考前 45m：封闭性 3/5/4 + 归约五要素",
-          "detail": "只看红线：禁一句 Rice、首行写类别、交代非法编码、禁写 if M not halt reject。",
+          "detail": "极速过封闭性 3/5/4 盲测与未清零薄弱归约卡；只看红线：禁一句 Rice、首行写类别、交代非法编码、禁写 if M not halt reject。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "封闭性 3/5/4 速测",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/classify"
+            },
+            {
+              "label": "考前错题/薄弱卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/wrong"
+            },
             {
               "label": "TOC 考点速查手册",
               "kind": "local",
