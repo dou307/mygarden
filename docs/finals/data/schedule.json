@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 00:44",
+  "generatedAt": "2026-12-28 04:07",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -710,7 +710,7 @@
         "Lab 0-6 与上机考已完成；考前享 01-12 晚~01-15 早 2.5 天专属期",
         "不考 Monitor/CV；A4 必抄 Bounded Buffer、Readers-Writers 信号量与死锁 4 要素",
         "12-24 强化：页面置换初始缺页、变参两级/混合 inode、磁盘四算法必考≥1题、RAID/swap",
-        "刷题闭环：浙大 251 题全清 + 王道去重新题 ≥430 道",
+        "刷题闭环：浙大 282 题（6 套含 26-27 复习精选 23 题）全清 + 王道去重新题 ≥430 道",
         "01-14 下午双面打印 3 张 A4（≥7.5pt 三栏）并做 3-5 秒纸面检索压测"
       ],
       "exerciseUrl": "https://dou307.github.io/os-exercises/",
@@ -730,14 +730,19 @@
       ],
       "weapons": [
         {
-          "label": "OS 练习站 (1011全英题)",
+          "label": "OS 练习站 (1037全英题)",
           "kind": "exercise",
           "url": "https://dou307.github.io/os-exercises/"
         },
         {
-          "label": "浙大真题与作业专区 (251题)",
+          "label": "浙大真题与作业专区 (282题/6套)",
           "kind": "exercise",
           "url": "https://dou307.github.io/os-exercises/#/zju"
+        },
+        {
+          "label": "26-27 复习课件与薄弱精选 (23题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/os-exercises/#/zju/zju-2026-focus-drill"
         },
         {
           "label": "模考与随机组卷",
@@ -790,6 +795,12 @@
           "label": "Obsidian OS 笔记 (Ch1)",
           "kind": "local",
           "resourceId": "os-obs-1",
+          "previewable": true
+        },
+        {
+          "label": "OS 笔记精简清单与恢复说明",
+          "kind": "local",
+          "resourceId": "os-obs-trim-log",
           "previewable": true
         }
       ]
@@ -1486,7 +1497,7 @@
           "time": "19:00-21:00",
           "hours": 2.0,
           "title": "OS Ch3 进程 + Ch4 线程（59 题）",
-          "detail": "读 Ch3-4（五态、fork/exec/wait、线程共享/私有）；刷浙大 Ch3-4 全 34 题 + 王道 Ch3(15含多空2)+Ch4(10)。",
+          "detail": "读已精简定稿 Obsidian OS Ch3-4（189 图零丢失）；刷浙大 Ch3-4 全 34 题 + 王道 Ch3(15含多空2)+Ch4(10)（线上已升级至 1037 题，解析区按需显示 89 题浙大口径提醒、306 笔记锚点已同步）。",
           "priority": "core",
           "tag": null,
           "actions": [
@@ -3376,15 +3387,20 @@
           "slot": "evening",
           "time": "19:00-20:45",
           "hours": 1.7,
-          "title": "OS 历年综合后 6 题 (12/12) + 王道 35 题",
-          "detail": "清完浙大综合后 6 题（215 题清零，留 24-25 整卷 36 题待盲考）+ 王道 35 题（累计 245）。",
+          "title": "OS 历年综合专题 (19 题) + 26-27 精选与王道 35 题",
+          "detail": "清完已扩充的浙大历年综合 19 题（含 25-26 三大题及 20-23 补齐题，留 24-25 整卷 36 题待盲考）+ 刷套卷 #6「26-27 复习精选」薄弱题与王道 35 题。",
           "priority": "core",
           "tag": null,
           "actions": [
             {
-              "label": "OS 历年综合专题",
+              "label": "OS 历年综合 (19题)",
               "kind": "exercise",
               "url": "https://dou307.github.io/os-exercises/#/zju/zju-past-constructed"
+            },
+            {
+              "label": "26-27 复习精选 (23题)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/zju/zju-2026-focus-drill"
             },
             {
               "label": "OS 练习站查漏",
