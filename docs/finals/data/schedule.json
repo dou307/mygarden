@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26 23:46",
+  "generatedAt": "2026-12-27 19:01",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -86,6 +86,18 @@
         }
       ],
       "weapons": [
+        {
+          "label": "Obsidian CV 10章图文笔记总目录",
+          "kind": "local",
+          "resourceId": "cv-obs-index",
+          "previewable": true
+        },
+        {
+          "label": "CV 考前速查与高频易错清单",
+          "kind": "local",
+          "resourceId": "cv-obs-cheat",
+          "previewable": true
+        },
         {
           "label": "零基础因果速通讲义",
           "kind": "local",
@@ -1046,7 +1058,7 @@
           "time": "16:20-18:10",
           "hours": 1.8,
           "title": "CV 破冰：S1 复习课 + 主线一 1-3 站",
-          "detail": "1.5x 看 75059 L14 S1；通读速通讲义序章 + 连通域/卷积/Canny/Hough。",
+          "detail": "1.5x 看 75059 L14 S1；结合 Obsidian CV Ch1-3 图文笔记与速通讲义掌握连通域/卷积/Canny/Hough。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -1055,6 +1067,30 @@
               "kind": "zhiyun",
               "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1815199",
               "ts": "07:00-64:00"
+            },
+            {
+              "label": "Obsidian CV 总目录",
+              "kind": "local",
+              "resourceId": "cv-obs-index",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch1",
+              "kind": "local",
+              "resourceId": "cv-obs-1",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch2",
+              "kind": "local",
+              "resourceId": "cv-obs-2",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch3",
+              "kind": "local",
+              "resourceId": "cv-obs-3",
+              "previewable": true
             },
             {
               "label": "零基础速通讲义",
@@ -1283,7 +1319,7 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "CV 主线一收官：Harris + SIFT + RANSAC + 金字塔",
-          "detail": "看 S3 配 04a 补缺；读讲义 4-6 站；默写 Harris M 推导与 RANSAC 概率公式；刷对应真题对 05 详解。",
+          "detail": "看 S3 配 04a 补缺；读 Obsidian CV Ch4-5 图文笔记与讲义 4-6 站；默写 Harris M 推导与 RANSAC 概率公式；刷真题对 05 详解。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -1292,6 +1328,18 @@
               "kind": "zhiyun",
               "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=1997451",
               "ts": "67:25-96:00"
+            },
+            {
+              "label": "Obsidian CV Ch4 Harris/SIFT",
+              "kind": "local",
+              "resourceId": "cv-obs-4",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch5 拼接/RANSAC",
+              "kind": "local",
+              "resourceId": "cv-obs-5",
+              "previewable": true
             },
             {
               "label": "04a Harris 补缺课件",
@@ -1454,10 +1502,22 @@
           "time": "22:45-23:55",
           "hours": 1.1,
           "title": "追更 CV L15 考纲 + 毛概选择 3-4 章",
-          "detail": "30m 看 CV L15 确认检测/分割边界；40m 背《01 选择题必背》3-4 章。",
+          "detail": "30m 看 CV L15 确认检测/分割边界并微调 Obsidian CV 10 章权重；40m 背《01 选择题必背》3-4 章。",
           "priority": "core",
           "tag": "追更节点",
           "actions": [
+            {
+              "label": "Obsidian CV 总目录",
+              "kind": "local",
+              "resourceId": "cv-obs-index",
+              "previewable": true
+            },
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
             {
               "label": "CV 核心备考指南",
               "kind": "local",
@@ -1556,10 +1616,22 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "CV 主线二：成像几何 + 张正友 + 双目/结构光/ICP",
-          "detail": "读主线二；手画 4 图（景深、FOV、双目/Common FOV、结构光 bf/(f cot θ - x')）；练齐次投影与 s.t. K>1；看 A4/A6 补难点。",
+          "detail": "读 Obsidian CV Ch7-8 图文笔记与主线二；手画 4 图（景深、FOV、双目/Common FOV、结构光 bf/(f cot θ - x')）；练齐次投影与 s.t. K>1；看 A4/A6 补难点。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "Obsidian CV Ch7 成像/标定",
+              "kind": "local",
+              "resourceId": "cv-obs-7",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch8 双目/结构光",
+              "kind": "local",
+              "resourceId": "cv-obs-8",
+              "previewable": true
+            },
             {
               "label": "零基础速通讲义",
               "kind": "local",
@@ -1821,10 +1893,22 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "CV 主线三（光流/分割）+ PCA/Eigenface/BoW",
-          "detail": "读主线三及主线四 1-2 站；看 A7 光流 + S7 分割；手推 PCA Var(z1)=a^T S a；刷对应真题。",
+          "detail": "读 Obsidian CV Ch9 & Ch6 图文笔记与主线三；看 A7 光流 + S7 分割；手推 PCA Var(z1)=a^T S a；刷对应真题。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "Obsidian CV Ch9 光流/分割",
+              "kind": "local",
+              "resourceId": "cv-obs-9",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch6 PCA/识别",
+              "kind": "local",
+              "resourceId": "cv-obs-6",
+              "previewable": true
+            },
             {
               "label": "零基础速通讲义",
               "kind": "local",
@@ -2340,10 +2424,16 @@
           "time": "13:00-16:00",
           "hours": 3.0,
           "title": "CV 主线四收官：BP 手算 + CNN 参数 + Training Tips + Self-Attention",
-          "detail": "看 S6 手算 BP 两原题；看 S4/S5（Attention/GNN、BN Loss Landscape、Momentum）；读讲义 3-4 站，手算 CNN 权重与连接数。",
+          "detail": "读 Obsidian CV Ch10（已补齐 BP 计算图、Self-Attention 与 Training Tips）；看 S6 手算 BP 两原题与 S4/S5，手算 CNN 权重与连接数。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "Obsidian CV Ch10 深度/Attention",
+              "kind": "local",
+              "resourceId": "cv-obs-10",
+              "previewable": true
+            },
             {
               "label": "S6 BP计算图两原题 (36:00-57:00)",
               "kind": "zhiyun",
@@ -2483,7 +2573,7 @@
           "time": "21:40-23:45",
           "hours": 2.0,
           "title": "CV 推导验收：S2 答疑 + 2017/2019 真题",
-          "detail": "看 S2（79:00-106:00）核对推导；做 2017-2019 真题对 05 详解。",
+          "detail": "看 S2（79:00-106:00）核对推导；对照考前速查清单做 2017-2019 真题对 05 详解。",
           "priority": "core",
           "tag": null,
           "actions": [
@@ -2492,6 +2582,12 @@
               "kind": "zhiyun",
               "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1819046",
               "ts": "79:00-106:00"
+            },
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
             },
             {
               "label": "历年回忆卷题干",
@@ -3474,10 +3570,28 @@
           "time": "13:00-16:30",
           "hours": 3.5,
           "title": "CV 错题清零 + 14 章概念简答背诵",
-          "detail": "清 7 场 91 题失分推导与画图；背指南高频概念（Marr/格式塔/Canny 5 步/SIFT 4 步/Bias-Variance/Attention vs GNN）。",
+          "detail": "清 7 场 91 题失分推导与画图；结合 Obsidian CV 考前速查清单与 Ch10 笔记背高频概念（Marr/格式塔/Canny 5 步/SIFT 4 步/Bias-Variance/Attention vs GNN）。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "Obsidian CV 总目录",
+              "kind": "local",
+              "resourceId": "cv-obs-index",
+              "previewable": true
+            },
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch10",
+              "kind": "local",
+              "resourceId": "cv-obs-10",
+              "previewable": true
+            },
             {
               "label": "CV 核心备考指南",
               "kind": "local",
@@ -3603,6 +3717,12 @@
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
             {
               "label": "零基础速通讲义",
               "kind": "local",
@@ -3779,10 +3899,16 @@
           "time": "08:00-12:00",
           "hours": 3.8,
           "title": "CV 考前复盘：速通讲义 + 红笔错题 + 5 图",
-          "detail": "只看 7 推导、5 标准图、BN/BP/Attention 踩分句与 7 条避坑；12:00 午饭小憩 30m。",
+          "detail": "只看考前速查清单、7 推导、5 标准图、BN/BP/Attention 踩分句与 7 条避坑；12:00 午饭小憩 30m。",
           "priority": "must",
           "tag": null,
           "actions": [
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
             {
               "label": "零基础速通讲义",
               "kind": "local",
