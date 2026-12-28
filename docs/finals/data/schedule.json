@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 21:40",
+  "generatedAt": "2026-12-28 21:55",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -666,17 +666,35 @@
       "campus": "紫金港机房（跨校区！）",
       "format": "PTA 机考 120m（PTA 官方敲定：理论 70m 15:29-16:40 + 实验 50m 16:39-17:30；平50%+末50%）",
       "redlines": [
-        "01-12 10:00 玉泉 TOC 结束立刻转场紫金港，预留午餐 + 40m 午休",
-        "理论场 (15:29-16:40) 禁开本地 IDE；实验场 (16:39-17:30) 3 题先保底 AC 1 题，写完必点「提交本题作答」",
-        "4 类惯性坑：禁 i++、str 不可变、sort()/update()→None、print 默认空格、ch.isdigit()",
-        "理论考 1-8 章（12-29 核对 L16 删节表），实验考 1-6 章",
+        "01-12 10:00 玉泉 TOC 结束立刻转场紫金港；必带实体身份证/学生证/校园卡（电子卡无效），考前 20m 到紫金港计算中心东门（开考 20m 禁入）",
+        "官方 OMS 硬红线：全程勿退 OMS，理论 (15:29-16:40) 结束直接切实验 (16:39-17:30)；理论段严禁开浏览器/Python/AI/通讯（自动截屏取消成绩），实验段 3 题每题必点「提交本题作答」",
+        "4 类惯性坑：禁 i++、str 不可变、sort()/update()→None、print 默认空格、ch.isdigit()、混合键排序与进制转换特判 0",
+        "12-28 官方《考试须知》实锤删节表：理论 70m/70分（1-8章除 2.7/6.7.2/7.3/7.4/8.3/8.4/8.5）；实验 50m/30分（1-6章除 2.7/6.7.2，基础求和/中等综合/较难综合）；12-29 追沈睿 L16 阶段测四讲评",
         "PTA 调试：复制样例看空格、print(dir())/help()、exit(0)/exit(1)、函数题只交 def"
       ],
       "exerciseUrl": "https://dou307.github.io/py-exercises/",
       "videos": [
         {
+          "tier": "12-28官宣",
+          "title": "李峰 85923 L15（官方4页《考试须知》+删节表+综合复习）",
+          "ts": "16:58-22:31 / 78:27-82:55",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=85923&sub_id=2015494"
+        },
+        {
+          "tier": "12-28官宣",
+          "title": "郑阳明 85920 L15（考试须知与 OMS 考场全流程）",
+          "ts": "40:16-45:35",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=85920&sub_id=2015491"
+        },
+        {
+          "tier": "12-28补充",
+          "title": "孟炳泉 85922 L15（实验复习与进制转换特判 0）",
+          "ts": "75:18-75:36 / 98:13-98:18",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=85922&sub_id=2015493"
+        },
+        {
           "tier": "追更P0",
-          "title": "沈睿 86924 L16（12-29 期末总复习删节表 + 阶段测四讲评）",
+          "title": "沈睿 86924 L16（12-29 期末总复习 + 阶段测四讲评）",
           "ts": "12-29 开课后",
           "url": "https://classroom.zju.edu.cn/livingroom?course_id=86924"
         }
@@ -728,6 +746,24 @@
           "label": "考情考纲全解",
           "kind": "local",
           "resourceId": "py-guide",
+          "previewable": true
+        },
+        {
+          "label": "26-27 官方考试须知·理论删节页",
+          "kind": "local",
+          "resourceId": "py-notice-p1",
+          "previewable": false
+        },
+        {
+          "label": "26-27 官方考试须知·实验范围页",
+          "kind": "local",
+          "resourceId": "py-notice-p2",
+          "previewable": false
+        },
+        {
+          "label": "智云多师字幕考情索引",
+          "kind": "local",
+          "resourceId": "py-zhiyun-idx",
           "previewable": true
         },
         {
@@ -902,7 +938,7 @@
       "subject": "py",
       "type": "ddl",
       "title": "Python PTA 练习 10 截止",
-      "detail": "21:33 PTA 实时核验 11/11 已全交（编程 2 题 AC 28 分 + 客观 9 题已保存），风险已解除"
+      "detail": "已出分：11/11 AC，50/50 满分（wrong: 0）"
     },
     {
       "id": "ms-cn-lab6",
@@ -5199,7 +5235,7 @@
           "time": "12:40-15:05",
           "hours": 2.4,
           "title": "Python 考前 2.5h：错题 + 3 类编程模板",
-          "detail": "复刷错题本与 4 类惯性坑，默写求和/清洗/词频多键排序骨架，过 PTA 调试四招；15:10 进机房。",
+          "detail": "复刷错题本与 4 类惯性坑，默写求和/清洗/词频多键排序骨架，过 PTA 调试四招；务必带齐实体身份证/学生证/校园卡，15:10 前到紫金港计算中心东门。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -5219,6 +5255,12 @@
               "kind": "local",
               "resourceId": "py-templates",
               "previewable": true
+            },
+            {
+              "label": "官方考试须知·理论删节",
+              "kind": "local",
+              "resourceId": "py-notice-p1",
+              "previewable": false
             }
           ],
           "subtasks": [
@@ -5248,7 +5290,7 @@
           "time": "15:30-17:30",
           "hours": 2.0,
           "title": "🔥 统考 #5：Python（15:30-17:30 · 紫金港机房）",
-          "detail": "PTA 正式两场：理论 (15:29-16:40，70m) 查 .0 与 None；实验 (16:39-17:30，50m) 先速 AC 1 题保底，每题必点「提交本题作答」。",
+          "detail": "全程 OMS 勿退出：理论 (15:29-16:40，70m) 严禁开浏览器/Python/AI/通讯防自动截屏，结束直接切实验 (16:39-17:30，50m) 先速 AC 1 题保底，每题必点「提交本题作答」。",
           "priority": "must",
           "tag": "正式考试",
           "actions": [],
@@ -5262,6 +5304,11 @@
               "id": "d17-exam-py-s2",
               "time": "16:40-17:30",
               "text": "实验段（50 分钟 3 题）：优先挑最顺手的 1 题快速 AC 保底防斩杀，再攻剩余 2 题；每题写完务必点击「提交本题作答」！"
+            },
+            {
+              "id": "d17-exam-py-u1",
+              "time": "OMS 硬红线",
+              "text": "15:10 前带实体证件到紫金港计算中心东门（电子卡无效、开考 20m 禁入）；全程勿退出 OMS（理论完直接切实验）；理论段严禁开浏览器/Python/AI/通讯软件防自动截屏取消成绩。"
             }
           ],
           "check": "统考 #5 Python 程序设计顺利完卷；考后回玉泉吃顿好的休整 2h。",
