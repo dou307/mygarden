@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 21:04",
+  "generatedAt": "2026-12-28 21:40",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -317,25 +317,43 @@
       "examDate": "2027-01-11",
       "examTime": "10:30-12:30",
       "campus": "玉泉校区",
-      "format": "全英闭卷（80单选+20大题；无A4、禁计算器；平50%+末50%）",
+      "format": "全英闭卷（26-27官宣 70短单选+30填空/计算大题；无A4、按手算准备；平50%+末50%）",
       "redlines": [
-        "预计高艺命题：不考实验代码/CLI，首部图卷面提供；Obsidian 7 章与 cn-exercises 995 题已精简超纲并内置 35 条 26-27 口径提醒",
+        "12-28 陆系群/卜凯双师看过真卷初稿交叉官宣：调整为 70 短英文选择 + 30 填空/计算大题（计算加量、重心在网络层与传输层）；不考实验代码/CLI，首部图卷面提供",
         "新增：SDN（控制/数据分离、OpenFlow，Ch4 题库已补 10 题）；回考：STP 三步选举 & 自适应树",
-        "不考：5.6拥塞/5.7 QoS/5.8三层交换(仅VPN)、Reno +3 MSS、BBR、QUIC/RTP、加密底层",
+        "安全必考与不考：必会对称/非对称分类、Public-Key Signature E_B(D_A(P)) 先签后加密次序图、RSA 4 步、CA/TLS；不考 5.6-5.8、Reno +3 MSS、BBR、QUIC/RTP、DES/AES 轮次与 SHA-1 手算步骤",
         "五大陷阱：Nyquist/Shannon 取小(先转dB)、Reno 超时、Jacobson α×旧SRTT、未满窗不+1、IP 1B/4B/8B + 先签名后加密",
-        "12-29 追看高艺 87042 L16（SDN + 总复习）"
+        "48h 关键追更：12-29 10:00 高艺 87042 L16（出题主讲总复习）+ 12-30 10:00 韩劲松 87579 L16（本班官宣全课总复习）"
       ],
       "exerciseUrl": "https://dou307.github.io/cn-exercises/",
       "videos": [
         {
+          "tier": "12-28官宣",
+          "title": "陆系群 86282 L15（看过真卷初稿：70选+30大题 + 安全必考 E_B(D_A(P))）",
+          "ts": "03:33-04:15 / 78:16-78:40 / 145:31-149:50",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=86282&sub_id=2015130"
+        },
+        {
+          "tier": "12-28官宣",
+          "title": "卜凯 86110 L15（真卷体感：短题干单选 + 计算加量 + 考试时间页）",
+          "ts": "148:08-148:25 / 152:20-159:35",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=86110&sub_id=2015547"
+        },
+        {
+          "tier": "12-28本班",
+          "title": "韩劲松 86013 L15（Project 改录屏 Presentation + 预告周三 87579 L16 总复习）",
+          "ts": "03:06-05:23 / 143:10-148:19",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=86013&sub_id=2015298"
+        },
+        {
           "tier": "追更P0",
-          "title": "高艺 87042 L16（12-29 SDN + 命题人期末总复习）",
+          "title": "高艺 87042 L16（12-29 10:00 SDN + 命题人期末总复习）",
           "ts": "12-29 开课后",
           "url": "https://classroom.zju.edu.cn/livingroom?course_id=87042"
         },
         {
-          "tier": "追更",
-          "title": "韩劲松 87579 L16（12-30 本班网络安全与不考表收尾）",
+          "tier": "追更P0",
+          "title": "韩劲松 87579 L16（12-30 10:00 本班官宣全课程总复习）",
           "ts": "12-30 开课后",
           "url": "https://classroom.zju.edu.cn/livingroom?course_id=87579"
         }
@@ -370,6 +388,12 @@
           "label": "40题浙大英文仿真模考",
           "kind": "exercise",
           "url": "https://dou307.github.io/cn-exercises/#/exam"
+        },
+        {
+          "label": "12-28 四班考情实录 (70选+30大题)",
+          "kind": "local",
+          "resourceId": "cn-1228-recap",
+          "previewable": true
         },
         {
           "label": "智云全10师考情与不考红线",
@@ -1719,8 +1743,8 @@
           "slot": "morning",
           "time": "08:00-12:00",
           "hours": 4.0,
-          "title": "CN Ch4 网络层（跳过 5.6/5.7/5.8）",
-          "detail": "精读已精简定稿 Obsidian Ch4：CIDR/VLSM、最长前缀、IPv4 1B/4B/8B 分片、NAT、ICMP、RIP/OSPF/BGP 热土豆、RPF、IPv6 与 SDN；刷通 Ch4（含新增 SDN 10 题）。",
+          "title": "CN Ch4 网络层（30分大题核心 · 跳过 5.6/5.7/5.8）",
+          "detail": "双师官宣今年 30 分填空/计算大题加量且重心在网络层与传输层！精读 Obsidian Ch4：CIDR/VLSM、最长前缀、IPv4 1B/4B/8B 分片手算、NAT、ICMP、RIP/OSPF/BGP 热土豆、RPF、IPv6 与 SDN；刷通 Ch4（含新增 SDN 10 题）。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -1734,6 +1758,12 @@
               "label": "CN Ch4 刷题 (含SDN)",
               "kind": "exercise",
               "url": "https://dou307.github.io/cn-exercises/#/ch/4"
+            },
+            {
+              "label": "12-28 考情实录",
+              "kind": "local",
+              "resourceId": "cn-1228-recap",
+              "previewable": true
             }
           ],
           "subtasks": [
@@ -1949,7 +1979,7 @@
           "time": "22:50-24:00",
           "hours": 1.1,
           "title": "追更：高艺 CN L16 (SDN) & 伍赛 OS L30",
-          "detail": "2x 速览高艺 87042 L16（记 SDN 考法与划纲）与伍赛 OS L30 重点。",
+          "detail": "2x 速览高艺 87042 L16（出题主讲总复习 + SDN 考法）与伍赛 OS L30 重点，并留意明日 12-30 韩劲松 87579 L16 本班总复习。",
           "priority": "must",
           "tag": "追更节点",
           "actions": [
@@ -1964,6 +1994,12 @@
               "kind": "zhiyun",
               "url": "https://classroom.zju.edu.cn/livingroom?course_id=86634",
               "ts": "12-29回放"
+            },
+            {
+              "label": "12-28 CN 考情实录",
+              "kind": "local",
+              "resourceId": "cn-1228-recap",
+              "previewable": true
             }
           ],
           "subtasks": [
@@ -1976,6 +2012,11 @@
               "id": "d03-zy-s2",
               "time": "23:30-24:00",
               "text": "2x 速览 12-29 伍赛 86634 L30 复习课重点；确认郑乾 12-29 TOC L16 回放已生成（留作 01-05 专项模考）。"
+            },
+            {
+              "id": "d03-zy-u1",
+              "time": "次日预告",
+              "text": "12-28 已实锤 70 短选择 + 30 填空/计算大题（重心在网络层与传输层）；12-30 晚巡检必追韩劲松 87579 L16 本班总复习与董玮 87398 L16。"
             }
           ],
           "check": "CN SDN 考法与 OS L30 重点记录入档。",
@@ -1996,8 +2037,8 @@
           "slot": "morning",
           "time": "08:00-12:00",
           "hours": 4.0,
-          "title": "CN Ch5 传输层（跳过 +3 MSS 与 BBR）",
-          "detail": "精读 Ch5：UDP 伪首部、TCP 11 状态、seq/ack 口诀、Jacobson α×旧SRTT、未满窗不+1、Reno 锯齿、Nagle/SWS；刷通 Ch5。",
+          "title": "CN Ch5 传输层（30分大题核心 · 跳过 +3 MSS 与 BBR）",
+          "detail": "30 分计算大题另一核心章！精读 Ch5：UDP 伪首部、TCP 11 状态、seq/ack 口诀、Jacobson α×旧SRTT、未满窗不+1、Reno 锯齿、Nagle/SWS；刷通 Ch5；晚间巡检同步韩劲松 87579 L16 总复习。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -2539,7 +2580,7 @@
           "time": "08:00-12:00",
           "hours": 4.0,
           "title": "CN Ch6 应用层 + Ch7 安全 + SDN",
-          "detail": "读 Ch6（DNS/HTTP/SMTP/Base64）+ Ch7 + 韩劲松 50 页（RSA p=17,q=11、先签名后加密、PKI/TLS/IPsec）+ SDN；刷通 Ch6 & Ch7。",
+          "detail": "读 Ch6（DNS/HTTP/SMTP/Base64）+ Ch7 + 韩劲松 50 页（必拿对称/非对称分类、Public-Key Signature 先签后加密次序图 E_B(D_A(P))、RSA 4步、Challenge-Response/CA/TLS；跳过 DES/AES 轮次与 SHA-1 细节）+ SDN；刷通 Ch6 & Ch7。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -4618,8 +4659,8 @@
           "slot": "afternoon",
           "time": "13:00-17:30",
           "hours": 4.3,
-          "title": "CN 无计算器五大计算 + 错题清零 + SDN/安全",
-          "detail": "手算：Nyquist/Shannon、子网/分片(1B/4B/8B)、GBN/SR/Reno/Jacobson、RSA/Base64、16进制抓包；清 #/wrong 错题本。",
+          "title": "CN 30分大题纯手算 + 错题清零 + SDN/安全",
+          "detail": "针对今年 30 分计算加量（重心在网络层与传输层），无计算器手算：Nyquist/Shannon、子网/分片(1B/4B/8B)、GBN/SR/Reno/Jacobson、RSA/Base64、16进制抓包；默画安全 E_B(D_A(P)) 次序图；清 #/wrong 错题本。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -4627,6 +4668,12 @@
               "label": "CN 全站错题清零",
               "kind": "exercise",
               "url": "https://dou307.github.io/cn-exercises/#/wrong"
+            },
+            {
+              "label": "12-28 考情实录",
+              "kind": "local",
+              "resourceId": "cn-1228-recap",
+              "previewable": true
             },
             {
               "label": "核心考点与易混点精编",
@@ -4656,6 +4703,11 @@
               "id": "d15-cn-calc-s3",
               "time": "16:30-17:30",
               "text": "复盘 SDN（控制/数据分离、OpenFlow）与《网络安全专题 PDF》核心真题。"
+            },
+            {
+              "id": "d15-cn-calc-u1",
+              "time": "安全必拿",
+              "text": "对照 12-28 实录默画 Public-Key Signature 先签后加密次序图 E_B(D_A(P))，核对对称/非对称分类、RSA 4 步与 Challenge-Response 防重放（跳过 DES/AES 轮次与 SHA-1 细节）。"
             }
           ],
           "check": "五大类大题纯手算零失误；CN 全站错题本清零。",
@@ -5656,7 +5708,7 @@
           "time": "15:00-16:00",
           "hours": 0.5,
           "title": "考后提醒：01-17 23:59 计网期末 Project",
-          "detail": "确认报告（1000字+）、demo 视频与源码包收尾上传安排。",
+          "detail": "韩劲松 12-28 官宣无现场展示，改为提交：实验报告 + 录屏 Presentation 视频 + 源码打包上传学在浙大（老师看视频打分）。",
           "priority": "ddl",
           "tag": "01-17 截止",
           "actions": [
