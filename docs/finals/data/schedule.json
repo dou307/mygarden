@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 05:10",
+  "generatedAt": "2026-12-28 21:04",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -32,10 +32,16 @@
         "张正友标定必写 s.t. K > 1（4内参≥2张，5内参≥3张）",
         "BN 初衷：改变 Loss Landscape；BP 只算梯度不更新参数",
         "补齐缺页：04a Harris 57 页 + BP 计算图 + Self-Attention/GNN 关系",
-        "12-28 L15 后核对本届最终删减考纲"
+        "12-28 L15 划纲定锤：恢复迭代 Lucas-Kanade 三步闭环；Graph Cuts 降非重点；目标检测锁死自然语言 4 点（R-CNN/Fast/Faster、IoU、YOLO 优缺点，不背符号）；桶形/枕形畸变答全透镜形状+光圈相对位置；12-30 L16 续追 Self-Attention 收尾"
       ],
       "exerciseUrl": null,
       "videos": [
+        {
+          "tier": "S0",
+          "title": "88322 L15 本届 12-28 官方逐章划重点 + Self-Attention 续讲",
+          "ts": "07:31-76:54 / 77:40-98:11",
+          "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=2015749"
+        },
         {
           "tier": "S1",
           "title": "75059 L14 潘纲全书逐章复习提纲与避坑",
@@ -126,6 +132,12 @@
           "label": "04a Harris 补缺课件",
           "kind": "local",
           "resourceId": "cv-harris-04a",
+          "previewable": false
+        },
+        {
+          "label": "16_Self-Attention 课件 (43页)",
+          "kind": "local",
+          "resourceId": "cv-self-attn-16",
           "previewable": false
         },
         {
@@ -1625,10 +1637,22 @@
           "time": "22:45-23:55",
           "hours": 1.1,
           "title": "追更 CV L15 考纲 + 毛概选择 3-4 章",
-          "detail": "30m 看 CV L15 确认检测/分割边界并微调 Obsidian CV 10 章权重；40m 背《01 选择题必背》3-4 章。",
+          "detail": "L15 划纲已自动同步至指南与 Obsidian 10 章笔记（恢复迭代 LK、Graph Cuts 降非重点、目标检测定性 4 点、桶形畸变光圈成因）；30m 按需跳看 S0 88322 L15 重点分段并速览 16 号 Self-Attention 课件；40m 背《01 选择题必背》3-4 章。",
           "priority": "core",
           "tag": "追更节点",
           "actions": [
+            {
+              "label": "S0 本届L15划纲 (07:31-76:54)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=2015749",
+              "ts": "07:31-76:54"
+            },
+            {
+              "label": "16_Self-Attention 课件",
+              "kind": "local",
+              "resourceId": "cv-self-attn-16",
+              "previewable": false
+            },
             {
               "label": "Obsidian CV 总目录",
               "kind": "local",
@@ -1670,6 +1694,11 @@
               "id": "d02-sync-s2",
               "time": "23:15-23:55",
               "text": "背诵毛概《01 选择题必背》第 3-4 章（三大改造过渡时期总路线、社会主义建设初步探索《论十大关系》与八大）。"
+            },
+            {
+              "id": "d02-sync-u1",
+              "time": "按需空降",
+              "text": "12-28 L15 划纲已自动同步至指南与 Obsidian 笔记：核对 4 项变动（迭代 LK 恢复掌握、Graph Cuts 降非重点、目标检测自然语言 4 点不背符号、桶形/枕形畸变光圈成因），顺手预览新归档 16 号 Self-Attention 课件。"
             }
           ],
           "check": "同步本届 CV 最终考纲；毛概选择 3-4 章背诵完毕。",
@@ -2016,7 +2045,7 @@
           "time": "13:00-17:30",
           "hours": 4.3,
           "title": "CV 主线三（光流/分割）+ PCA/Eigenface/BoW",
-          "detail": "读 Obsidian CV Ch9 & Ch6 图文笔记与主线三；看 A7 光流 + S7 分割；手推 PCA Var(z1)=a^T S a；刷对应真题。",
+          "detail": "读已同步 L15 划纲的 Obsidian CV Ch9 & Ch6（恢复迭代 LK 三步闭环；Graph Cuts 降非重点，聚焦 K-means/Mean Shift；PCA 重点推第一个主成分、第二个了解）；看 A7 光流 + S7 分割；刷对应真题。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -2077,6 +2106,11 @@
               "id": "d04-cv4-s4",
               "time": "16:10-17:30",
               "text": "做《02 回忆卷》中光流、分割与 PCA 真题，对照《05 详解》逐项订正。"
+            },
+            {
+              "id": "d04-cv4-u1",
+              "time": "划纲校准",
+              "text": "按 12-28 L15 划纲补背迭代 Lucas-Kanade 三步闭环（解 LK→双线性插值 warp→迭代收敛）；Graph Cuts 仅了解不深抠，PCA 重点掌握第一个主成分推导。"
             }
           ],
           "check": "会手写单点光流方程、孔径错觉成因、PCA 拉格朗日完整推导及 K-means/Graph Cuts 对比。",
@@ -2570,7 +2604,7 @@
           "time": "13:00-16:00",
           "hours": 3.0,
           "title": "CV 主线四收官：BP 手算 + CNN 参数 + Training Tips + Self-Attention",
-          "detail": "读 Obsidian CV Ch10（已补齐 BP 计算图、Self-Attention 与 Training Tips）；看 S6 手算 BP 两原题与 S4/S5，手算 CNN 权重与连接数。",
+          "detail": "读已同步 L15 的 Obsidian CV Ch10 与 16 号 Self-Attention 课件（目标检测锁死自然语言 4 点不背符号；CNN 练 0-255 像素+stride/padding 手算；Self-Attention 矩阵式）；看 S6、S0 L15 续讲与 S4/S5。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -2579,6 +2613,18 @@
               "kind": "local",
               "resourceId": "cv-obs-10",
               "previewable": true
+            },
+            {
+              "label": "16_Self-Attention 课件",
+              "kind": "local",
+              "resourceId": "cv-self-attn-16",
+              "previewable": false
+            },
+            {
+              "label": "S0 L15 Self-Attention (77:40-98:11)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=2015749",
+              "ts": "77:40-98:11"
             },
             {
               "label": "S6 BP计算图两原题 (36:00-57:00)",
@@ -2614,6 +2660,11 @@
               "id": "d06-cv5-s3",
               "time": "14:45-16:00",
               "text": "读完《04 速通讲义》主线四第 3-4 站，手算 3 道 CNN 输出尺寸、参数（权重）数量与连接数对比题。"
+            },
+            {
+              "id": "d06-cv5-u1",
+              "time": "划纲校准",
+              "text": "对照 16 号 Self-Attention 课件与 S0 L15（77:40-98:11）核对矩阵式 A=K^T Q / O=VA'；练 1 道 0-255 像素带 stride/padding 卷积手算；用自然语言默背目标检测 4 点（不背符号损失）。"
             }
           ],
           "check": "CV 全 4 条主线一轮收官；会手算 BP 计算图、CNN 权重 vs 连接数，并能精准写出 BN 改变 Loss Landscape。",
@@ -3796,7 +3847,7 @@
           "time": "13:00-16:30",
           "hours": 3.5,
           "title": "CV 错题清零 + 14 章概念简答背诵",
-          "detail": "清 7 场 91 题失分推导与画图；结合 Obsidian CV 考前速查清单与 Ch10 笔记背高频概念（Marr/格式塔/Canny 5 步/SIFT 4 步/Bias-Variance/Attention vs GNN）。",
+          "detail": "清 7 场 91 题失分推导与画图；结合 Obsidian CV 考前速查清单与 Ch10 背高频概念（Marr/格式塔/Canny 5 步/SIFT 4 步/桶形畸变光圈成因/迭代 LK 三步/目标检测自然语言 4 点/Bias-Variance/Attention vs GNN）。",
           "priority": "must",
           "tag": null,
           "actions": [
@@ -3817,6 +3868,12 @@
               "kind": "local",
               "resourceId": "cv-obs-10",
               "previewable": true
+            },
+            {
+              "label": "16_Self-Attention 课件",
+              "kind": "local",
+              "resourceId": "cv-self-attn-16",
+              "previewable": false
             },
             {
               "label": "CV 核心备考指南",
