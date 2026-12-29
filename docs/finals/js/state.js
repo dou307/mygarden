@@ -40,8 +40,9 @@
   }
 
   function addDays(date, amount) {
-    const value = new Date(`${date}T12:00:00+08:00`);
-    value.setDate(value.getDate() + amount);
+    if (!isValidIsoDate(date)) throw new Error("基准日期无效");
+    const [y, m, d] = date.split("-").map(Number);
+    const value = new Date(Date.UTC(y, m - 1, d + Number(amount || 0)));
     return value.toISOString().slice(0, 10);
   }
 
@@ -549,9 +550,16 @@
   function parseTimeSpanMinutes(timeText) {
     const match = String(timeText || "").trim().match(/^(\d{1,2}):(\d{2})\s*[-–—~]\s*(\d{1,2}):(\d{2})$/);
     if (!match) return 0;
-    const start = Number(match[1]) * 60 + Number(match[2]);
-    const end = Number(match[3]) * 60 + Number(match[4]);
-    const diff = end - start;
+    const h1 = Number(match[1]);
+    const m1 = Number(match[2]);
+    const h2 = Number(match[3]);
+    const m2 = Number(match[4]);
+    const startOk = h1 >= 0 && h1 <= 23 && m1 >= 0 && m1 <= 59;
+    const endOk = (h2 >= 0 && h2 <= 23 && m2 >= 0 && m2 <= 59) || (h2 === 24 && m2 === 0);
+    if (!startOk || !endOk) return 0;
+    const start = h1 * 60 + m1;
+    const end = h2 * 60 + m2;
+    const diff = end > start ? end - start : (end < start ? end + 1440 - start : 0);
     return diff > 0 ? Math.max(1, Math.min(480, diff)) : 0;
   }
 

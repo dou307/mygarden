@@ -16,7 +16,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:exam-cv@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270108T140000
 DTEND;TZID=Asia/Shanghai:20270108T160000
 SUMMARY:【期末考试】计算机视觉（2.0学分）
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exam-mg@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270109T140000
 DTEND;TZID=Asia/Shanghai:20270109T160000
 SUMMARY:【期末考试】毛概（3.0学分）
@@ -44,7 +44,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exam-cn@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270111T103000
 DTEND;TZID=Asia/Shanghai:20270111T123000
 SUMMARY:【期末考试】计算机网络（4.5学分）
@@ -58,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exam-toc@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T080000
 DTEND;TZID=Asia/Shanghai:20270112T100000
 SUMMARY:【期末考试】计算理论（2.0学分）
@@ -72,12 +72,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exam-py@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T153000
 DTEND;TZID=Asia/Shanghai:20270112T173000
 SUMMARY:【期末考试】Python 程序设计（3.0学分）
-DESCRIPTION:考核形式：PTA 机考 120m（PTA 官方敲定：理论 70m 
- 15:29-16:40 + 实验 50m 16:39-17:30；平50%+末50%）
+DESCRIPTION:考核形式：PTA 机考 120m（理论 15:30-16:40 共 70m，
+ 提前 1m 开放 + 实验 16:40-17:30 共 50m 无缝切换；平50%+末50
+ %）
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT60M
@@ -86,7 +87,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exam-os@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270115T103000
 DTEND;TZID=Asia/Shanghai:20270115T123000
 SUMMARY:【期末考试】操作系统（5.0学分）
@@ -100,7 +101,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cls-mg-1227@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T132500
 DTEND;TZID=Asia/Shanghai:20261227T155000
 SUMMARY:【必到调课】毛概平时分结算 + 期末复习课
@@ -114,7 +115,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cls-ldsdt-1231@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261231T100000
 DTEND;TZID=Asia/Shanghai:20261231T122500
 SUMMARY:【必到点名课】大模型 LDSDT + 确认队友进度
@@ -128,7 +129,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:transfer-0112@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T101500
 DTEND;TZID=Asia/Shanghai:20270112T123000
 SUMMARY:【跨校区转移】玉泉 → 紫金港 + 午餐与 40min 强制
@@ -144,9 +145,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:print-os-a4@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270114T123000
-DTEND;TZID=Asia/Shanghai:20270114T133000
+DTEND;TZID=Asia/Shanghai:20270114T134500
 SUMMARY:【必做】打印 OS 最终 3 张双面 A4 纸 + 纸面检索压
  测
 DESCRIPTION:双面打印 6 面 A4（字号≥7.5pt），荧光笔划 6 区
@@ -160,88 +161,92 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-py-hw10@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T221500
 DTEND;TZID=Asia/Shanghai:20261227T224500
-SUMMARY:【DDL核验】Python PTA 练习 10 (23:00 截止)
+SUMMARY:【DDL提前复查】Python PTA 练习 10 (23:00 截止)
 DESCRIPTION:编程 2 题已 AC，最后确认 9 道客观题无遗漏。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【DDL核验】Python PTA 练习 10 (23:00 截止)
+DESCRIPTION:【DDL提前复查】Python PTA 练习 10 (23:00 截止)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-cn-lab6@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T224500
 DTEND;TZID=Asia/Shanghai:20261227T231500
-SUMMARY:【DDL核验】计网 Lab 6 提交确认 (23:59 截止)
+SUMMARY:【DDL提前复查】计网 Lab 6 提交确认 (23:59 截止)
 DESCRIPTION:登录学在浙大确认 Lab 6 已上传。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【DDL核验】计网 Lab 6 提交确认 (23:59 截止)
+DESCRIPTION:【DDL提前复查】计网 Lab 6 提交确认 (23:59 截止)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-bs-perf@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261231T220000
 DTEND;TZID=Asia/Shanghai:20261231T223000
-SUMMARY:【DDL核验】B/S 性能实验提交确认 (23:59 截止)
+SUMMARY:【DDL提前复查】B/S 性能实验提交确认 (23:59 截止)
 DESCRIPTION:确认本地归档包已上传学在浙大。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【DDL核验】B/S 性能实验提交确认 (23:59 截止)
+DESCRIPTION:【DDL提前复查】B/S 性能实验提交确认 (23:59 截止
+ )
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-ldsdt-cn@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270103T213000
 DTEND;TZID=Asia/Shanghai:20270103T221500
-SUMMARY:【硬DDL核验】大模型期末技术报告 & 计网 hw6 (23:59 
- 截止)
+SUMMARY:【硬DDL提前复查】大模型期末技术报告 & 计网 hw6 (2
+ 3:59 截止)
 DESCRIPTION:确保两项均在学在浙大显示「已交」。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【硬DDL核验】大模型期末技术报告 & 计网 hw6 (23:
- 59 截止)
+DESCRIPTION:【硬DDL提前复查】大模型期末技术报告 & 计网 hw
+ 6 (23:59 截止)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-toc-hw2@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270109T164500
 DTEND;TZID=Asia/Shanghai:20270109T171500
-SUMMARY:【DDL核验】计算理论 HW2 上传确认 (23:59 截止)
+SUMMARY:【DDL提前复查】计算理论 HW2 上传确认 (23:59 截止)
 DESCRIPTION:考完毛概后检查本地 12 页 PDF 并上传学在浙大。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【DDL核验】计算理论 HW2 上传确认 (23:59 截止)
+DESCRIPTION:【DDL提前复查】计算理论 HW2 上传确认 (23:59 截
+ 止)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ddl-cn-proj@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270117T200000
 DTEND;TZID=Asia/Shanghai:20270117T210000
-SUMMARY:【DDL核验】计网期末 Project 提交确认 (23:59 截止)
+SUMMARY:【DDL提前复查】计网期末 Project 提交确认 (23:59 截
+ 止)
 DESCRIPTION:确认报告（1000字+）、视频 demo 与源码包全部上
  传学在浙大。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:【DDL核验】计网期末 Project 提交确认 (23:59 截止)
+DESCRIPTION:【DDL提前复查】计网期末 Project 提交确认 (23:59 
+ 截止)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-27-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T080000
 DTEND;TZID=Asia/Shanghai:20261227T081500
 SUMMARY:【上午攻坚开干·2.5h】CN 考情红线 + Ch1 概述（笔记
@@ -258,28 +263,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-27-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T130000
 DTEND;TZID=Asia/Shanghai:20261227T131500
-SUMMARY:【下午主线开干·2.5h】【必到】毛概赵永帅班调课
-DESCRIPTION:本时段计划（约 2.5h）：\n- [13:15-16:00] 【必到】
- 毛概赵永帅班调课\n\n打开总控台勾选打卡与一键直开资
- 料。
+SUMMARY:【下午主线开干·2.8h】【必到】毛概赵永帅班调课
+ （含签到与留档）
+DESCRIPTION:本时段计划（约 2.8h）：\n- [13:15-16:00] 【必到】
+ 毛概赵永帅班调课（含签到与留档）\n\n打开总控台勾选
+ 打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·2.5h】【必到】毛概赵永帅班调
- 课
+DESCRIPTION:【下午主线开干·2.8h】【必到】毛概赵永帅班调
+ 课（含签到与留档）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-27-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261227T190000
 DTEND;TZID=Asia/Shanghai:20261227T191500
 SUMMARY:【晚间刷题保温开干·0.5h】DDL 核验：Python 练习 10 &
   计网 Lab
-DESCRIPTION:本时段计划（约 0.5h）：\n- [22:45-23:45] DDL 核验：
+DESCRIPTION:本时段计划（约 0.5h）：\n- [22:45-23:15] DDL 核验：
  Python 练习 10 & 计网 Lab 6\n\n打开总控台勾选打卡与一键
  直开资料。
 BEGIN:VALARM
@@ -291,68 +297,68 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-29-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261229T130000
 DTEND;TZID=Asia/Shanghai:20261229T131500
-SUMMARY:【下午主线开干·4.0h】CN Ch2 物理层：精读笔记 + 浙
- 大 44 题
-DESCRIPTION:本时段计划（约 4.0h）：\n- [14:00-17:00] CN Ch2 物理
- 层：精读笔记 + 浙大 44 题\n- [17:00-18:00] 追更：高艺 CN L1
- 6 (SDN) & 伍赛 OS L30\n\n打开总控台勾选打卡与一键直开资
- 料。
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.0h】CN Ch2 物理层：精读笔记 +
-  浙大 44 题
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:rhythm-2026-12-29-evening@final-sprint
-DTSTAMP:20261229T105108Z
-DTSTART;TZID=Asia/Shanghai:20261229T190000
-DTEND;TZID=Asia/Shanghai:20261229T191500
-SUMMARY:【晚间刷题保温开干·4.9h】CV 破冰：S1 复习课 + 主
- 线一 1-3 站
-DESCRIPTION:本时段计划（约 4.9h）：\n- [18:45-21:00] CV 破冰：S
- 1 复习课 + 主线一 1-3 站\n- [21:10-23:05] OS Ch1-2(+2.1) 精简笔
- 记 + 浙大 31 题\n- [23:10-23:55] 追更 CV L15 考纲 + 毛概 12-28 
- 三师范围速览（原 12-28 顺移）\n\n打开总控台勾选打卡
+SUMMARY:【下午主线开干·3.0h】CN Ch2 物理层：笔记 + 本班 PP
+ T + 浙大 
+DESCRIPTION:本时段计划（约 3.0h）：\n- [14:00-17:00] CN Ch2 物理
+ 层：笔记 + 本班 PPT + 浙大 44 题\n\n打开总控台勾选打卡
  与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·4.9h】CV 破冰：S1 复习课 + 
- 主线一 1-3 站
+DESCRIPTION:【下午主线开干·3.0h】CN Ch2 物理层：笔记 + 本
+ 班 PPT + 浙大 
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rhythm-2026-12-29-evening@final-sprint
+DTSTAMP:20261229T120400Z
+DTSTART;TZID=Asia/Shanghai:20261229T190000
+DTEND;TZID=Asia/Shanghai:20261229T191500
+SUMMARY:【晚间刷题保温开干·5.3h】CV 主线一破冰：文字考
+ 纲红线 + Ch1-3 笔记与原
+DESCRIPTION:本时段计划（约 5.3h）：\n- [18:15-20:45] CV 主线一
+ 破冰：文字考纲红线 + Ch1-3 笔记与原版 PPT\n- [21:00-23:00] 
+ OS Ch1-2(+2.1) 精简笔记 + 原版课件 + 浙大 30 题\n- [23:05-23:5
+ 0] 文字考纲红线速览：CV 删减边界 + 毛概三师范围（不
+ 看长复习视频）\n\n打开总控台勾选打卡与一键直开资料
+ 。
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT5M
+DESCRIPTION:【晚间刷题保温开干·5.3h】CV 主线一破冰：文字
+ 考纲红线 + Ch1-3 笔记与原
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-30-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261230T080000
 DTEND;TZID=Asia/Shanghai:20261230T081500
 SUMMARY:【上午攻坚开干·4.0h】CN 重点章 Ch3 链路层（上）
- ：笔记 + STP/自
+ ：笔记 + 本班 PP
 DESCRIPTION:本时段计划（约 4.0h）：\n- [08:00-12:00] CN 重点章 
- Ch3 链路层（上）：笔记 + STP/自适应树 + 浙大 85 题\n\n打
+ Ch3 链路层（上）：笔记 + 本班 PPT + STP + 浙大 85 题\n\n打
  开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
 DESCRIPTION:【上午攻坚开干·4.0h】CN 重点章 Ch3 链路层（上
- ）：笔记 + STP/自
+ ）：笔记 + 本班 PP
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-30-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261230T130000
 DTEND;TZID=Asia/Shanghai:20261230T131500
 SUMMARY:【下午主线开干·4.0h】CV 主线一收官：Harris + SIFT + 
  RAN
 DESCRIPTION:本时段计划（约 4.0h）：\n- [13:00-17:00] CV 主线一
- 收官：Harris + SIFT + RANSAC + 金字塔\n\n打开总控台勾选打
- 卡与一键直开资料。
+ 收官：Harris + SIFT + RANSAC + 金字塔（笔记+PPT）\n\n打开总
+ 控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
@@ -362,43 +368,43 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-30-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261230T190000
 DTEND;TZID=Asia/Shanghai:20261230T191500
-SUMMARY:【晚间刷题保温开干·4.6h】OS 重点章 Ch3 进程 + Ch4 
+SUMMARY:【晚间刷题保温开干·4.7h】OS 重点章 Ch3 进程 + Ch4 
  线程：笔记 + 
-DESCRIPTION:本时段计划（约 4.6h）：\n- [18:50-21:50] OS 重点章 
- Ch3 进程 + Ch4 线程：笔记 + 浙大 43 题 + 408 核心\n- [22:00-2
- 3:40] 毛概阅卷红线 + 选择题导论/1-2章\n\n打开总控台勾
- 选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 4.7h）：\n- [18:50-21:50] OS 重点章 
+ Ch3 进程 + Ch4 线程：笔记 + 原版课件 + 浙大 43 题 + 408 核
+ 心\n- [22:00-23:40] 毛概阅卷红线 + 选择题导论/1-2章\n\n打
+ 开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·4.6h】OS 重点章 Ch3 进程 + C
+DESCRIPTION:【晚间刷题保温开干·4.7h】OS 重点章 Ch3 进程 + C
  h4 线程：笔记 + 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-31-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261231T080000
 DTEND;TZID=Asia/Shanghai:20261231T081500
-SUMMARY:【上午攻坚开干·4.0h】TOC 考纲红线 + Ch1 集合/关系/
- 可数性
-DESCRIPTION:本时段计划（约 4.0h）：\n- [08:00-09:40] TOC 考纲红
- 线 + Ch1 集合/关系/可数性\n- [09:50-12:30] 【必到】LDSDT 点
- 名课 + 对齐队友进度\n\n打开总控台勾选打卡与一键直开
- 资料。
+SUMMARY:【上午攻坚开干·4.2h】TOC 考纲红线 + Ch1 集合/关系/
+ 可数性（笔记+
+DESCRIPTION:本时段计划（约 4.2h）：\n- [08:00-09:30] TOC 考纲红
+ 线 + Ch1 集合/关系/可数性（笔记+顾实 PPT）\n- [09:50-12:30]
+  【必到】LDSDT 点名课 + 对齐队友进度（含签到缓冲）\n\
+ n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【上午攻坚开干·4.0h】TOC 考纲红线 + Ch1 集合/关
- 系/可数性
+DESCRIPTION:【上午攻坚开干·4.2h】TOC 考纲红线 + Ch1 集合/关
+ 系/可数性（笔记+
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-31-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261231T130000
 DTEND;TZID=Asia/Shanghai:20261231T131500
 SUMMARY:【下午主线开干·4.8h】CN 重点章 Ch3 链路层（下）
@@ -416,32 +422,32 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2026-12-31-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20261231T190000
 DTEND;TZID=Asia/Shanghai:20261231T191500
-SUMMARY:【晚间刷题保温开干·3.7h】CV 主线二：成像几何 + 
+SUMMARY:【晚间刷题保温开干·3.8h】CV 主线二：成像几何 + 
  张正友 + 双目/结构光/I
-DESCRIPTION:本时段计划（约 3.7h）：\n- [19:00-22:15] CV 主线二
- ：成像几何 + 张正友 + 双目/结构光/ICP\n- [22:30-23:00] DDL 
- 核验：B/S 性能对比作业（23:59 截止）\n\n打开总控台勾
- 选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 3.8h）：\n- [19:00-22:15] CV 主线二
+ ：成像几何 + 张正友 + 双目/结构光/ICP（笔记+PPT）\n- [22
+ :30-23:00] DDL 核验：B/S 性能对比作业（23:59 截止）\n\n打
+ 开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.7h】CV 主线二：成像几何
+DESCRIPTION:【晚间刷题保温开干·3.8h】CV 主线二：成像几何
   + 张正友 + 双目/结构光/I
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-01-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270101T080000
 DTEND;TZID=Asia/Shanghai:20270101T081500
 SUMMARY:【上午攻坚开干·4.0h】CN 重点章 Ch4 网络层（上 · 3
  0分核心）：笔记
 DESCRIPTION:本时段计划（约 4.0h）：\n- [08:00-12:00] CN 重点章 
- Ch4 网络层（上 · 30分核心）：笔记 + 浙大 72 题 (含SDN)\n
- \n打开总控台勾选打卡与一键直开资料。
+ Ch4 网络层（上 · 30分核心）：笔记 + 本班 PPT + 浙大 72 
+ 题\n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
@@ -451,15 +457,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-01-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270101T130000
 DTEND;TZID=Asia/Shanghai:20270101T131500
 SUMMARY:【下午主线开干·5.0h】CV 主线三（迭代 LK 光流/分
  割）+ PCA/Eig
 DESCRIPTION:本时段计划（约 5.0h）：\n- [13:00-16:00] CV 主线三
- （迭代 LK 光流/分割）+ PCA/Eigenface/BoW\n- [16:10-18:10] 【占
- 位 2/6h】LDSDT 报告骨架与数据汇集\n\n打开总控台勾选打
- 卡与一键直开资料。
+ （迭代 LK 光流/分割）+ PCA/Eigenface/BoW（笔记+PPT）\n- [16:1
+ 0-18:10] 【占位 2/6h】LDSDT 报告骨架与数据汇集\n\n打开总
+ 控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
@@ -469,24 +475,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-01-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270101T190000
 DTEND;TZID=Asia/Shanghai:20270101T191500
-SUMMARY:【晚间刷题保温开干·3.7h】OS 重点章 Ch5 调度 + Ch6-7
+SUMMARY:【晚间刷题保温开干·3.8h】OS 重点章 Ch5 调度 + Ch6-7
   信号量 + 
-DESCRIPTION:本时段计划（约 3.7h）：\n- [19:00-22:45] OS 重点章 
- Ch5 调度 + Ch6-7 信号量 + Ch8 死锁（上）：笔记 + 浙大 88 
- 题\n\n打开总控台勾选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 3.8h）：\n- [19:00-22:45] OS 重点章 
+ Ch5 调度 + Ch6-7 信号量 + Ch8 死锁（上）：笔记 + 课件 + 
+ 浙大 87 题\n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.7h】OS 重点章 Ch5 调度 + C
+DESCRIPTION:【晚间刷题保温开干·3.8h】OS 重点章 Ch5 调度 + C
  h6-7 信号量 + 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-02-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270102T080000
 DTEND;TZID=Asia/Shanghai:20270102T081500
 SUMMARY:【上午攻坚开干·4.0h】CN 重点章 Ch4 网络层（下）
@@ -503,7 +509,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-02-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270102T130000
 DTEND;TZID=Asia/Shanghai:20270102T131500
 SUMMARY:【下午主线开干·4.0h】【占位 6/6h】LDSDT 报告定稿
@@ -520,32 +526,32 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-02-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270102T190000
 DTEND;TZID=Asia/Shanghai:20270102T191500
-SUMMARY:【晚间刷题保温开干·4.6h】CV 主线四收官：BP 手算 
- + CNN 参数 + BN
-DESCRIPTION:本时段计划（约 4.6h）：\n- [18:50-21:30] CV 主线四
- 收官：BP 手算 + CNN 参数 + BN + Self-Attention\n- [21:40-23:40] OS
-  重点章 Ch3-8 进程/同步/死锁 408 核心攻坚\n\n打开总控台
- 勾选打卡与一键直开资料。
+SUMMARY:【晚间刷题保温开干·4.7h】CV 主线四收官：BP 手算 
+ + CNN + BN + 
+DESCRIPTION:本时段计划（约 4.7h）：\n- [18:50-21:30] CV 主线四
+ 收官：BP 手算 + CNN + BN + Self-Attention（笔记+新补全 PPT）\
+ n- [21:40-23:40] OS 重点章 Ch3-8 进程/同步/死锁 408 核心攻坚
+ \n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·4.6h】CV 主线四收官：BP 手
- 算 + CNN 参数 + BN
+DESCRIPTION:【晚间刷题保温开干·4.7h】CV 主线四收官：BP 手
+ 算 + CNN + BN + 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-03-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270103T080000
 DTEND;TZID=Asia/Shanghai:20270103T081500
 SUMMARY:【上午攻坚开干·3.5h】CN 重点章 Ch5 传输层（上 · 3
  0分核心）：笔记
 DESCRIPTION:本时段计划（约 3.5h）：\n- [08:00-11:30] CN 重点章 
- Ch5 传输层（上 · 30分核心）：笔记 + 浙大 51 题\n\n打开
- 总控台勾选打卡与一键直开资料。
+ Ch5 传输层（上 · 30分核心）：笔记 + 本班 PPT + 浙大 51 
+ 题\n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
@@ -555,101 +561,103 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-03-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270103T130000
 DTEND;TZID=Asia/Shanghai:20270103T131500
-SUMMARY:【下午主线开干·5.1h】TOC Ch2 自动机与正则语言
-DESCRIPTION:本时段计划（约 5.1h）：\n- [12:45-16:15] TOC Ch2 自
- 动机与正则语言\n- [16:30-18:10] CV 推导验收：S2 答疑 + 2017
- /2019 精选真题\n\n打开总控台勾选打卡与一键直开资料。
+SUMMARY:【下午主线开干·5.2h】TOC Ch2 自动机与正则语言（
+ 笔记+顾实 PPT）
+DESCRIPTION:本时段计划（约 5.2h）：\n- [12:45-16:15] TOC Ch2 自
+ 动机与正则语言（笔记+顾实 PPT）\n- [16:30-18:10] CV 首轮
+ 后总复习验收：S1/S2 串讲答疑 + 2017/2019 精选真题\n\n打
+ 开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·5.1h】TOC Ch2 自动机与正则语言
+DESCRIPTION:【下午主线开干·5.2h】TOC Ch2 自动机与正则语言
+ （笔记+顾实 PPT）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-03-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270103T190000
 DTEND;TZID=Asia/Shanghai:20270103T191500
-SUMMARY:【晚间刷题保温开干·4.0h】OS 重点章 Ch9 主存 + Ch10 
+SUMMARY:【晚间刷题保温开干·4.2h】OS 重点章 Ch9 主存 + Ch10 
  虚存（上）：笔
-DESCRIPTION:本时段计划（约 4.0h）：\n- [19:00-22:00] OS 重点章 
- Ch9 主存 + Ch10 虚存（上）：笔记 + 浙大 66 题\n- [22:10-22:5
- 0] Python 速检（无须重读笔记）：PTA 历史错题 18 题 + 易
- 错清单\n- [23:15-23:45] DDL 终检：LDSDT 报告 & CN hw6\n\n打开
- 总控台勾选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 4.2h）：\n- [19:00-22:00] OS 重点章 
+ Ch9 主存 + Ch10 虚存（上）：笔记 + 原版课件 + 浙大 66 题
+ \n- [22:10-22:50] Python 速检（无须重读笔记）：PTA 历史错
+ 题 18 题 + 12-29 官方复习指导\n- [23:15-23:45] DDL 终检：LDSDT
+  报告 & CN hw6\n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·4.0h】OS 重点章 Ch9 主存 + C
+DESCRIPTION:【晚间刷题保温开干·4.2h】OS 重点章 Ch9 主存 + C
  h10 虚存（上）：笔
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-04-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270104T080000
 DTEND;TZID=Asia/Shanghai:20270104T081500
-SUMMARY:【上午攻坚开干·4.0h】CN 重点章 Ch5 传输层（下）
+SUMMARY:【上午攻坚开干·4.3h】CN 重点章 Ch5 传输层（下）
  ：408 重点 106
-DESCRIPTION:本时段计划（约 4.0h）：\n- [08:00-11:00] CN 重点章 
- Ch5 传输层（下）：408 重点 106 题 + Reno/RTT 手算\n- [11:10-1
- 2:10] 追更伍赛 OS L31 + 记录删减与大题提示\n\n打开总控
- 台勾选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 4.3h）：\n- [08:00-11:00] CN 重点章 
+ Ch5 传输层（下）：408 重点 106 题 + Reno/RTT 手算\n- [11:05-1
+ 2:20] 毛概肖 1000 速刷 + 第 2/3 章简答与辨析 1-12\n\n打开
+ 总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【上午攻坚开干·4.0h】CN 重点章 Ch5 传输层（下
+DESCRIPTION:【上午攻坚开干·4.3h】CN 重点章 Ch5 传输层（下
  ）：408 重点 106
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-04-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270104T130000
 DTEND;TZID=Asia/Shanghai:20270104T131500
-SUMMARY:【下午主线开干·4.9h】TOC Ch3 CFL + PDA + 强版泵引理 (
+SUMMARY:【下午主线开干·5.1h】TOC Ch3 CFL + PDA + 强版泵引理 (
  |
-DESCRIPTION:本时段计划（约 4.9h）：\n- [13:00-16:15] TOC Ch3 CFL +
-  PDA + 强版泵引理 (|vxy|≤n)\n- [16:30-18:15] CV 闭卷手写 2020-
+DESCRIPTION:本时段计划（约 5.1h）：\n- [13:30-16:45] TOC Ch3 CFL +
+  PDA + 强版泵引理 (|vxy|≤n)\n- [16:55-18:40] CV 闭卷手写 2020-
  2023 高频真题\n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.9h】TOC Ch3 CFL + PDA + 强版泵引
+DESCRIPTION:【下午主线开干·5.1h】TOC Ch3 CFL + PDA + 强版泵引
  理 (|
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-04-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270104T190000
 DTEND;TZID=Asia/Shanghai:20270104T191500
-SUMMARY:【晚间刷题保温开干·3.8h】OS 重点章 Ch9-10 内存/虚
+SUMMARY:【晚间刷题保温开干·3.3h】OS 重点章 Ch9-10 内存/虚
  存 408 重点 1
-DESCRIPTION:本时段计划（约 3.8h）：\n- [19:00-21:30] OS 重点章 
- Ch9-10 内存/虚存 408 重点 166 题攻坚\n- [21:40-23:00] 毛概肖 
- 1000 速刷 + 第 2/3 章简答与辨析 1-12\n\n打开总控台勾选打
+DESCRIPTION:本时段计划（约 3.3h）：\n- [19:30-22:45] OS 重点章 
+ Ch9-10 内存/虚存 408 重点 166 题攻坚\n\n打开总控台勾选打
  卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.8h】OS 重点章 Ch9-10 内存/
+DESCRIPTION:【晚间刷题保温开干·3.3h】OS 重点章 Ch9-10 内存/
  虚存 408 重点 1
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-05-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270105T080000
 DTEND;TZID=Asia/Shanghai:20270105T081500
 SUMMARY:【上午攻坚开干·4.0h】CN Ch6 应用层 + Ch7 安全 + SDN
  ：笔记
 DESCRIPTION:本时段计划（约 4.0h）：\n- [08:00-12:00] CN Ch6 应用
- 层 + Ch7 安全 + SDN：笔记 + 浙大 53 题 + Ch7 24 题\n\n打开总
- 控台勾选打卡与一键直开资料。
+ 层 + Ch7 安全 + SDN：笔记 + 本班 PPT + 浙大 53 题 + Ch7 24 题
+ \n\n打开总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
@@ -659,7 +667,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-05-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270105T130000
 DTEND;TZID=Asia/Shanghai:20270105T131500
 SUMMARY:【下午主线开干·5.0h】TOC Ch4 图灵机 + UTM + 原始/μ-
@@ -677,25 +685,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-05-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270105T190000
 DTEND;TZID=Asia/Shanghai:20270105T191500
-SUMMARY:【晚间刷题保温开干·3.7h】OS Ch11 磁盘(必考) + Ch12 I
+SUMMARY:【晚间刷题保温开干·3.8h】OS Ch11 磁盘(必考) + Ch12 I
  /O + 
-DESCRIPTION:本时段计划（约 3.7h）：\n- [19:00-21:15] OS Ch11 磁
- 盘(必考) + Ch12 I/O + Ch13-15 文件/变参 inode：笔记 + 浙大 54
-  题\n- [21:25-22:55] 毛概同步末课范围 + 导论/1/4/6章简答与
- 辨析 13-24\n\n打开总控台勾选打卡与一键直开资料。
+DESCRIPTION:本时段计划（约 3.8h）：\n- [19:00-21:15] OS Ch11 磁
+ 盘(必考) + Ch12 I/O + Ch13-15 文件/变参 inode：笔记 + 课件 + 
+ 浙大 54 题\n- [21:25-22:55] 毛概同步末课范围 + 导论/1/4/6章
+ 简答与辨析 13-24\n\n打开总控台勾选打卡与一键直开资料
+ 。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.7h】OS Ch11 磁盘(必考) + Ch
+DESCRIPTION:【晚间刷题保温开干·3.8h】OS Ch11 磁盘(必考) + Ch
  12 I/O + 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-06-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270106T080000
 DTEND;TZID=Asia/Shanghai:20270106T081500
 SUMMARY:【上午攻坚开干·3.5h】CV 限时闭卷：2024 & 2025 两场
@@ -712,42 +721,44 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-06-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270106T130000
 DTEND;TZID=Asia/Shanghai:20270106T131500
-SUMMARY:【下午主线开干·5.1h】CV 错题清零 + 14 章概念简答
+SUMMARY:【下午主线开干·4.7h】CV 错题清零 + 14 章概念简答
  背诵
-DESCRIPTION:本时段计划（约 5.1h）：\n- [12:45-15:45] CV 错题清
- 零 + 14 章概念简答背诵\n- [16:00-18:10] TOC Ch5 不可判定性
+DESCRIPTION:本时段计划（约 4.7h）：\n- [12:45-15:15] CV 错题清
+ 零 + 14 章概念简答背诵\n- [15:25-17:35] TOC Ch5 不可判定性
  与归约（禁一句 Rice）\n\n打开总控台勾选打卡与一键直
  开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·5.1h】CV 错题清零 + 14 章概念简
+DESCRIPTION:【下午主线开干·4.7h】CV 错题清零 + 14 章概念简
  答背诵
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-06-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270106T190000
 DTEND;TZID=Asia/Shanghai:20270106T191500
-SUMMARY:【晚间刷题保温开干·4.0h】毛概 9 大论述母题 + 前 
+SUMMARY:【晚间刷题保温开干·4.6h】毛概 9 大论述母题 + 前 
  3 学期精校卷
-DESCRIPTION:本时段计划（约 4.0h）：\n- [19:00-23:00] 毛概 9 大
- 论述母题 + 前 3 学期精校卷\n\n打开总控台勾选打卡与一
- 键直开资料。
+DESCRIPTION:本时段计划（约 4.6h）：\n- [18:45-21:45] 毛概 9 大
+ 论述母题 + 前 3 学期精校卷\n- [21:50-22:40] 首轮后总复习
+ 串讲：高艺 CN L16 (SDN) & 伍赛 OS L30\n- [22:40-23:25] 首轮后
+ 总复习串讲：伍赛 OS L31 最终删减与大题提示\n\n打开总
+ 控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·4.0h】毛概 9 大论述母题 + 
+DESCRIPTION:【晚间刷题保温开干·4.6h】毛概 9 大论述母题 + 
  前 3 学期精校卷
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-07-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270107T080000
 DTEND;TZID=Asia/Shanghai:20270107T081500
 SUMMARY:【上午攻坚开干·3.5h】CV 白纸盲默：7 推导 + 5 图 + 
@@ -764,24 +775,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-07-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270107T130000
 DTEND;TZID=Asia/Shanghai:20270107T131500
-SUMMARY:【下午主线开干·4.5h】CV 官方 L14/L16 PPT 逐页查漏 + 
- 7 条
+SUMMARY:【下午主线开干·4.5h】CV 官方 L14/L16 复习 PPT + 17_Tr
 DESCRIPTION:本时段计划（约 4.5h）：\n- [12:45-14:45] CV 官方 L14
- /L16 PPT 逐页查漏 + 7 条避坑\n- [15:00-17:30] CN LKJ 核心英文
- 百题精选攻坚\n\n打开总控台勾选打卡与一键直开资料。
+ /L16 复习 PPT + 17_TrainingTips 逐页查漏 + 7 条避坑\n- [15:00-17
+ :30] CN LKJ 核心英文百题精选攻坚\n\n打开总控台勾选打卡
+ 与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.5h】CV 官方 L14/L16 PPT 逐页查
- 漏 + 7 条
+DESCRIPTION:【下午主线开干·4.5h】CV 官方 L14/L16 复习 PPT + 17
+ _Tr
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-07-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270107T190000
 DTEND;TZID=Asia/Shanghai:20270107T191500
 SUMMARY:【晚间刷题保温开干·4.5h】毛概最新 3 套真题 + 伏
@@ -799,7 +810,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-08-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270108T080000
 DTEND;TZID=Asia/Shanghai:20270108T081500
 SUMMARY:【上午攻坚开干·3.5h】CV 考前复盘：速通讲义 + 红
@@ -816,7 +827,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-08-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270108T190000
 DTEND;TZID=Asia/Shanghai:20270108T191500
 SUMMARY:【晚间刷题保温开干·6.1h】毛概总决战：6 套错题 +
@@ -833,7 +844,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-09-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270109T080000
 DTEND;TZID=Asia/Shanghai:20270109T081500
 SUMMARY:【上午攻坚开干·4.0h】毛概考前极速扫描（框架 + 
@@ -850,7 +861,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-09-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270109T130000
 DTEND;TZID=Asia/Shanghai:20270109T131500
 SUMMARY:【下午主线开干·0.5h】DDL 核验：上传计算理论 HW2
@@ -867,7 +878,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-09-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270109T190000
 DTEND;TZID=Asia/Shanghai:20270109T191500
 SUMMARY:【晚间刷题保温开干·5.1h】CN 4.5 决战启动：25-26 & 2
@@ -884,7 +895,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-10-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270110T080000
 DTEND;TZID=Asia/Shanghai:20270110T081500
 SUMMARY:【上午攻坚开干·4.0h】CN 历年真题 (23-24/21-22/18-19A)
@@ -900,7 +911,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-10-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270110T130000
 DTEND;TZID=Asia/Shanghai:20270110T131500
 SUMMARY:【下午主线开干·4.5h】CN 30分大题纯手算 + 错题清
@@ -917,7 +928,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-10-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270110T190000
 DTEND;TZID=Asia/Shanghai:20270110T191500
 SUMMARY:【晚间刷题保温开干·4.0h】CN 收口：14 页突击 + 中
@@ -935,7 +946,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-11-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270111T080000
 DTEND;TZID=Asia/Shanghai:20270111T081500
 SUMMARY:【上午攻坚开干·1.8h】CN 考前扫雷：五大陷阱 + 端
@@ -952,95 +963,95 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-11-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270111T130000
 DTEND;TZID=Asia/Shanghai:20270111T131500
-SUMMARY:【下午主线开干·4.7h】TOC 决战上：107 真题清零 + 21
+SUMMARY:【下午主线开干·4.8h】TOC 决战上：107 真题清零 + 21
  -26 真题 
-DESCRIPTION:本时段计划（约 4.7h）：\n- [13:30-17:15] TOC 决战上
+DESCRIPTION:本时段计划（约 4.8h）：\n- [13:30-17:15] TOC 决战上
  ：107 真题清零 + 21-26 真题 + 郑乾 20 题模考\n- [17:20-18:20]
   Python 必刷：23-24 理论期末卷 & 25-26 平行班真题\n\n打开
  总控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.7h】TOC 决战上：107 真题清零 
+DESCRIPTION:【下午主线开干·4.8h】TOC 决战上：107 真题清零 
  + 21-26 真题 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-11-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270111T190000
 DTEND;TZID=Asia/Shanghai:20270111T191500
-SUMMARY:【晚间刷题保温开干·3.9h】TOC 决战下：默写 8 个原
+SUMMARY:【晚间刷题保温开干·4.0h】TOC 决战下：默写 8 个原
  书证明 + 归约五要素
-DESCRIPTION:本时段计划（约 3.9h）：\n- [19:00-21:40] TOC 决战下
+DESCRIPTION:本时段计划（约 4.0h）：\n- [19:00-21:40] TOC 决战下
  ：默写 8 个原书证明 + 归约五要素\n- [21:45-23:00] Python 30 
  分编程真题热身：历年实验真题 + 四类模板\n\n打开总控
  台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.9h】TOC 决战下：默写 8 
+DESCRIPTION:【晚间刷题保温开干·4.0h】TOC 决战下：默写 8 
  个原书证明 + 归约五要素
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-12-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T080000
 DTEND;TZID=Asia/Shanghai:20270112T081500
-SUMMARY:【上午攻坚开干·1.7h】TOC 考前 45m：封闭性 3/5/4 + 
+SUMMARY:【上午攻坚开干·3.1h】TOC 考前 45m：封闭性 3/5/4 + 
  归约五要素
-DESCRIPTION:本时段计划（约 1.7h）：\n- [07:00-07:45] TOC 考前 45
- m：封闭性 3/5/4 + 归约五要素\n- [10:15-12:40] 🚌 玉泉 → 
+DESCRIPTION:本时段计划（约 3.1h）：\n- [07:00-07:45] TOC 考前 45
+ m：封闭性 3/5/4 + 归约五要素\n- [10:15-12:30] 🚌 玉泉 → 
  紫金港转场 + 午餐 + 40m 午休\n\n打开总控台勾选打卡与
  一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【上午攻坚开干·1.7h】TOC 考前 45m：封闭性 3/5/4 
+DESCRIPTION:【上午攻坚开干·3.1h】TOC 考前 45m：封闭性 3/5/4 
  + 归约五要素
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-12-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T130000
 DTEND;TZID=Asia/Shanghai:20270112T131500
-SUMMARY:【下午主线开干·2.4h】Python 考前 2.5h：错题清零 + 
+SUMMARY:【下午主线开干·2.5h】Python 考前 2.5h：错题清零 + 
  限时模拟热身
-DESCRIPTION:本时段计划（约 2.4h）：\n- [12:40-15:05] Python 考前
+DESCRIPTION:本时段计划（约 2.5h）：\n- [12:40-15:10] Python 考前
   2.5h：错题清零 + 限时模拟热身 + 编程模板\n\n打开总控
  台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·2.4h】Python 考前 2.5h：错题清零
+DESCRIPTION:【下午主线开干·2.5h】Python 考前 2.5h：错题清零
   + 限时模拟热身
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-12-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270112T190000
 DTEND;TZID=Asia/Shanghai:20270112T191500
-SUMMARY:【晚间刷题保温开干·3.7h】OS 5.0 决战启动：限时 12
+SUMMARY:【晚间刷题保温开干·3.8h】OS 5.0 决战启动：限时 12
  0m 盲考 24-25
-DESCRIPTION:本时段计划（约 3.7h）：\n- [19:30-23:15] OS 5.0 决战
+DESCRIPTION:本时段计划（约 3.8h）：\n- [19:30-23:15] OS 5.0 决战
  启动：限时 120m 盲考 24-25 完整真题 + 复盘\n\n打开总控
  台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【晚间刷题保温开干·3.7h】OS 5.0 决战启动：限
+DESCRIPTION:【晚间刷题保温开干·3.8h】OS 5.0 决战启动：限
  时 120m 盲考 24-25
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-13-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270113T080000
 DTEND;TZID=Asia/Shanghai:20270113T081500
 SUMMARY:【上午攻坚开干·4.0h】OS 五大高频大题手算（每类 
@@ -1057,25 +1068,25 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-13-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270113T130000
 DTEND;TZID=Asia/Shanghai:20270113T131500
-SUMMARY:【下午主线开干·4.5h】OS 浙大 282 题全清 + 精读 23-2
+SUMMARY:【下午主线开干·4.5h】OS 浙大 280 题全清 + 精读 23-2
  4 7 图
-DESCRIPTION:本时段计划（约 4.5h）：\n- [13:00-15:30] OS 浙大 282
+DESCRIPTION:本时段计划（约 4.5h）：\n- [13:00-15:30] OS 浙大 280
   题全清 + 精读 23-24 7 图回忆卷\n- [15:40-17:40] OS 历年综合
  专题 (19 题) + 26-27 复习精选 (23 题)\n\n打开总控台勾选打
  卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.5h】OS 浙大 282 题全清 + 精读 
+DESCRIPTION:【下午主线开干·4.5h】OS 浙大 280 题全清 + 精读 
  23-24 7 图
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-13-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270113T190000
 DTEND;TZID=Asia/Shanghai:20270113T191500
 SUMMARY:【晚间刷题保温开干·4.3h】OS 扫雷伍赛复习 PPT + 搭
@@ -1092,7 +1103,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-14-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270114T080000
 DTEND;TZID=Asia/Shanghai:20270114T081500
 SUMMARY:【上午攻坚开干·3.5h】OS 3 张双面 A4 终稿排版 + 六
@@ -1109,25 +1120,25 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-14-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270114T130000
 DTEND;TZID=Asia/Shanghai:20270114T131500
-SUMMARY:【下午主线开干·4.7h】🖨️ 双面打印 3 张 A4 + 10 
+SUMMARY:【下午主线开干·4.8h】🖨️ 双面打印 3 张 A4 + 10 
  题 3-5 秒检
-DESCRIPTION:本时段计划（约 4.7h）：\n- [12:30-13:45] 🖨️ 双
+DESCRIPTION:本时段计划（约 4.8h）：\n- [12:30-13:45] 🖨️ 双
  面打印 3 张 A4 + 10 题 3-5 秒检索压测\n- [14:00-17:30] OS 手
- 持纸质 A4 限时 120m 第二套综合模考 + 复盘\n\n打开总控
- 台勾选打卡与一键直开资料。
+ 持纸质 A4 限时 120m 第二套综合模考 + 90m 复盘\n\n打开总
+ 控台勾选打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【下午主线开干·4.7h】🖨️ 双面打印 3 张 A4 + 1
+DESCRIPTION:【下午主线开干·4.8h】🖨️ 双面打印 3 张 A4 + 1
  0 题 3-5 秒检
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-14-evening@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270114T190000
 DTEND;TZID=Asia/Shanghai:20270114T191500
 SUMMARY:【晚间刷题保温开干·4.0h】OS 全站错题清零 + 重点
@@ -1144,29 +1155,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-15-morning@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270115T080000
 DTEND;TZID=Asia/Shanghai:20270115T081500
-SUMMARY:【上午攻坚开干·1.8h】OS 考前 2h：纸质 3 张 A4 分区
+SUMMARY:【上午攻坚开干·2.0h】OS 考前 2h：纸质 3 张 A4 分区
  索引 + 五大
-DESCRIPTION:本时段计划（约 1.8h）：\n- [08:00-10:00] OS 考前 2h
+DESCRIPTION:本时段计划（约 2.0h）：\n- [08:00-10:00] OS 考前 2h
  ：纸质 3 张 A4 分区索引 + 五大易错\n\n打开总控台勾选
  打卡与一键直开资料。
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT5M
-DESCRIPTION:【上午攻坚开干·1.8h】OS 考前 2h：纸质 3 张 A4 
+DESCRIPTION:【上午攻坚开干·2.0h】OS 考前 2h：纸质 3 张 A4 
  分区索引 + 五大
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rhythm-2027-01-15-afternoon@final-sprint
-DTSTAMP:20261229T105108Z
+DTSTAMP:20261229T120400Z
 DTSTART;TZID=Asia/Shanghai:20270115T130000
 DTEND;TZID=Asia/Shanghai:20270115T131500
 SUMMARY:【下午主线开干·0.5h】考后提醒：01-17 23:59 计网期
  末 Projec
-DESCRIPTION:本时段计划（约 0.5h）：\n- [15:00-16:00] 考后提醒
+DESCRIPTION:本时段计划（约 0.5h）：\n- [15:00-15:30] 考后提醒
  ：01-17 23:59 计网期末 Project\n\n打开总控台勾选打卡与一
  键直开资料。
 BEGIN:VALARM
