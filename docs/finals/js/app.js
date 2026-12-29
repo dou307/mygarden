@@ -353,7 +353,7 @@
       <span class="drag-handle" aria-hidden="true" title="${canDrag ? "拖拽排序" : ""}"${canDrag ? "" : ' style="visibility:hidden;cursor:default"'}>⋮⋮</span>
       <input type="checkbox" data-action="toggle" data-task-id="${esc(task.id)}" ${completed ? "checked" : ""} aria-label="完成 ${esc(task.title)}">
       <div class="task-main">
-        <div class="task-meta"><span class="subject-badge" style="--subject-color:${esc(subject.color)}">${esc(subject.short || subject.name)}</span>${task.tag ? `<span class="tag ${task.tag.includes("考试") ? "tag-exam" : task.tag.includes("DDL") ? "tag-ddl" : ""}">${esc(task.tag)}</span>` : ""}${task.postponedFrom ? `<span class="mini-tag">顺延自 ${formatDate(task.postponedFrom)}</span>` : ""}</div>
+        <div class="task-meta"><span class="subject-badge" style="--subject-color:${esc(subject.color)}">${esc(subject.short || subject.name)}</span>${task.tag ? `<span class="tag ${task.tag.includes("考试") ? "tag-exam" : task.tag.includes("DDL") ? "tag-ddl" : ""}">${esc(task.tag)}</span>` : ""}${task.postponedFrom ? `<span class="mini-tag">${task.postponedFrom > date ? "调自" : "顺延自"} ${formatDate(task.postponedFrom)}</span>` : ""}</div>
         <div class="task-title">${esc(task.title)}</div>
         <p class="task-detail">${esc(task.detail || "")}</p>
         ${actionButtons ? `<div class="task-links">${actionButtons}</div>` : ""}

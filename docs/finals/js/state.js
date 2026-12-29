@@ -10,6 +10,13 @@
   const SLOT_NAMES = ["morning", "afternoon", "evening"];
   const SAFE_URL_RE = /^https?:\/\//i;
 
+  function isValidIsoDate(value) {
+    if (typeof value !== "string" || !DAY_RE.test(value)) return false;
+    const [y, m, d] = value.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
   function isSafeAction(action) {
     if (!action || typeof action !== "object") return false;
     if (action.kind === "local") return typeof action.resourceId === "string" && action.resourceId.length > 0;
@@ -58,6 +65,7 @@
       version: VERSION,
       completed: {},
       postponed: {},
+      rescheduled: {},
       backlog: [],
       customTasks: [],
       deletedCustom: {},
@@ -97,6 +105,7 @@
       version: VERSION,
       completed: { ...(value.completed || {}) },
       postponed: { ...(value.postponed || {}) },
+      rescheduled: { ...(value.rescheduled || {}) },
       backlog: Array.isArray(value.backlog) ? clone(value.backlog) : [],
       customTasks: Array.isArray(value.customTasks) ? clone(value.customTasks) : [],
       deletedCustom: { ...(value.deletedCustom || {}) },
@@ -116,9 +125,19 @@
     if (input.version != null && Number(input.version) !== VERSION) {
       throw new Error("进度版本不兼容");
     }
-    for (const key of ["completed", "postponed", "focusMinutes", "focusMinutesByDay", "reflections"]) {
+    for (const key of ["completed", "postponed", "rescheduled", "focusMinutes", "focusMinutesByDay", "reflections"]) {
       if (input[key] != null && (typeof input[key] !== "object" || Array.isArray(input[key]))) {
         throw new Error(`${key} 字段格式无效`);
+      }
+    }
+    for (const [taskId, targetDate] of Object.entries(input.postponed || {})) {
+      if (!taskId || !isValidIsoDate(targetDate)) {
+        throw new Error("postponed 记录包含非法日期");
+      }
+    }
+    for (const [taskId, targetDate] of Object.entries(input.rescheduled || {})) {
+      if (!taskId || !isValidIsoDate(targetDate)) {
+        throw new Error("rescheduled 记录包含非法日期");
       }
     }
     if (input.backlog != null && !Array.isArray(input.backlog)) throw new Error("backlog 字段格式无效");
@@ -130,7 +149,7 @@
       throw new Error("slotOverrides 字段格式无效");
     }
     for (const [date, record] of Object.entries(input.taskOrderByDate || {})) {
-      if (!DAY_RE.test(date) || !record || typeof record !== "object" || !Array.isArray(record.order)) {
+      if (!isValidIsoDate(date) || !record || typeof record !== "object" || !Array.isArray(record.order)) {
         throw new Error("taskOrderByDate 记录格式无效");
       }
       if (record.order.some((id) => typeof id !== "string" || !id)) {
@@ -149,7 +168,7 @@
       }
     }
     for (const task of input.customTasks || []) {
-      if (!task || typeof task !== "object" || !task.id || !DAY_RE.test(task.date || "")) {
+      if (!task || typeof task !== "object" || !task.id || !isValidIsoDate(task.date || "")) {
         throw new Error("自定义任务缺少有效 id 或 date");
       }
       if (!task.title || !["morning", "afternoon", "evening", "flex"].includes(task.slot)) {
@@ -215,8 +234,20 @@
     const records = allTaskRecords(schedule, state);
     const result = [];
     const backlogIds = new Set(state.backlog.map((item) => item.id));
+    const activeOverrideDate = (taskId, source) => {
+      if (!source) return "";
+      const explicit = state.rescheduled[taskId];
+      if (isValidIsoDate(explicit)) {
+        return explicit !== source.date ? explicit : "";
+      }
+      const targetDate = state.postponed[taskId];
+      if (isValidIsoDate(targetDate) && targetDate > source.date) {
+        return targetDate;
+      }
+      return "";
+    };
     const addEffective = (task, effectiveDate, postponedFrom) => {
-      if (!task || task.date !== effectiveDate || state.deletedCustom[task.id] || state.postponed[task.id] !== undefined || backlogIds.has(task.id)) {
+      if (!task || task.date !== effectiveDate || state.deletedCustom[task.id] || activeOverrideDate(task.id, task) || backlogIds.has(task.id)) {
         return;
       }
       const override = state.slotOverrides[task.id];
@@ -231,16 +262,17 @@
       });
     };
     for (const task of Object.values(index.byId)) {
-      if (task.date === date && !state.postponed[task.id]) addEffective(task, date);
+      if (task.date === date && !activeOverrideDate(task.id, task)) addEffective(task, date);
     }
     for (const task of state.customTasks || []) {
-      if (!state.deletedCustom[task.id] && task.date === date && !state.postponed[task.id]) {
+      if (!state.deletedCustom[task.id] && task.date === date && !activeOverrideDate(task.id, task)) {
         addEffective({ ...clone(task), custom: true }, date);
       }
     }
-    for (const [taskId, targetDate] of Object.entries(state.postponed)) {
-      if (targetDate !== date || !records[taskId] || backlogIds.has(taskId)) continue;
+    const overriddenIds = new Set([...Object.keys(state.postponed), ...Object.keys(state.rescheduled)]);
+    for (const taskId of overriddenIds) {
       const source = records[taskId];
+      if (!source || activeOverrideDate(taskId, source) !== date || backlogIds.has(taskId)) continue;
       const override = state.slotOverrides[taskId];
       result.push({
         ...clone(source),
@@ -277,10 +309,18 @@
   }
 
   function postponeTask(state, taskId, fromDate, toDate) {
+    if ((fromDate != null && !isValidIsoDate(fromDate)) || (!toDate && !isValidIsoDate(fromDate))) {
+      throw new Error("延期日期无效");
+    }
     const target = toDate || addDays(fromDate, 1);
     return mutate(state, (next) => {
-      if (!DAY_RE.test(target)) throw new Error("延期日期无效");
-      next.postponed[taskId] = target;
+      if (!isValidIsoDate(target)) throw new Error("延期日期无效");
+      if (next.rescheduled[taskId]) {
+        next.rescheduled[taskId] = target;
+        delete next.postponed[taskId];
+      } else {
+        next.postponed[taskId] = target;
+      }
       next.backlog = next.backlog.filter((item) => item.id !== taskId);
     });
   }
@@ -288,6 +328,7 @@
   function undoPostpone(state, taskId) {
     return mutate(state, (next) => {
       delete next.postponed[taskId];
+      delete next.rescheduled[taskId];
     });
   }
 
@@ -305,24 +346,27 @@
         });
       }
       delete next.postponed[task.id];
+      delete next.rescheduled[task.id];
     });
   }
 
   function restoreBacklog(state, taskId, date) {
     return mutate(state, (next) => {
+      if (date != null && !isValidIsoDate(date)) throw new Error("目标日期无效");
       const existing = next.backlog.find((item) => item.id === taskId);
       next.backlog = next.backlog.filter((item) => item.id !== taskId);
+      delete next.postponed[taskId];
       if (date && (!existing || existing.originalDate !== date)) {
-        next.postponed[taskId] = date;
+        next.rescheduled[taskId] = date;
       } else {
-        delete next.postponed[taskId];
+        delete next.rescheduled[taskId];
       }
     });
   }
 
   function addCustomTask(state, task) {
     return mutate(state, (next) => {
-      if (!task || !task.title || !DAY_RE.test(task.date || "")) throw new Error("自定义任务信息不完整");
+      if (!task || !task.title || !isValidIsoDate(task.date || "")) throw new Error("自定义任务信息不完整");
       if (!["morning", "afternoon", "evening", "flex"].includes(task.slot)) throw new Error("自定义任务时段无效");
       const id = task.id || `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const safeActions = Array.isArray(task.actions) ? clone(task.actions) : [];
@@ -423,9 +467,22 @@
   function mergeStates(leftInput, rightInput) {
     const left = normalizeState(leftInput);
     const right = normalizeState(rightInput);
-    const completed = { ...left.completed };
-    for (const [key, value] of Object.entries(right.completed)) completed[key] = Boolean(completed[key] || value);
-    const postponed = { ...left.postponed, ...right.postponed };
+    const completed = {};
+    for (const key of new Set([...Object.keys(left.completed), ...Object.keys(right.completed)])) {
+      completed[key] = Boolean(left.completed[key] || right.completed[key]);
+    }
+    const deletedCustom = {};
+    for (const key of new Set([...Object.keys(left.deletedCustom), ...Object.keys(right.deletedCustom)])) {
+      deletedCustom[key] = Boolean(left.deletedCustom[key] || right.deletedCustom[key]);
+    }
+    const postponed = { ...left.postponed };
+    for (const [key, value] of Object.entries(right.postponed)) {
+      if (!postponed[key] || String(value) > String(postponed[key])) postponed[key] = value;
+    }
+    const rescheduled = { ...left.rescheduled };
+    for (const [key, value] of Object.entries(right.rescheduled)) {
+      if (!rescheduled[key] || String(value) > String(rescheduled[key])) rescheduled[key] = value;
+    }
     const focusMinutes = { ...left.focusMinutes };
     for (const [key, value] of Object.entries(right.focusMinutes)) {
       focusMinutes[key] = Math.max(Number(focusMinutes[key]) || 0, Number(value) || 0);
@@ -462,9 +519,10 @@
       version: VERSION,
       completed,
       postponed,
+      rescheduled,
       backlog: [...backlogById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
       customTasks: [...customById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
-      deletedCustom: { ...left.deletedCustom, ...right.deletedCustom },
+      deletedCustom,
       focusMinutes,
       focusMinutesByDay,
       reflections,
