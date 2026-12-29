@@ -232,12 +232,51 @@ h3 { font-size: 14px; }
 .today-top-grid { display: block; width: 100%; margin-bottom: 14px; }
 .progress-strip { padding: 17px 18px; }
 .progress-strip h2 { margin-bottom: 12px; }
-.progress-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.progress-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .progress-stat { padding: 10px 11px; border-radius: 10px; background: var(--surface-2); }
 .progress-stat strong { display: block; font: 700 18px/1.2 var(--mono); }
 .progress-stat span { display: block; margin-top: 3px; color: var(--text-dim); font-size: 10px; }
 .progress-stat.is-ok strong { color: var(--ok); }
+.progress-stat.is-extra strong { color: var(--text-dim); }
 .progress-stat.is-purple strong { color: var(--obsidian); }
+.tier-zone {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: var(--radius);
+}
+.tier-zone.tier-core {
+  border: 1px solid var(--accent-ring);
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 24%, var(--surface));
+  box-shadow: var(--shadow);
+}
+.tier-zone.tier-extra {
+  border: 1.5px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface-2) 72%, var(--bg));
+}
+.tier-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.tier-head-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tier-head h2, .tier-head h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+.tier-badge {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: .02em; white-space: nowrap;
+}
+.tier-badge.is-core { background: var(--accent); color: #fff; }
+.tier-badge.is-extra { background: var(--surface-3); color: var(--text-dim); border: 1px solid var(--border-strong); }
+.tier-meta { color: var(--text-dim); font: 600 11.5px var(--mono); }
+.tier-extra-body {
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.tier-split-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+.tier-split-grid.has-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tier-card.tier-core { border-top: 3px solid var(--accent); }
+.tier-card.tier-extra { border: 1.5px dashed var(--border-strong); background: color-mix(in srgb, var(--surface-2) 60%, var(--surface)); box-shadow: none; }
 .bar { height: 7px; margin-top: 14px; overflow: hidden; border-radius: 99px; background: var(--surface-3); }
 .bar > i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--obsidian)); transition: width .25s; }
 .progress-note { margin: 10px 0 0; color: var(--text-dim); font-size: 11.5px; }
@@ -250,7 +289,7 @@ h3 { font-size: 14px; }
 .slot { padding: 14px 16px; box-shadow: none; }
 .slot.is-drop-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .slot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.slot-head h2 { margin: 0; font-size: 14px; }
+.slot-head h2, .slot-head h3 { margin: 0; font-size: 14px; }
 .slot-head .slot-hours { color: var(--text-faint); font: 11px var(--mono); }
 .task-list { display: grid; }
 .task-card {
@@ -424,8 +463,10 @@ tr:last-child td { border-bottom: 0; }
   .calendar-label + .calendar-label { display: none; }
   .calendar-progress { margin-top: 4px; font-size: 8.5px; }
   .cal-hours { display: none; }
-  .weapons-grid, .sync-grid { grid-template-columns: 1fr; }
-  .progress-numbers { gap: 6px; }
+  .weapons-grid, .sync-grid, .tier-split-grid.has-two { grid-template-columns: 1fr; }
+  .progress-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tier-zone { padding: 11px 10px; }
+  .tier-extra-body { padding: 2px 8px; }
   .progress-stat { padding: 8px 7px; }
   .progress-stat strong { font-size: 15px; }
   .task-card { grid-template-columns: 19px 15px minmax(0, 1fr); gap: 6px; }

@@ -224,6 +224,7 @@
         ...clone(task),
         date,
         slot: override?.slot || task.slot,
+        tier: task.tier === "extra" ? "extra" : "core",
         postponedFrom,
         postponed: Boolean(postponedFrom && postponedFrom !== date),
         completed: Boolean(state.completed[task.id]),
@@ -245,6 +246,7 @@
         ...clone(source),
         date,
         slot: override?.slot || source.slot,
+        tier: source.tier === "extra" ? "extra" : "core",
         postponedFrom: source.date,
         postponed: source.date !== date,
         completed: Boolean(state.completed[taskId]),
@@ -332,6 +334,7 @@
         custom: true,
         subject: task.subject || "cv",
         slot: task.slot,
+        tier: task.tier === "extra" ? "extra" : "core",
         time: task.time || "",
         hours: Number(task.hours) || 0.5,
         title: String(task.title).trim(),
@@ -521,14 +524,27 @@
 
   function progressForDay(schedule, state, date) {
     const tasks = getTasksForDate(schedule, state, date);
-    const total = tasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
-    const done = tasks.filter((task) => task.completed).reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
+    const coreTasks = tasks.filter((task) => task.tier !== "extra");
+    const extraTasks = tasks.filter((task) => task.tier === "extra");
+    const sumHours = (list) => list.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
+    const total = sumHours(tasks);
+    const done = sumHours(tasks.filter((task) => task.completed));
+    const coreDone = coreTasks.filter((task) => task.completed);
+    const extraDone = extraTasks.filter((task) => task.completed);
     return {
       tasks,
       doneCount: tasks.filter((task) => task.completed).length,
       totalCount: tasks.length,
       doneHours: done,
       totalHours: total,
+      coreDoneCount: coreDone.length,
+      coreTotalCount: coreTasks.length,
+      coreDoneHours: sumHours(coreDone),
+      coreTotalHours: sumHours(coreTasks),
+      extraDoneCount: extraDone.length,
+      extraTotalCount: extraTasks.length,
+      extraDoneHours: sumHours(extraDone),
+      extraTotalHours: sumHours(extraTasks),
     };
   }
 

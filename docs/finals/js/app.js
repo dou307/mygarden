@@ -193,16 +193,29 @@
 
   function totalProgress() {
     const tasks = days().flatMap((day) => getDayTasks(day.date));
-    const doneCount = tasks.filter((task) => task.completed).length;
-    const totalHours = tasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
-    const doneHours = tasks.filter((task) => task.completed).reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
-    return { tasks, doneCount, totalCount: tasks.length, doneHours, totalHours };
+    const coreTasks = tasks.filter((task) => task.tier !== "extra");
+    const extraTasks = tasks.filter((task) => task.tier === "extra");
+    const sumHours = (list) => list.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
+    const doneCount = coreTasks.filter((task) => task.completed).length;
+    const totalHours = sumHours(coreTasks);
+    const doneHours = sumHours(coreTasks.filter((task) => task.completed));
+    return {
+      tasks,
+      coreTasks,
+      extraTasks,
+      doneCount,
+      totalCount: coreTasks.length,
+      doneHours,
+      totalHours,
+      extraDoneCount: extraTasks.filter((task) => task.completed).length,
+      extraTotalCount: extraTasks.length,
+    };
   }
 
   function renderSidebar() {
     const todayProgress = State.progressForDay(app.schedule, app.state, app.date);
     const global = totalProgress();
-    $("#todayNavCount").textContent = `${todayProgress.doneCount}/${todayProgress.totalCount}`;
+    $("#todayNavCount").textContent = `${todayProgress.coreDoneCount}/${todayProgress.coreTotalCount}`;
     $("#rangeNavCount").textContent = `${global.doneCount}/${global.totalCount}`;
     $("#globalTaskProgress").textContent = `${global.doneCount}/${global.totalCount}`;
     $("#globalHourProgress").textContent = `${global.doneHours.toFixed(1)}/${global.totalHours.toFixed(1)}h`;
@@ -227,7 +240,7 @@
     }).join("") : '<span class="muted" style="padding:0 8px">暂无近期统考</span>';
 
     $("#subjectNavList").innerHTML = app.schedule.subjects.map((subject) => {
-      const subjectTasks = global.tasks.filter((task) => task.subject === subject.id);
+      const subjectTasks = global.coreTasks.filter((task) => task.subject === subject.id);
       const hours = subjectTasks.filter((task) => task.completed).reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
       const total = subjectTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
       return `<a class="subject-nav-item ${app.subject === subject.id ? "is-selected" : ""}" href="#subjects" data-view-link="subjects" data-subject="${esc(subject.id)}"><i class="subject-dot" style="--subject-color:${esc(subject.color)}"></i><span class="subject-name">${esc(subject.short || subject.name)}</span><span class="subject-hours">${hours.toFixed(1)}/${total.toFixed(1)}h</span><span class="nav-mini-bar"><i style="width:${total ? (hours / total) * 100 : 0}%;background:${esc(subject.color)}"></i></span></a>`;
@@ -267,13 +280,13 @@
     for (let index = 0; index < firstWeekday; index += 1) cells.push('<div class="calendar-cell placeholder" aria-hidden="true"></div>');
     for (const day of days()) {
       const progress = State.progressForDay(app.schedule, app.state, day.date);
-      const complete = progress.totalCount > 0 && progress.doneCount === progress.totalCount;
+      const complete = progress.coreTotalCount > 0 && progress.coreDoneCount === progress.coreTotalCount;
       const badges = calendarBadgesForDay(day.date);
       const hasExam = app.schedule.milestones.some((item) => item.date === day.date && item.type === "exam");
       cells.push(`<button class="calendar-cell ${app.date === day.date ? "is-selected" : ""} ${complete ? "is-complete" : ""} ${hasExam ? "has-exam" : ""}" type="button" data-date="${day.date}" aria-label="${day.date} ${day.phase}">
         <span class="calendar-top"><span class="calendar-date">${formatDate(day.date)}</span>${badges ? `<span class="calendar-labels">${badges}</span>` : ""}</span>
-        <span class="calendar-progress"><span>${progress.doneCount}/${progress.totalCount}</span><span class="cal-hours">${progress.totalHours.toFixed(1)}h</span></span>
-        <span class="calendar-bar"><i style="width:${progress.totalCount ? (progress.doneCount / progress.totalCount) * 100 : 0}%"></i></span>
+        <span class="calendar-progress"><span>${progress.coreDoneCount}/${progress.coreTotalCount}</span><span class="cal-hours">${progress.coreTotalHours.toFixed(1)}h</span></span>
+        <span class="calendar-bar"><i style="width:${progress.coreTotalCount ? (progress.coreDoneCount / progress.coreTotalCount) * 100 : 0}%"></i></span>
       </button>`);
     }
     while ((cells.length - WEEKDAYS.length) % 7 !== 0) cells.push('<div class="calendar-cell placeholder" aria-hidden="true"></div>');
@@ -335,8 +348,9 @@
     } else {
       ops = `<button class="op-focus ${running ? "is-running" : ""}" type="button" data-action="focus" data-task-id="${esc(task.id)}">${focusLabel}</button>${task.postponed ? '<button class="op-restore" type="button" data-action="undo-postpone">↩ 回原日</button>' : ""}<button class="op-postpone" type="button" data-action="postpone" data-task-id="${esc(task.id)}" ${date === RANGE_END ? "disabled" : ""}>→ 顺延</button><button class="op-backlog" type="button" data-action="backlog" data-task-id="${esc(task.id)}">⇄ 机动</button>`;
     }
-    return `<article class="task-card ${completed ? "done" : ""}" draggable="${isBacklog ? "false" : "true"}" data-task-id="${esc(task.id)}" data-task-date="${esc(date)}">
-      <span class="drag-handle" aria-hidden="true" title="拖拽排序">⋮⋮</span>
+    const canDrag = !isBacklog && task.tier !== "extra";
+    return `<article class="task-card ${completed ? "done" : ""} ${task.tier === "extra" ? "is-extra-task" : ""}" draggable="${canDrag ? "true" : "false"}" data-task-id="${esc(task.id)}" data-task-date="${esc(date)}" data-tier="${esc(task.tier || "core")}">
+      <span class="drag-handle" aria-hidden="true" title="${canDrag ? "拖拽排序" : ""}"${canDrag ? "" : ' style="visibility:hidden;cursor:default"'}>⋮⋮</span>
       <input type="checkbox" data-action="toggle" data-task-id="${esc(task.id)}" ${completed ? "checked" : ""} aria-label="完成 ${esc(task.title)}">
       <div class="task-main">
         <div class="task-meta"><span class="subject-badge" style="--subject-color:${esc(subject.color)}">${esc(subject.short || subject.name)}</span>${task.tag ? `<span class="tag ${task.tag.includes("考试") ? "tag-exam" : task.tag.includes("DDL") ? "tag-ddl" : ""}">${esc(task.tag)}</span>` : ""}${task.postponedFrom ? `<span class="mini-tag">顺延自 ${formatDate(task.postponedFrom)}</span>` : ""}</div>
@@ -352,17 +366,22 @@
   function renderToday() {
     const day = dayByDate(app.date);
     const tasks = getDayTasks();
+    const coreTasks = tasks.filter((task) => task.tier !== "extra");
+    const extraTasks = tasks.filter((task) => task.tier === "extra");
     const progress = State.progressForDay(app.schedule, app.state, app.date);
     const backlog = getBacklog();
     $("#selectedDateLabel")?.remove();
     $("#todaySubtitle").textContent = `${formatDate(app.date)} · ${day?.weekday || ""} · ${day?.phase || ""}${day?.theme ? ` · ${day.theme}` : ""}`;
     const slots = SLOT_ORDER.map((slot) => {
-      const slotTasks = tasks.filter((task) => task.slot === slot);
+      const slotTasks = coreTasks.filter((task) => task.slot === slot);
       const hours = slotTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
-      return `<section class="slot" data-slot="${slot}"><div class="slot-head"><h2>${SLOT_NAMES[slot]}</h2><span class="slot-hours">${slotTasks.length} 项 · ${hours.toFixed(1)}h</span></div><div class="task-list">${slotTasks.length ? slotTasks.map((task) => renderTask(task, app.date, false)).join("") : '<div class="slot-empty" data-slot-empty="true">拖拽任务到这里安排时段</div>'}</div></section>`;
+      return `<section class="slot" data-slot="${slot}"><div class="slot-head"><h3>${SLOT_NAMES[slot]}</h3><span class="slot-hours">${slotTasks.length} 项 · ${hours.toFixed(1)}h</span></div><div class="task-list">${slotTasks.length ? slotTasks.map((task) => renderTask(task, app.date, false)).join("") : '<div class="slot-empty" data-slot-empty="true">拖拽任务到这里安排时段</div>'}</div></section>`;
     }).join("");
+    const extraSection = extraTasks.length
+      ? `<section class="tier-zone tier-extra" data-tier="extra"><div class="tier-head"><div class="tier-head-main"><span class="tier-badge is-extra">第二梯队</span><h2>拓展加练池（非重点 408 / 选刷）</h2></div><span class="tier-meta">${progress.extraDoneCount}/${progress.extraTotalCount} 项 · ${progress.extraTotalHours.toFixed(1)}h（不计入主线压力）</span></div><div class="tier-extra-body"><div class="task-list">${extraTasks.map((task) => renderTask(task, app.date, false)).join("")}</div></div></section>`
+      : "";
     const todayFocusMinutes = Math.round(Object.values(app.state.focusMinutesByDay[app.date] || {}).reduce((sum, item) => sum + Number(item || 0), 0));
-    $("#todayContent").innerHTML = `<section class="progress-strip"><h2>${esc(day?.phase || "今日进度")}</h2><div class="progress-numbers"><div class="progress-stat is-ok"><strong>${progress.doneCount}/${progress.totalCount}</strong><span>任务完成</span></div><div class="progress-stat"><strong>${progress.doneHours.toFixed(1)}h</strong><span>已完成工时</span></div><div class="progress-stat is-purple"><strong>${todayFocusMinutes}m</strong><span>今日专注</span></div></div><div class="bar"><i style="width:${progress.totalCount ? (progress.doneCount / progress.totalCount) * 100 : 0}%"></i></div>${day?.alert ? `<p class="progress-note is-alert">${esc(day.alert)}</p>` : ""}</section><div class="slots">${slots}</div>${backlog.length ? `<details class="slot backlog-card" id="backlogPanel"><summary>机动池（${backlog.length}）</summary><div class="task-list">${backlog.map((task) => renderTask({ ...task, slot: "flex" }, app.date, true)).join("")}</div></details>` : ""}<details class="card reflection"><summary>今日复盘${app.state.reflections[app.date]?.text ? "（已存）" : ""}</summary><textarea id="reflectionText" placeholder="卡点 / 明日第一步">${esc(app.state.reflections[app.date]?.text || "")}</textarea><div class="action-row"><button class="primary" id="saveReflection" type="button">保存</button></div></details><section class="card add-task"><details><summary>新增自定义任务</summary><form id="addTaskForm"><select name="subject" aria-label="科目">${app.schedule.subjects.map((subject) => `<option value="${esc(subject.id)}">${esc(subject.short || subject.name)}</option>`).join("")}</select><select name="slot" aria-label="时段"><option value="morning">上午</option><option value="afternoon">下午</option><option value="evening">晚间</option></select><input name="hours" type="number" min="0.1" step="0.1" value="0.5" aria-label="工时"><input name="title" required placeholder="任务标题" aria-label="任务标题"><input name="detail" placeholder="任务细节" aria-label="任务细节"><button class="primary" type="submit">添加任务</button></form></details></section>`;
+    $("#todayContent").innerHTML = `<section class="progress-strip"><h2>${esc(day?.phase || "今日进度")}</h2><div class="progress-numbers"><div class="progress-stat is-ok"><strong>${progress.coreDoneCount}/${progress.coreTotalCount}</strong><span>第一梯队必做</span></div><div class="progress-stat"><strong>${progress.coreDoneHours.toFixed(1)}/${progress.coreTotalHours.toFixed(1)}h</strong><span>核心工时</span></div><div class="progress-stat is-extra"><strong>${progress.extraDoneCount}/${progress.extraTotalCount}</strong><span>第二梯队选刷</span></div><div class="progress-stat is-purple"><strong>${todayFocusMinutes}m</strong><span>今日专注</span></div></div><div class="bar"><i style="width:${progress.coreTotalCount ? (progress.coreDoneCount / progress.coreTotalCount) * 100 : 0}%"></i></div>${day?.alert ? `<p class="progress-note is-alert">${esc(day.alert)}</p>` : ""}</section><section class="tier-zone tier-core" data-tier="core"><div class="tier-head"><div class="tier-head-main"><span class="tier-badge is-core">第一梯队</span><h2>今日核心必做主线</h2></div><span class="tier-meta">${progress.coreDoneCount}/${progress.coreTotalCount} 项 · ${progress.coreTotalHours.toFixed(1)}h</span></div><div class="slots">${slots}</div></section>${extraSection}${backlog.length ? `<details class="slot backlog-card" id="backlogPanel"><summary>机动池（${backlog.length}）</summary><div class="task-list">${backlog.map((task) => renderTask({ ...task, slot: "flex" }, app.date, true)).join("")}</div></details>` : ""}<details class="card reflection"><summary>今日复盘${app.state.reflections[app.date]?.text ? "（已存）" : ""}</summary><textarea id="reflectionText" placeholder="卡点 / 明日第一步">${esc(app.state.reflections[app.date]?.text || "")}</textarea><div class="action-row"><button class="primary" id="saveReflection" type="button">保存</button></div></details><section class="card add-task"><details><summary>新增自定义任务</summary><form id="addTaskForm"><select name="subject" aria-label="科目">${app.schedule.subjects.map((subject) => `<option value="${esc(subject.id)}">${esc(subject.short || subject.name)}</option>`).join("")}</select><select name="slot" aria-label="时段"><option value="morning">上午</option><option value="afternoon">下午</option><option value="evening">晚间</option></select><select name="tier" aria-label="梯队"><option value="core">第一梯队 · 必做</option><option value="extra">第二梯队 · 选刷</option></select><input name="hours" type="number" min="0.1" step="0.1" value="0.5" aria-label="工时"><input name="title" required placeholder="任务标题" aria-label="任务标题"><input name="detail" placeholder="任务细节" aria-label="任务细节"><button class="primary" type="submit">添加任务</button></form></details></section>`;
   }
 
   function renderOverview() {
@@ -383,10 +402,12 @@
     const subjects = ["", ...app.schedule.subjects.map((subject) => subject.id)];
     $("#overviewSubjectFilter").innerHTML = subjects.map((subjectId) => `<button type="button" data-overview-subject="${esc(subjectId)}" class="${app.overviewSubject === subjectId ? "active" : ""}">${subjectId ? esc(subjectById(subjectId).short || subjectId) : "全部科目"}</button>`).join("");
     const rows = days().map((day) => {
-      const tasks = getDayTasks(day.date).filter((task) => !app.overviewSubject || task.subject === app.overviewSubject);
-      return `<tr><td><button class="chip" type="button" data-jump-date="${day.date}">${esc(day.date)}</button></td><td>${esc(day.phase)}</td><td>${tasks.length} 项</td><td>${tasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0).toFixed(1)}h</td><td>${tasks.filter((task) => task.completed).length}/${tasks.length}</td></tr>`;
+      const allTasks = getDayTasks(day.date).filter((task) => !app.overviewSubject || task.subject === app.overviewSubject);
+      const coreTasks = allTasks.filter((task) => task.tier !== "extra");
+      const extraTasks = allTasks.filter((task) => task.tier === "extra");
+      return `<tr><td><button class="chip" type="button" data-jump-date="${day.date}">${esc(day.date)}</button></td><td>${esc(day.phase)}</td><td>${coreTasks.length} 项</td><td>${coreTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0).toFixed(1)}h</td><td>${extraTasks.length ? `${extraTasks.filter((t) => t.completed).length}/${extraTasks.length} 项` : "—"}</td><td>${coreTasks.filter((task) => task.completed).length}/${coreTasks.length}</td></tr>`;
     }).join("");
-    $("#scheduleTable").innerHTML = `<table><thead><tr><th>日期</th><th>阶段</th><th>任务</th><th>工时</th><th>完成</th></tr></thead><tbody>${rows}</tbody></table>`;
+    $("#scheduleTable").innerHTML = `<table><thead><tr><th>日期</th><th>阶段</th><th>核心必做</th><th>核心工时</th><th>拓展选刷</th><th>核心完成</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function renderSubjects() {
@@ -394,14 +415,26 @@
     $("#subjectTabs").innerHTML = app.schedule.subjects.map((subject) => `<button type="button" data-subject="${esc(subject.id)}" class="${subject.id === app.subject ? "active" : ""}">${esc(subject.short || subject.name)}</button>`).join("");
     const subject = subjectById(app.subject);
     const tasks = totalProgress().tasks.filter((task) => task.subject === subject.id);
-    const done = tasks.filter((task) => task.completed);
+    const coreTasks = tasks.filter((task) => task.tier !== "extra");
+    const extraTasks = tasks.filter((task) => task.tier === "extra");
+    const coreDone = coreTasks.filter((task) => task.completed);
+    const extraDone = extraTasks.filter((task) => task.completed);
+    const coreTotalH = coreTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
+    const coreDoneH = coreDone.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
+    const extraTotalH = extraTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
     const priv = app.privateExams[subject.id] || {};
     const seatText = formatSeat(priv.seat);
     const privInfo = priv.location ? ` ｜ ${priv.location}${seatText ? `（${seatText}）` : ""}` : "";
     const weapons = (subject.weapons || []).map((weapon) => `<div class="weapon-row"><span>${esc(weapon.label || weapon.title)}</span><div class="action-row">${renderResourceAction(weapon, { compact: true })}${weapon.kind === "local" ? `<button class="chip" type="button" data-action="reveal-local" data-resource="${esc(weapon.resourceId)}">目录</button>` : ""}</div></div>`).join("");
     const videos = (subject.videos || []).map((video) => `<div class="video-row"><span>${video.tier ? `<span class="mini-tag">${esc(video.tier)}</span> ` : ""}${esc(video.title)}${video.ts ? ` · ${esc(video.ts)}` : ""}</span><div class="action-row"><a class="chip chip-zhiyun" href="${esc(safeHref(video.url))}" target="_blank" rel="noopener">智云 ↗</a></div></div>`).join("");
-    const checklist = tasks.map((task) => `<label class="video-row"><span><strong>${esc(formatDate(task.date))}</strong> · ${esc(task.title)} <small class="muted">${(Number(task.hours) || 0).toFixed(1)}h</small></span><input type="checkbox" data-action="toggle" data-task-id="${esc(task.id)}" ${task.completed ? "checked" : ""}></label>`).join("");
-    $("#subjectContent").innerHTML = `<section class="subject-hero" style="--subject-color:${esc(subject.color)}"><div><h2>${esc(subject.name || subject.short)}</h2><p>${esc(subject.examDate || "")} · ${esc(subject.examTime || "")} · ${esc(subject.format || "")}${esc(privInfo)}</p>${subject.redlines?.length ? `<details class="redlines-box"><summary>考场红线（${subject.redlines.length}）</summary><ul>${subject.redlines.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></details>` : ""}</div><div class="subject-stats"><div class="subject-stat"><strong>${done.length}/${tasks.length}</strong><span>任务完成</span></div><div class="subject-stat"><strong>${done.reduce((sum, task) => sum + (Number(task.hours) || 0), 0).toFixed(1)}h</strong><span>已完成工时</span></div></div></section><div class="weapons-grid"><section class="card"><h3>资料与题库</h3><div class="weapon-list">${weapons || '<span class="muted">暂无资料</span>'}</div></section><section class="card"><h3>智云视频</h3><div class="video-list">${videos || '<span class="muted">暂无视频</span>'}</div></section></div><section class="card subject-task-list"><h3>任务清单</h3><div class="video-list">${checklist || '<span class="muted">暂无任务</span>'}</div></section>`;
+    const renderRow = (task) => `<label class="video-row"><span><strong>${esc(formatDate(task.date))}</strong> · ${esc(task.title)} <small class="muted">${(Number(task.hours) || 0).toFixed(1)}h</small></span><input type="checkbox" data-action="toggle" data-task-id="${esc(task.id)}" ${task.completed ? "checked" : ""}></label>`;
+    const coreList = coreTasks.map(renderRow).join("");
+    const extraList = extraTasks.map(renderRow).join("");
+    const tierTaskPanels = `<div class="tier-split-grid ${extraTasks.length ? "has-two" : ""}">
+      <section class="card tier-card tier-core" data-tier="core"><div class="tier-head"><div class="tier-head-main"><span class="tier-badge is-core">第一梯队</span><h3>核心必做主线</h3></div><span class="tier-meta">${coreDone.length}/${coreTasks.length} · ${coreTotalH.toFixed(1)}h</span></div><div class="video-list">${coreList || '<span class="muted">暂无任务</span>'}</div></section>
+      ${extraTasks.length ? `<section class="card tier-card tier-extra" data-tier="extra"><div class="tier-head"><div class="tier-head-main"><span class="tier-badge is-extra">第二梯队</span><h3>拓展加练池（选刷）</h3></div><span class="tier-meta">${extraDone.length}/${extraTasks.length} · ${extraTotalH.toFixed(1)}h</span></div><div class="video-list">${extraList}</div></section>` : ""}
+    </div>`;
+    $("#subjectContent").innerHTML = `<section class="subject-hero" style="--subject-color:${esc(subject.color)}"><div><h2>${esc(subject.name || subject.short)}</h2><p>${esc(subject.examDate || "")} · ${esc(subject.examTime || "")} · ${esc(subject.format || "")}${esc(privInfo)}</p>${subject.redlines?.length ? `<details class="redlines-box"><summary>考场红线（${subject.redlines.length}）</summary><ul>${subject.redlines.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></details>` : ""}</div><div class="subject-stats"><div class="subject-stat"><strong>${coreDone.length}/${coreTasks.length}</strong><span>核心必做</span></div><div class="subject-stat"><strong>${coreDoneH.toFixed(1)}/${coreTotalH.toFixed(1)}h</strong><span>核心工时</span></div>${extraTasks.length ? `<div class="subject-stat"><strong>${extraDone.length}/${extraTasks.length}</strong><span>拓展选刷</span></div>` : ""}</div></section><div class="weapons-grid"><section class="card"><h3>资料与题库</h3><div class="weapon-list">${weapons || '<span class="muted">暂无资料</span>'}</div></section><section class="card"><h3>智云视频</h3><div class="video-list">${videos || '<span class="muted">暂无视频</span>'}</div></section></div>${tierTaskPanels}`;
   }
 
   function renderSync() {
@@ -510,13 +543,27 @@
     drawer.innerHTML = `<div class="drawer-panel"><div class="drawer-head"><strong>${esc(title)}</strong><button class="drawer-close" type="button" data-close-drawer aria-label="关闭速览">×</button></div><div class="markdown-preview">${renderSafeMarkdown(content)}</div></div>`;
   }
 
+  function timerTaskTitle(task) {
+    const raw = String(task?.title || "").trim();
+    if (task?.tier !== "extra") return raw;
+    const match = raw.match(/^【选刷(?:·([^】]+))?】\s*(.*)$/);
+    if (match) {
+      const body = match[2].trim();
+      const sub = match[1] && !body.includes(match[1]) ? `${match[1]} ` : "";
+      return `[选刷] ${sub}${body}`.trim();
+    }
+    return raw.startsWith("[选刷]") ? raw : `[选刷] ${raw}`;
+  }
+
   function timerTasks() {
-    return getDayTasks().map((task) => {
+    const all = getDayTasks();
+    const sorted = [...all.filter((t) => t.tier !== "extra"), ...all.filter((t) => t.tier === "extra")];
+    return sorted.map((task) => {
       const subject = subjectById(task.subject);
       return {
         id: task.id,
-        time: task.time || "机动",
-        title: task.title,
+        time: task.tier === "extra" ? "选刷" : (task.time || "机动"),
+        title: timerTaskTitle(task),
         subject: task.subject,
         subjectShort: subject.short || subject.name || task.subject,
         subjectColor: subject.color,
@@ -590,16 +637,17 @@
 
   function focusOnTask(task) {
     if (!timerController) return;
+    const displayTitle = timerTaskTitle(task);
     timerController.focusTask({
       id: task.id,
-      title: task.title,
+      title: displayTitle,
       subject: task.subject,
       subjectShort: subjectById(task.subject).short || task.subject,
       subjectColor: subjectById(task.subject).color,
       minutes: taskMinutes(task),
       logDate: app.date,
     }, { toggle: true });
-    show(`已按本项时长（${taskMinutes(task)}m）开始专注：${task.title}`);
+    show(`已按本项时长（${taskMinutes(task)}m）开始专注：${displayTitle}`);
   }
 
   function downloadText(text, filename, type) {
@@ -824,6 +872,7 @@
         date: app.date,
         subject: form.get("subject"),
         slot: form.get("slot"),
+        tier: form.get("tier") || "core",
         hours: form.get("hours"),
         title: form.get("title"),
         detail: form.get("detail"),
