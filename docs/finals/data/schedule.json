@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29 14:56",
+  "generatedAt": "2026-12-29 15:31",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -377,29 +377,29 @@
           "url": "https://dou307.github.io/cn-exercises/"
         },
         {
-          "label": "LKJ 核心英文百题 (直达)",
+          "label": "LKJ 核心英文百题直刷 (100题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/cn-exercises/#/zju/lkj100"
+          "url": "https://dou307.github.io/cn-exercises/#/zju-practice/lkj100"
         },
         {
-          "label": "韩劲松 26-27 本班作业 (51题)",
+          "label": "韩劲松 26-27 本班作业直刷 (51题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/cn-exercises/#/zju/hjs-hw"
+          "url": "https://dou307.github.io/cn-exercises/#/zju-practice/hjs-hw"
         },
         {
-          "label": "浙大历年期末真题库 (57题)",
+          "label": "浙大历年期末真题直刷 (57题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+          "url": "https://dou307.github.io/cn-exercises/#/zju-practice/zju-past"
         },
         {
-          "label": "智云实拍陷阱题 (7题)",
+          "label": "智云陷阱与 SDN 直刷 (17题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/cn-exercises/#/zju/zju-extra"
+          "url": "https://dou307.github.io/cn-exercises/#/zju-practice/zju-extra"
         },
         {
           "label": "40题浙大英文仿真模考",
           "kind": "exercise",
-          "url": "https://dou307.github.io/cn-exercises/#/exam"
+          "url": "https://dou307.github.io/cn-exercises/#/exam?preset=zju40"
         },
         {
           "label": "12-28 四班考情实录 (70选+30大题)",
@@ -546,19 +546,29 @@
       ],
       "weapons": [
         {
-          "label": "TOC 练习站 (107真题+速判+18卡)",
+          "label": "TOC 练习站 (双梯队总览)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/toc-exercises/"
+          "url": "https://dou307.github.io/toc-exercises/#/home"
         },
         {
-          "label": "TOC 真题客观题库 (107全英题)",
+          "label": "TOC 核心客观真题 (83题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/toc-exercises/#/bank"
+          "url": "https://dou307.github.io/toc-exercises/#/bank/core"
         },
         {
-          "label": "语言五档速判 & 封闭性盲测",
+          "label": "TOC 全部客观真题 (107题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/toc-exercises/#/classify"
+          "url": "https://dou307.github.io/toc-exercises/#/bank/all"
+        },
+        {
+          "label": "语言分类必考辨析 (40题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/classify/languages"
+        },
+        {
+          "label": "封闭性 3/5/4 矩阵盲测",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/toc-exercises/#/classify/closure"
         },
         {
           "label": "原书证明 & Ch5 归约自测卡 (18)",
@@ -571,7 +581,7 @@
           "url": "https://dou307.github.io/toc-exercises/#/exam"
         },
         {
-          "label": "TOC 错题与薄弱卡",
+          "label": "TOC 错题与收藏",
           "kind": "exercise",
           "url": "https://dou307.github.io/toc-exercises/#/wrong"
         },
@@ -842,9 +852,19 @@
           "url": "https://dou307.github.io/os-exercises/#/zju"
         },
         {
-          "label": "26-27 复习课件与薄弱精选 (23题)",
+          "label": "24-25 OS 期末整卷直刷 (37题)",
           "kind": "exercise",
-          "url": "https://dou307.github.io/os-exercises/#/zju/zju-2026-focus-drill"
+          "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2024-final?i=0"
+        },
+        {
+          "label": "26-27 复习课件与薄弱精选直刷 (23题)",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2026-focus-drill?i=0"
+        },
+        {
+          "label": "OS 全站错题直刷",
+          "kind": "exercise",
+          "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
         },
         {
           "label": "模考与随机组卷",
@@ -1130,9 +1150,9 @@
               "previewable": true
             },
             {
-              "label": "CN Ch1 刷题",
+              "label": "CN Ch1 浙大直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/1"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/1?pool=zju"
             }
           ],
           "subtasks": [
@@ -1237,109 +1257,23 @@
           ],
           "check": "两项 12-27 DDL 全部确认已提交无遗漏。",
           "trap": ""
-        },
-        {
-          "id": "d01-cn1-extra",
-          "subject": "cn",
-          "slot": "evening",
-          "time": "选刷",
-          "hours": 1.0,
-          "title": "【选刷·408】CN Ch1 概述剩余 32 题补漏",
-          "detail": "已完成前 60 题，剩余非核心 408 题归入第二梯队按薄弱点选刷。",
-          "priority": "flex",
-          "tier": "extra",
-          "tag": "选刷拓展",
-          "actions": [
-            {
-              "label": "CN Ch1 刷题",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/1"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d01-cn1-extra-s1",
-              "time": "选刷 60m",
-              "text": "按错题薄弱点抽刷 CN Ch1 剩余 32 题，重点复核时延与 OSI/TCP-IP 分层细节。"
-            }
-          ],
-          "check": "选刷项，不挤占核心主线工时。",
-          "trap": ""
         }
       ]
     },
     {
       "date": "2026-12-28",
       "weekday": "周一",
-      "phase": "起步归档",
-      "theme": "事务处理日 + 四科 12-28 最新考情资料自动同步归档",
-      "alert": "12-28 事务已过；CV L15 划纲、CN 70+30 考情、毛概三师范围与 Python 官方考试须知均已同步至资料库。",
-      "tasks": [
-        {
-          "id": "d02-sync",
-          "subject": "cv",
-          "slot": "evening",
-          "time": "22:45-23:45",
-          "hours": 1.0,
-          "title": "追更 CV L15 考纲 + 毛概 12-28 三师范围归档",
-          "detail": "L15 划纲（恢复迭代 LK、Graph Cuts 降非重点、目标检测定性 4 点、16 号 Self-Attention 课件）与毛概陈晓伟 6 页样卷已同步至本地资料库。",
-          "priority": "core",
-          "tier": "core",
-          "tag": "追更节点",
-          "actions": [
-            {
-              "label": "S0 本届L15划纲 (07:31-76:54)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=2015749",
-              "ts": "07:31-76:54"
-            },
-            {
-              "label": "16_Self-Attention 课件",
-              "kind": "local",
-              "resourceId": "cv-self-attn-16",
-              "previewable": false
-            },
-            {
-              "label": "CV 考前速查清单",
-              "kind": "local",
-              "resourceId": "cv-obs-cheat",
-              "previewable": true
-            },
-            {
-              "label": "陈晓伟 12-28 全题型样卷 (6页)",
-              "kind": "local",
-              "resourceId": "mg-cxw-1228",
-              "previewable": false
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d02-sync-s1",
-              "time": "22:45-23:15",
-              "text": "查看 12-28 CV 本届 L15 复习课智云回放/字幕，核实目标检测、语义分割、Self-Attention 本届删减边界并标注在《01 备考指南》。"
-            },
-            {
-              "id": "d02-sync-s2",
-              "time": "23:15-23:55",
-              "text": "背诵毛概《01 选择题必背》第 3-4 章（三大改造过渡时期总路线、社会主义建设初步探索《论十大关系》与八大）。"
-            },
-            {
-              "id": "d02-sync-u1",
-              "time": "按需空降",
-              "text": "12-28 L15 划纲已自动同步至指南与 Obsidian 笔记：核对 4 项变动（迭代 LK 恢复掌握、Graph Cuts 降非重点、目标检测自然语言 4 点不背符号、桶形/枕形畸变光圈成因），顺手预览新归档 16 号 Self-Attention 课件。"
-            }
-          ],
-          "check": "同步本届 CV 最终考纲；毛概选择 3-4 章背诵完毕。",
-          "trap": ""
-        }
-      ]
+      "phase": "事务归档",
+      "theme": "事务处理日（原 12-28 全部 5 项任务已顺移至 12-29～01-03，零遗漏）",
+      "alert": "12-28 原排程 5 项任务已全部顺移：d02-sync 移至 12-29 晚、CN Ch3/CV 主线一/OS Ch3-4 移至 12-30（Ch3 扩为两日 7.5h）、Python 速检移至 01-03。",
+      "tasks": []
     },
     {
       "date": "2026-12-29",
       "weekday": "周二",
       "phase": "黄金夯实期",
-      "theme": "14:00 正式重启：CN Ch2 物理层 + 末课追更 + CV 破冰 + OS Ch1-2",
-      "alert": "14:00 从 CN Ch2 正式开工；非重点章 408 题已单独拆至下方「第二梯队·拓展加练池」，今日只保核心必做！",
+      "theme": "14:00 正式重启：CN Ch2 + 末课追更 + CV 破冰 + OS Ch1-2 + 12-28 考情追更",
+      "alert": "14:00 从 CN Ch2 正式开工；12-28 所有任务已完整顺移至今日及后续各天（零遗漏），非重点 408 题收归下方第二梯队选刷池。",
       "tasks": [
         {
           "id": "d01-cn2",
@@ -1360,9 +1294,9 @@
               "previewable": true
             },
             {
-              "label": "CN Ch2 刷题",
+              "label": "CN Ch2 浙大 44 题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/2"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=zju"
             }
           ],
           "subtasks": [
@@ -1445,8 +1379,8 @@
           "id": "d01-cv1",
           "subject": "cv",
           "slot": "evening",
-          "time": "19:00-21:30",
-          "hours": 2.5,
+          "time": "18:45-21:00",
+          "hours": 2.2,
           "title": "CV 破冰：S1 复习课 + 主线一 1-3 站",
           "detail": "1.5x 看 75059 L14 S1；结合 Obsidian CV Ch1-3 图文笔记与速通讲义掌握连通域/卷积/Canny/Hough。",
           "priority": "must",
@@ -1509,10 +1443,10 @@
           "id": "d01-os1",
           "subject": "os",
           "slot": "evening",
-          "time": "21:40-23:55",
-          "hours": 2.2,
+          "time": "21:10-23:05",
+          "hours": 1.9,
           "title": "OS Ch1-2(+2.1) 精简笔记 + 浙大 31 题",
-          "detail": "速览已精简 Obsidian OS Ch1-2；在 os-exercises 刷清第一梯队浙大 Ch1-2(+2.1) 31 题（Ch1 408 88 题归下方选刷池）。",
+          "detail": "速览已精简 Obsidian OS Ch1-2；在 os-exercises 刷清第一梯队浙大 Ch1-2(+2.1) 31 题（Ch1-2 408 91 题归下方选刷池）。",
           "priority": "core",
           "tier": "core",
           "tag": null,
@@ -1530,14 +1464,19 @@
               "previewable": true
             },
             {
-              "label": "OS Ch1 刷题",
+              "label": "OS Ch1 浙大 (14)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/1"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=zju"
             },
             {
-              "label": "OS Ch2 刷题",
+              "label": "OS Ch2 浙大 (13)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/2"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=zju"
+            },
+            {
+              "label": "OS Ch2.1 浙大 (4)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2.1&bank=zju"
             }
           ],
           "subtasks": [
@@ -1561,6 +1500,91 @@
           "trap": ""
         },
         {
+          "id": "d02-sync",
+          "subject": "cv",
+          "slot": "evening",
+          "time": "23:10-23:55",
+          "hours": 0.8,
+          "title": "追更 CV L15 考纲 + 毛概 12-28 三师范围速览（原 12-28 顺移）",
+          "detail": "30m 按需跳看 S0 88322 L15 划纲分段并速览 16 号 Self-Attention 课件；15m 核对毛概陈晓伟 6 页样卷范围与 A3 规范。",
+          "priority": "core",
+          "tier": "core",
+          "tag": "追更节点",
+          "actions": [
+            {
+              "label": "S0 本届L15划纲 (07:31-76:54)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=2015749",
+              "ts": "07:31-76:54"
+            },
+            {
+              "label": "16_Self-Attention 课件",
+              "kind": "local",
+              "resourceId": "cv-self-attn-16",
+              "previewable": false
+            },
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
+            {
+              "label": "陈晓伟 12-28 全题型样卷 (6页)",
+              "kind": "local",
+              "resourceId": "mg-cxw-1228",
+              "previewable": false
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d02-sync-s1",
+              "time": "22:45-23:15",
+              "text": "查看 12-28 CV 本届 L15 复习课智云回放/字幕，核实目标检测、语义分割、Self-Attention 本届删减边界并标注在《01 备考指南》。"
+            },
+            {
+              "id": "d02-sync-s2",
+              "time": "23:15-23:55",
+              "text": "背诵毛概《01 选择题必背》第 3-4 章（三大改造过渡时期总路线、社会主义建设初步探索《论十大关系》与八大）。"
+            },
+            {
+              "id": "d02-sync-u1",
+              "time": "按需空降",
+              "text": "12-28 L15 划纲已自动同步至指南与 Obsidian 笔记：核对 4 项变动（迭代 LK 恢复掌握、Graph Cuts 降非重点、目标检测自然语言 4 点不背符号、桶形/枕形畸变光圈成因），顺手预览新归档 16 号 Self-Attention 课件。"
+            }
+          ],
+          "check": "同步本届 CV 最终考纲；毛概选择 3-4 章背诵完毕。",
+          "trap": ""
+        },
+        {
+          "id": "d01-cn1-extra",
+          "subject": "cn",
+          "slot": "evening",
+          "time": "选刷",
+          "hours": 1.0,
+          "title": "【选刷·408】CN Ch1 概述剩余 32 题补漏",
+          "detail": "已完成 Ch1 前 60 题，剩余非核心 408 题归入第二梯队按薄弱点选刷。",
+          "priority": "flex",
+          "tier": "extra",
+          "tag": "408 选刷",
+          "actions": [
+            {
+              "label": "CN Ch1 408 直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/1?pool=core"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d01-cn1-extra-s1",
+              "time": "选刷 60m",
+              "text": "按错题薄弱点抽刷 CN Ch1 剩余 32 题，重点复核时延与 OSI/TCP-IP 分层细节。"
+            }
+          ],
+          "check": "选刷项，不挤占核心主线工时。",
+          "trap": ""
+        },
+        {
           "id": "d03-cn2-408",
           "subject": "cn",
           "slot": "evening",
@@ -1573,9 +1597,9 @@
           "tag": "408 选刷",
           "actions": [
             {
-              "label": "CN Ch2 408 拓展",
+              "label": "CN Ch2 408 直刷 (50)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/2"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=core"
             }
           ],
           "subtasks": [
@@ -1594,16 +1618,21 @@
           "slot": "evening",
           "time": "选刷",
           "hours": 2.0,
-          "title": "【选刷·408】OS Ch1 概述与结构 408 常规 88 题",
-          "detail": "非重点章 408 拓展题库，按错题薄弱概念抽刷。",
+          "title": "【选刷·408】OS Ch1-2 概述与结构 408 常规 91 题",
+          "detail": "非重点章 408 拓展题库（Ch1 56 题 + Ch2 35 题），按错题薄弱概念抽刷。",
           "priority": "flex",
           "tier": "extra",
           "tag": "408 选刷",
           "actions": [
             {
-              "label": "OS Ch1 408 拓展",
+              "label": "OS Ch1 408 直刷 (56)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/1"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=408"
+            },
+            {
+              "label": "OS Ch2 408 直刷 (35)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=408"
             }
           ],
           "subtasks": [
@@ -1650,9 +1679,9 @@
               "previewable": false
             },
             {
-              "label": "CN Ch3 刷题",
+              "label": "CN Ch3 浙大 85 题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/3"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=zju"
             }
           ],
           "subtasks": [
@@ -1779,14 +1808,24 @@
               "previewable": true
             },
             {
-              "label": "OS Ch3 刷题",
+              "label": "OS Ch3 浙大 (29)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/3"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=3&bank=zju"
             },
             {
-              "label": "OS Ch4 刷题",
+              "label": "OS Ch3 408 (64)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/4"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=3&bank=408"
+            },
+            {
+              "label": "OS Ch4 浙大 (14)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=4&bank=zju"
+            },
+            {
+              "label": "OS Ch4 408 (24)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=4&bank=408"
             }
           ],
           "subtasks": [
@@ -1888,6 +1927,11 @@
           "tag": null,
           "actions": [
             {
+              "label": "TOC 核心真题 (83)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
               "label": "TOC 考点速查手册",
               "kind": "local",
               "resourceId": "toc-handbook",
@@ -1973,9 +2017,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "CN Ch3 408 必刷",
+              "label": "CN Ch3 408 必刷 (163)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/3"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=core"
             },
             {
               "label": "Obsidian CN Ch3",
@@ -2195,9 +2239,9 @@
               "previewable": true
             },
             {
-              "label": "CN Ch4 刷题 (含SDN)",
+              "label": "CN Ch4 浙大 72 题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/4"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=zju"
             },
             {
               "label": "12-28 考情实录",
@@ -2375,19 +2419,24 @@
               "previewable": true
             },
             {
-              "label": "OS Ch5 刷题",
+              "label": "OS Ch5 浙大 (35)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/5"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=zju"
             },
             {
-              "label": "OS Ch6 刷题",
+              "label": "OS Ch6 浙大 (25)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/6"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=zju"
             },
             {
-              "label": "OS Ch8 刷题",
+              "label": "OS Ch7 浙大 (15)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/8"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=zju"
+            },
+            {
+              "label": "OS Ch8 浙大 (13)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=zju"
             }
           ],
           "subtasks": [
@@ -2432,9 +2481,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "CN Ch4 408 必刷",
+              "label": "CN Ch4 408 必刷 (177)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/4"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=core"
             },
             {
               "label": "Obsidian CN Ch4",
@@ -2589,19 +2638,24 @@
           "tag": null,
           "actions": [
             {
-              "label": "OS Ch5 调度 408",
+              "label": "OS Ch5 408 (57)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/5"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=408"
             },
             {
-              "label": "OS Ch6 同步 408",
+              "label": "OS Ch6 408 (53)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/6"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=408"
             },
             {
-              "label": "OS Ch8 死锁 408",
+              "label": "OS Ch7 408 (28)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/8"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=408"
+            },
+            {
+              "label": "OS Ch8 408 (46)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=408"
             }
           ],
           "subtasks": [
@@ -2647,9 +2701,9 @@
               "previewable": true
             },
             {
-              "label": "CN Ch5 刷题",
+              "label": "CN Ch5 浙大 51 题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/5"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=zju"
             }
           ],
           "subtasks": [
@@ -2690,9 +2744,14 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 真题库 (Ch2)",
+              "label": "TOC 核心真题 (83)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank"
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
+              "label": "语言分类速判 (40)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/classify/languages"
             },
             {
               "label": "Obsidian TOC Ch2",
@@ -2808,8 +2867,8 @@
           "slot": "evening",
           "time": "19:00-22:00",
           "hours": 3.0,
-          "title": "OS 重点章 Ch9 主存 + Ch10 虚存（上）：笔记 + 浙大 67 题",
-          "detail": "精读 Ch9-10（多级页表/Sv39、EAT、初始填满缺页、COW 双口径、Belady、抖动）；刷通浙大 Ch9(32)+Ch10(35)=67 题。",
+          "title": "OS 重点章 Ch9 主存 + Ch10 虚存（上）：笔记 + 浙大 66 题",
+          "detail": "精读 Ch9-10（多级页表/Sv39、EAT、初始填满缺页、COW 双口径、Belady、抖动）；刷通浙大 Ch9(32)+Ch10(34)=66 题。",
           "priority": "must",
           "tier": "core",
           "tag": null,
@@ -2827,14 +2886,14 @@
               "previewable": true
             },
             {
-              "label": "OS Ch9 刷题",
+              "label": "OS Ch9 浙大 (32)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/9"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=zju"
             },
             {
-              "label": "OS Ch10 刷题",
+              "label": "OS Ch10 浙大 (34)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/10"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=zju"
             }
           ],
           "subtasks": [
@@ -2960,9 +3019,9 @@
           "tag": "选刷拓展",
           "actions": [
             {
-              "label": "Python 按章加练池",
+              "label": "Python 第 1-8 章题库",
               "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/"
+              "url": "https://dou307.github.io/py-exercises/#/chapter"
             }
           ],
           "subtasks": [
@@ -2997,9 +3056,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "CN Ch5 408 必刷",
+              "label": "CN Ch5 408 必刷 (106)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/5"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=core"
             },
             {
               "label": "Obsidian CN Ch5",
@@ -3081,12 +3140,12 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 真题库 (Ch3)",
+              "label": "TOC 核心真题 (83)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank"
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
             {
-              "label": "证明自测卡",
+              "label": "证明自测卡 (18)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/cards"
             },
@@ -3198,14 +3257,14 @@
           "tag": null,
           "actions": [
             {
-              "label": "OS Ch9 主存 408",
+              "label": "OS Ch9 408 (99)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/9"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=408"
             },
             {
-              "label": "OS Ch10 虚存 408",
+              "label": "OS Ch10 408 (67)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/10"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=408"
             }
           ],
           "subtasks": [
@@ -3302,14 +3361,19 @@
               "previewable": false
             },
             {
-              "label": "CN Ch6 刷题",
+              "label": "CN Ch6 浙大 (38)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/6"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/6?pool=zju"
             },
             {
-              "label": "CN Ch7 刷题",
+              "label": "CN Ch7 浙大 (15)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/7"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/7?pool=zju"
+            },
+            {
+              "label": "CN Ch7 补充 (24)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/7?pool=core"
             }
           ],
           "subtasks": [
@@ -3350,9 +3414,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 真题库 (Ch4)",
+              "label": "TOC 核心真题 (83)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank"
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
             {
               "label": "UTM/NTM 自测卡",
@@ -3472,14 +3536,29 @@
               "previewable": true
             },
             {
-              "label": "OS Ch11 刷题",
+              "label": "OS Ch11 浙大 (11)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/11"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=zju"
             },
             {
-              "label": "OS Ch14 刷题",
+              "label": "OS Ch12 浙大 (4)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/14"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=zju"
+            },
+            {
+              "label": "OS Ch13 浙大 (12)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=zju"
+            },
+            {
+              "label": "OS Ch14 浙大 (21)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=zju"
+            },
+            {
+              "label": "OS Ch15 浙大 (6)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=15&bank=zju"
             }
           ],
           "subtasks": [
@@ -3566,9 +3645,9 @@
           "tag": "408 选刷",
           "actions": [
             {
-              "label": "CN Ch6 408 拓展",
+              "label": "CN Ch6 408 直刷 (78)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/ch/6"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/6?pool=core"
             }
           ],
           "subtasks": [
@@ -3594,9 +3673,24 @@
           "tag": "408 选刷",
           "actions": [
             {
-              "label": "OS Ch11-15 拓展",
+              "label": "OS Ch11 408 (40)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/11"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=408"
+            },
+            {
+              "label": "OS Ch12 408 (75)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
+            },
+            {
+              "label": "OS Ch13 408 (46)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=408"
+            },
+            {
+              "label": "OS Ch14 408 (65)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
             }
           ],
           "subtasks": [
@@ -3840,9 +3934,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "OS 保温刷题",
+              "label": "OS 错题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             },
             {
               "label": "CN 端口速记",
@@ -3979,9 +4073,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "CN LKJ100 在线刷",
+              "label": "CN LKJ100 直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/lkj100"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/lkj100"
             },
             {
               "label": "LKJ100 批注解析PDF",
@@ -4109,9 +4203,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "Python 练习站",
+              "label": "Python 本站错题本",
               "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/"
+              "url": "https://dou307.github.io/py-exercises/#/wrong/local"
             },
             {
               "label": "mbq 29页理论笔记",
@@ -4148,9 +4242,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "OS 错题与新题",
+              "label": "OS 错题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             }
           ],
           "subtasks": [
@@ -4330,9 +4424,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "OS 保温刷题",
+              "label": "OS 错题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             }
           ],
           "subtasks": [
@@ -4484,25 +4578,25 @@
           "time": "18:30-23:35",
           "hours": 5.1,
           "title": "CN 4.5 决战启动：25-26 & 24-25 回忆卷 + 本班 HW1-6 & 五大陷阱",
-          "detail": "无计算器限时刷两套计院回忆卷 + 在线刷浙大历年期末真题(57)、韩劲松 HW1-6(51) 与智云陷阱题(7)；复盘五大低分率陷阱与 STP/自适应树/海明距离。",
+          "detail": "无计算器限时刷两套计院回忆卷 + 在线刷浙大历年期末真题(57)、韩劲松 HW1-6(51) 与智云陷阱+SDN(17)；复盘五大低分率陷阱与 STP/自适应树/海明距离。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "浙大历年期末真题 (57)",
+              "label": "浙大历年期末直刷 (57)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/zju-past"
             },
             {
-              "label": "韩劲松 HW1-6 (51)",
+              "label": "韩劲松 HW1-6 直刷 (51)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/hjs-hw"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/hjs-hw"
             },
             {
-              "label": "智云陷阱题 (7)",
+              "label": "智云陷阱+SDN 直刷 (17)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-extra"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/zju-extra"
             },
             {
               "label": "25-26 计院回忆卷",
@@ -4556,19 +4650,19 @@
           "tag": "选刷拓展",
           "actions": [
             {
-              "label": "许海涛小测 (20)",
+              "label": "许海涛小测直刷 (20)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/xht-quiz"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/xht-quiz"
             },
             {
-              "label": "许海涛作业 (70)",
+              "label": "许海涛作业直刷 (70)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/xht-hw"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/xht-hw"
             },
             {
-              "label": "陆魁军大题 (24)",
+              "label": "陆魁军大题直刷 (24)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/lkj-hw"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/lkj-hw"
             }
           ],
           "subtasks": [
@@ -4609,9 +4703,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "OS 保温刷题",
+              "label": "OS 错题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             }
           ],
           "subtasks": [
@@ -4646,9 +4740,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "浙大历年期末真题 (57)",
+              "label": "浙大历年期末直刷 (57)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju/zju-past"
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/zju-past"
             },
             {
               "label": "历年回忆卷导航",
@@ -4657,9 +4751,14 @@
               "previewable": true
             },
             {
-              "label": "CN 40题英文仿真",
+              "label": "CN 40题浙大仿真",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/exam"
+              "url": "https://dou307.github.io/cn-exercises/#/exam?preset=zju40"
+            },
+            {
+              "label": "CN 40题408仿真",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/exam?preset=mock40"
             }
           ],
           "subtasks": [
@@ -4684,15 +4783,20 @@
           "time": "13:00-17:30",
           "hours": 4.5,
           "title": "CN 30分大题纯手算 + 错题清零 + SDN/安全",
-          "detail": "针对今年 30 分计算加量（重心在网络层与传输层），无计算器手算：Nyquist/Shannon、子网/分片(1B/4B/8B)、GBN/SR/Reno/Jacobson、RSA/Base64、16进制抓包；默画安全 E_B(D_A(P)) 次序图；清 #/wrong 错题本。",
+          "detail": "针对今年 30 分计算加量（重心在网络层与传输层），无计算器手算：Nyquist/Shannon、子网/分片(1B/4B/8B)、GBN/SR/Reno/Jacobson、RSA/Base64、16进制抓包；默画安全 E_B(D_A(P)) 次序图；清全站错题与收藏。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "CN 全站错题清零",
+              "label": "CN 错题直刷清零",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/wrong"
+              "url": "https://dou307.github.io/cn-exercises/#/queue?mode=wrong&fresh=1"
+            },
+            {
+              "label": "CN 收藏直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/queue?mode=favorites&fresh=1"
             },
             {
               "label": "12-28 考情实录",
@@ -4791,9 +4895,14 @@
           "tag": null,
           "actions": [
             {
-              "label": "语言速判 & 封闭性盲测",
+              "label": "语言五档速判 (40)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/classify"
+              "url": "https://dou307.github.io/toc-exercises/#/classify/languages"
+            },
+            {
+              "label": "封闭性 3/5/4 盲测",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/classify/closure"
             },
             {
               "label": "TOC 考点速查手册",
@@ -4842,9 +4951,9 @@
           "tag": "选刷保温",
           "actions": [
             {
-              "label": "OS 保温刷题",
+              "label": "OS 错题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             }
           ],
           "subtasks": [
@@ -4946,9 +5055,9 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 107真题库",
+              "label": "TOC 全部真题 (107)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank"
+              "url": "https://dou307.github.io/toc-exercises/#/bank/all"
             },
             {
               "label": "20题限时模考",
@@ -5066,9 +5175,14 @@
               "url": "https://dou307.github.io/toc-exercises/#/cards"
             },
             {
-              "label": "错题与薄弱卡清零",
+              "label": "薄弱证明卡清零",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/wrong"
+              "url": "https://dou307.github.io/toc-exercises/#/wrong/cards"
+            },
+            {
+              "label": "客观错题清零",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/wrong/objective"
             },
             {
               "label": "TOC 考点速查手册",
@@ -5217,9 +5331,9 @@
               "previewable": true
             },
             {
-              "label": "OS 保温收官",
+              "label": "OS 错题收官直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
             }
           ],
           "subtasks": [
@@ -5264,14 +5378,14 @@
           "tag": null,
           "actions": [
             {
-              "label": "封闭性 3/5/4 速测",
+              "label": "封闭性 3/5/4 盲测",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/classify"
+              "url": "https://dou307.github.io/toc-exercises/#/classify/closure"
             },
             {
-              "label": "考前错题/薄弱卡",
+              "label": "考前收藏夹",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/wrong"
+              "url": "https://dou307.github.io/toc-exercises/#/wrong/favorites"
             },
             {
               "label": "TOC 考点速查手册",
@@ -5454,7 +5568,7 @@
           "time": "19:30-23:15",
           "hours": 3.7,
           "title": "OS 5.0 决战启动：限时 120m 盲考 24-25 完整真题 + 复盘",
-          "detail": "限时 120m 模考 24-25 卷（同步清 #/zju/zju-2024-final 36 题）；1.5h 深度复盘 Sv39 页表与 COW 缺页。",
+          "detail": "限时 120m 模考 24-25 卷（同步清 #/zju/zju-2024-final 37 题）；1.5h 深度复盘 Sv39 页表与 COW 缺页。",
           "priority": "must",
           "tier": "core",
           "tag": null,
@@ -5466,9 +5580,9 @@
               "previewable": false
             },
             {
-              "label": "OS 24-25 整卷 36 题",
+              "label": "OS 24-25 整卷直刷 (37)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/zju/zju-2024-final"
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2024-final?i=0"
             },
             {
               "label": "OS 补天计划",
@@ -5612,7 +5726,17 @@
           "tag": null,
           "actions": [
             {
-              "label": "OS 浙大专区",
+              "label": "伍赛作业直刷 (43)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2024-ws-hw?i=0"
+            },
+            {
+              "label": "寿黎但小测直刷 (103)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2025-sld-quiz?i=0"
+            },
+            {
+              "label": "OS 浙大专区总览",
               "kind": "exercise",
               "url": "https://dou307.github.io/os-exercises/#/zju"
             },
@@ -5656,14 +5780,14 @@
           "tag": null,
           "actions": [
             {
-              "label": "OS 历年综合 (19题)",
+              "label": "OS 历年综合直刷 (19)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/zju/zju-past-constructed"
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-past-constructed?i=0"
             },
             {
-              "label": "26-27 复习精选 (23题)",
+              "label": "26-27 精选直刷 (23)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/zju/zju-2026-focus-drill"
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2026-focus-drill?i=0"
             }
           ],
           "subtasks": [
@@ -5752,14 +5876,14 @@
               "previewable": true
             },
             {
-              "label": "OS Ch14 刷题",
+              "label": "OS Ch14 408 (65)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/14"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
             },
             {
-              "label": "OS Ch12 刷题",
+              "label": "OS Ch12 408 (75)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/ch/12"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
             }
           ],
           "subtasks": [
@@ -5795,9 +5919,9 @@
           "tag": "408 选刷",
           "actions": [
             {
-              "label": "OS 练习站查漏",
+              "label": "OS 薄弱点直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=weak&fresh=1"
             }
           ],
           "subtasks": [
@@ -5920,9 +6044,9 @@
               "previewable": true
             },
             {
-              "label": "OS 季江民小测",
+              "label": "OS 季江民小测直刷 (57)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/zju/zju-2021-jjm-quiz"
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2021-jjm-quiz?i=0"
             }
           ],
           "subtasks": [
@@ -5953,9 +6077,14 @@
           "tag": "23:00 熄灯",
           "actions": [
             {
-              "label": "OS 错题与收藏清零",
+              "label": "OS 错题直刷清零",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/review"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=wrong&fresh=1"
+            },
+            {
+              "label": "OS 收藏直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=favorites&fresh=1"
             },
             {
               "label": "OS 模考组卷",
@@ -5995,6 +6124,11 @@
           "tier": "extra",
           "tag": "选刷拓展",
           "actions": [
+            {
+              "label": "OS 24-25 错题直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/zju-practice/zju-2024-final?filter=wrong&i=0"
+            },
             {
               "label": "24-25 OS 回忆卷",
               "kind": "local",
@@ -6140,21 +6274,21 @@
     "coreTasks": 86,
     "extraTasks": 19,
     "subjectHours": {
-      "cv": 37.6,
+      "cv": 37.1,
       "mg": 29.3,
       "cn": 62.2,
       "toc": 27.4,
       "py": 15.5,
-      "os": 65.1,
+      "os": 64.8,
       "ldsdt": 9.4
     },
     "coreSubjectHours": {
-      "cv": 37.6,
+      "cv": 37.1,
       "mg": 29.3,
       "cn": 55.7,
       "toc": 25.4,
       "py": 9.7,
-      "os": 52.4,
+      "os": 52.1,
       "ldsdt": 9.4
     },
     "extraSubjectHours": {
@@ -6166,8 +6300,8 @@
       "os": 12.7,
       "ldsdt": 0.0
     },
-    "totalHours": 246.5,
-    "coreHours": 219.5,
+    "totalHours": 245.7,
+    "coreHours": 218.7,
     "extraHours": 27.0
   }
 }
