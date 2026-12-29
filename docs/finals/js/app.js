@@ -5,9 +5,9 @@
   const Sync = window.SprintSync;
   const ICS = window.SprintICS;
   const Companion = window.SprintCompanion;
+  const FloatingTimer = window.SprintFloatingTimer;
 
   const STORAGE_KEY = "final-sprint-state-v1";
-  const TIMER_STORAGE_KEY = "final-sprint-timer-v1";
   const THEME_KEY = "final-sprint-theme";
   const SIDEBAR_KEY = "final-sprint-sidebar-collapsed";
   const TOKEN_KEY = "final-sprint-github-token";
@@ -32,25 +32,8 @@
     expandedTasks: new Set(),
     calendarOpen: true,
     dragTaskId: "",
-    timer: {
-      mode: "task", // task | preset | custom | break
-      preset: 25,
-      totalSeconds: 25 * 60,
-      seconds: 25 * 60,
-      running: false,
-      taskId: "",
-      taskTitle: "",
-      taskMinutes: 25,
-      subject: "",
-      logDate: RANGE_START,
-      accumulatedSeconds: 0,
-      committedMinutes: 0,
-      segmentStartMs: 0,
-      endAtMs: 0,
-      soundEnabled: true,
-      customOpen: false,
-    },
   };
+  let timerController = null;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -334,14 +317,15 @@
     const subject = subjectById(task.subject);
     const completed = Boolean(task.completed);
     const actionButtons = (task.actions || []).map((a) => renderResourceAction(a)).join("");
-    const isBound = app.timer.taskId === task.id && app.timer.mode !== "break";
-    const running = app.timer.running && isBound;
-    const paused = !app.timer.running && isBound && currentElapsedSeconds() > 0;
+    const timer = timerController?.getSnapshot?.() || {};
+    const isBound = timer.taskId === task.id && timer.mode !== "break";
+    const running = Boolean(timer.running && isBound);
+    const paused = Boolean(!timer.running && isBound && (timer.accumulatedSeconds > 0 || timer.seconds < timer.totalSeconds));
     const mins = taskMinutes(task);
     const focusLabel = running
-      ? `● ${formatClock(app.timer.seconds)}`
+      ? `● ${formatClock(timer.seconds)}`
       : paused
-        ? `⏸ ${formatClock(app.timer.seconds)}`
+        ? `⏸ ${formatClock(timer.seconds)}`
         : `▶ 专注 ${mins}m`;
     let ops = "";
     if (isBacklog) {
@@ -365,64 +349,6 @@
     </article>`;
   }
 
-  function renderTimer(tasks) {
-    const total = Math.max(60, app.timer.totalSeconds || app.timer.preset * 60);
-    const progress = Math.min(1, Math.max(0, (total - app.timer.seconds) / total));
-    const circumference = 2 * Math.PI * 40;
-    const offset = circumference * (1 - progress);
-    const isBreak = app.timer.mode === "break";
-    const elapsed = currentElapsedSeconds();
-    const status = isBreak
-      ? (app.timer.running ? "短休中" : elapsed > 0 ? "短休暂停" : "短休待机")
-      : (app.timer.running ? "专注中" : elapsed > 0 ? "已暂停" : "待机");
-    const statusClass = isBreak ? "break" : app.timer.running ? "running" : elapsed > 0 ? "paused" : "";
-    const clockText = formatClock(app.timer.seconds);
-    const totalMins = Math.max(1, Math.round(total / 60));
-    const modeLabel = isBreak
-      ? `短休 ${totalMins}m`
-      : app.timer.mode === "task"
-        ? `本项 ${totalMins}m`
-        : app.timer.mode === "custom"
-          ? `自定 ${totalMins}m`
-          : `${totalMins}m 模式`;
-    const optionTasks = [...tasks];
-    if (app.timer.taskId && !optionTasks.some((task) => task.id === app.timer.taskId)) {
-      optionTasks.unshift({
-        id: app.timer.taskId,
-        time: formatDate(app.timer.logDate || app.date),
-        title: app.timer.taskTitle || app.timer.taskId,
-        hours: (app.timer.taskMinutes || 25) / 60,
-      });
-    }
-    const taskOptions = optionTasks.length
-      ? optionTasks.map((task) => `<option value="${esc(task.id)}" ${task.id === app.timer.taskId ? "selected" : ""}>${esc(task.time || "机动")} · ${esc(task.title)} (${taskMinutes(task)}m)</option>`).join("")
-      : '<option value="">今天没有任务</option>';
-    const boundMinutes = app.timer.taskMinutes || (tasks[0] ? taskMinutes(tasks[0]) : 25);
-    const todayFocus = Math.round(
-      app.state.focusMinutesByDay[app.date]
-        ? Object.values(app.state.focusMinutesByDay[app.date]).reduce((sum, item) => sum + Number(item || 0), 0)
-        : 0,
-    );
-    const mainBtnText = app.timer.running
-      ? (isBreak ? "⏸ 暂停休息" : "⏸ 暂停记时")
-      : (elapsed > 0 ? (isBreak ? "▶ 继续休息" : "▶ 继续专注") : (isBreak ? "▶ 开始短休" : "▶ 开始专注"));
-    const showFinish = !isBreak && app.timer.taskId && (app.timer.running || elapsed > 0);
-    return `<section class="timer-card">
-      <div class="timer-head">
-        <div class="timer-title"><span>专注计时</span><span class="timer-status ${statusClass}">${status}</span></div>
-        <div class="timer-head-right"><span class="timer-today">今日 ${todayFocus}m</span><button class="timer-sound ${app.timer.soundEnabled ? "" : "is-muted"}" type="button" data-timer="toggle-sound" aria-label="${app.timer.soundEnabled ? "关闭结束提示音" : "开启结束提示音"}" title="${app.timer.soundEnabled ? "结束提示音：开" : "结束提示音：关"}">${app.timer.soundEnabled ? "🔔" : "🔕"}</button></div>
-      </div>
-      <div class="timer-ring ${app.timer.running ? "running" : ""} ${isBreak ? "is-break" : ""}"><svg viewBox="0 0 96 96" aria-label="专注进度"><circle class="timer-ring-track" cx="48" cy="48" r="40"></circle><circle class="timer-ring-fill" cx="48" cy="48" r="40" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle></svg><div class="timer-ring-center"><span class="timer-clock ${clockText.length > 5 ? "is-long" : ""}">${clockText}</span><span class="timer-mode">${esc(modeLabel)}</span></div></div>
-      <div class="timer-controls">
-        <select id="timerTaskSelect" class="timer-task-select" aria-label="选择今日专注任务">${taskOptions}</select>
-        <div class="timer-presets"><button type="button" class="timer-task-dur ${app.timer.mode === "task" ? "active" : ""}" data-timer="use-task" title="使用当前任务计划时长">本项 ${boundMinutes}m</button>${[25, 45, 50].map((value) => `<button type="button" data-timer-preset="${value}" class="${app.timer.mode === "preset" && app.timer.preset === value ? "active" : ""}">${value}m</button>`).join("")}</div>
-        <div class="timer-tools"><button type="button" class="is-break ${isBreak ? "active" : ""}" data-timer="break" title="5 分钟短休，不计入科目工时">短休 5m</button><button type="button" data-timer="adjust" data-delta="-5" title="减少 5 分钟">−5m</button><button type="button" data-timer="adjust" data-delta="5" title="延长 5 分钟">+5m</button><button type="button" class="${app.timer.mode === "custom" || app.timer.customOpen ? "active" : ""}" data-timer="toggle-custom" title="自定义分钟数">自定</button></div>
-        ${app.timer.customOpen ? `<div class="timer-custom-row"><input id="timerCustomInput" type="number" min="1" max="480" value="${totalMins}" aria-label="自定义专注分钟数" placeholder="1-480 分钟"><button type="button" data-timer="apply-custom">设定</button></div>` : ""}
-        <div class="timer-actions"><button class="timer-main ${app.timer.running ? "running" : ""}" type="button" data-timer="start">${mainBtnText}</button>${showFinish ? '<button class="timer-finish" type="button" data-timer="finish" title="记录已专注时长并标记任务完成">✓ 完成</button>' : ""}<button class="timer-reset" type="button" data-timer="reset">重置</button></div>
-      </div>
-    </section>`;
-  }
-
   function renderToday() {
     const day = dayByDate(app.date);
     const tasks = getDayTasks();
@@ -435,7 +361,8 @@
       const hours = slotTasks.reduce((sum, task) => sum + (Number(task.hours) || 0), 0);
       return `<section class="slot" data-slot="${slot}"><div class="slot-head"><h2>${SLOT_NAMES[slot]}</h2><span class="slot-hours">${slotTasks.length} 项 · ${hours.toFixed(1)}h</span></div><div class="task-list">${slotTasks.length ? slotTasks.map((task) => renderTask(task, app.date, false)).join("") : '<div class="slot-empty" data-slot-empty="true">拖拽任务到这里安排时段</div>'}</div></section>`;
     }).join("");
-    $("#todayContent").innerHTML = `<div class="today-top-grid"><section class="progress-strip"><h2>${esc(day?.phase || "今日进度")}</h2><div class="progress-numbers"><div class="progress-stat is-ok"><strong>${progress.doneCount}/${progress.totalCount}</strong><span>任务完成</span></div><div class="progress-stat"><strong>${progress.doneHours.toFixed(1)}h</strong><span>已完成工时</span></div><div class="progress-stat is-purple"><strong>${progress.totalHours.toFixed(1)}h</strong><span>今日净工时</span></div></div><div class="bar"><i style="width:${progress.totalCount ? (progress.doneCount / progress.totalCount) * 100 : 0}%"></i></div>${day?.alert ? `<p class="progress-note is-alert">${esc(day.alert)}</p>` : ""}</section>${renderTimer(tasks)}</div><div class="slots">${slots}</div>${backlog.length ? `<details class="slot backlog-card" id="backlogPanel"><summary>机动池（${backlog.length}）</summary><div class="task-list">${backlog.map((task) => renderTask({ ...task, slot: "flex" }, app.date, true)).join("")}</div></details>` : ""}<details class="card reflection"><summary>今日复盘${app.state.reflections[app.date]?.text ? "（已存）" : ""}</summary><textarea id="reflectionText" placeholder="卡点 / 明日第一步">${esc(app.state.reflections[app.date]?.text || "")}</textarea><div class="action-row"><button class="primary" id="saveReflection" type="button">保存</button></div></details><section class="card add-task"><details><summary>新增自定义任务</summary><form id="addTaskForm"><select name="subject" aria-label="科目">${app.schedule.subjects.map((subject) => `<option value="${esc(subject.id)}">${esc(subject.short || subject.name)}</option>`).join("")}</select><select name="slot" aria-label="时段"><option value="morning">上午</option><option value="afternoon">下午</option><option value="evening">晚间</option></select><input name="hours" type="number" min="0.1" step="0.1" value="0.5" aria-label="工时"><input name="title" required placeholder="任务标题" aria-label="任务标题"><input name="detail" placeholder="任务细节" aria-label="任务细节"><button class="primary" type="submit">添加任务</button></form></details></section>`;
+    const todayFocusMinutes = Math.round(Object.values(app.state.focusMinutesByDay[app.date] || {}).reduce((sum, item) => sum + Number(item || 0), 0));
+    $("#todayContent").innerHTML = `<section class="progress-strip"><h2>${esc(day?.phase || "今日进度")}</h2><div class="progress-numbers"><div class="progress-stat is-ok"><strong>${progress.doneCount}/${progress.totalCount}</strong><span>任务完成</span></div><div class="progress-stat"><strong>${progress.doneHours.toFixed(1)}h</strong><span>已完成工时</span></div><div class="progress-stat is-purple"><strong>${todayFocusMinutes}m</strong><span>今日专注</span></div></div><div class="bar"><i style="width:${progress.totalCount ? (progress.doneCount / progress.totalCount) * 100 : 0}%"></i></div>${day?.alert ? `<p class="progress-note is-alert">${esc(day.alert)}</p>` : ""}</section><div class="slots">${slots}</div>${backlog.length ? `<details class="slot backlog-card" id="backlogPanel"><summary>机动池（${backlog.length}）</summary><div class="task-list">${backlog.map((task) => renderTask({ ...task, slot: "flex" }, app.date, true)).join("")}</div></details>` : ""}<details class="card reflection"><summary>今日复盘${app.state.reflections[app.date]?.text ? "（已存）" : ""}</summary><textarea id="reflectionText" placeholder="卡点 / 明日第一步">${esc(app.state.reflections[app.date]?.text || "")}</textarea><div class="action-row"><button class="primary" id="saveReflection" type="button">保存</button></div></details><section class="card add-task"><details><summary>新增自定义任务</summary><form id="addTaskForm"><select name="subject" aria-label="科目">${app.schedule.subjects.map((subject) => `<option value="${esc(subject.id)}">${esc(subject.short || subject.name)}</option>`).join("")}</select><select name="slot" aria-label="时段"><option value="morning">上午</option><option value="afternoon">下午</option><option value="evening">晚间</option></select><input name="hours" type="number" min="0.1" step="0.1" value="0.5" aria-label="工时"><input name="title" required placeholder="任务标题" aria-label="任务标题"><input name="detail" placeholder="任务细节" aria-label="任务细节"><button class="primary" type="submit">添加任务</button></form></details></section>`;
   }
 
   function renderOverview() {
@@ -489,6 +416,7 @@
     updateCompanionPill();
     renderSidebar();
     renderCalendar();
+    syncTimerData();
     renderToday();
     renderOverview();
     renderSubjects();
@@ -582,336 +510,96 @@
     drawer.innerHTML = `<div class="drawer-panel"><div class="drawer-head"><strong>${esc(title)}</strong><button class="drawer-close" type="button" data-close-drawer aria-label="关闭速览">×</button></div><div class="markdown-preview">${renderSafeMarkdown(content)}</div></div>`;
   }
 
-  function currentElapsedSeconds(now = Date.now()) {
-    const runningExtra = app.timer.running && app.timer.segmentStartMs
-      ? Math.max(0, Math.floor((now - app.timer.segmentStartMs) / 1000))
-      : 0;
-    return Math.max(0, (app.timer.accumulatedSeconds || 0) + runningExtra);
+  function timerTasks() {
+    return getDayTasks().map((task) => {
+      const subject = subjectById(task.subject);
+      return {
+        id: task.id,
+        time: task.time || "机动",
+        title: task.title,
+        subject: task.subject,
+        subjectShort: subject.short || subject.name || task.subject,
+        subjectColor: subject.color,
+        minutes: taskMinutes(task),
+        completed: Boolean(task.completed),
+      };
+    });
   }
 
-  function saveTimerSnapshot() {
-    try {
-      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
-        mode: app.timer.mode,
-        preset: app.timer.preset,
-        totalSeconds: app.timer.totalSeconds,
-        seconds: app.timer.seconds,
-        running: app.timer.running,
-        taskId: app.timer.taskId,
-        taskTitle: app.timer.taskTitle,
-        taskMinutes: app.timer.taskMinutes,
-        subject: app.timer.subject,
-        logDate: app.timer.logDate,
-        accumulatedSeconds: app.timer.accumulatedSeconds,
-        committedMinutes: app.timer.committedMinutes,
-        segmentStartMs: app.timer.segmentStartMs,
-        endAtMs: app.timer.endAtMs,
-        soundEnabled: app.timer.soundEnabled,
-      }));
-    } catch {}
+  function todayFocusMinutes() {
+    return Math.round(Object.values(app.state.focusMinutesByDay[app.date] || {}).reduce((sum, item) => sum + Number(item || 0), 0));
   }
 
-  function playChime() {
-    if (!app.timer.soundEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      [523.25, 659.25].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        const start = ctx.currentTime + idx * 0.16;
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.11, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.34);
-      });
-      setTimeout(() => ctx.close().catch(() => {}), 800);
-    } catch {}
+  function syncTimerData() {
+    if (!timerController) return;
+    timerController.setData({
+      dayTasks: timerTasks(),
+      todayFocusMinutes: todayFocusMinutes(),
+      companionUrl: app.companion?.baseUrl,
+    });
   }
 
-  function commitUnloggedFocus(roundUpShort = false, now = Date.now()) {
-    if (app.timer.mode === "break" || !app.timer.subject) return 0;
-    const elapsed = currentElapsedSeconds(now);
-    const targetMins = roundUpShort
-      ? (elapsed >= 30 ? Math.max(1, Math.round(elapsed / 60)) : 0)
-      : Math.floor(elapsed / 60);
-    const delta = Math.max(0, targetMins - (app.timer.committedMinutes || 0));
-    if (delta > 0) {
-      app.state = State.logFocus(app.state, app.timer.subject, delta, app.timer.logDate || app.date);
-      app.timer.committedMinutes = (app.timer.committedMinutes || 0) + delta;
-      save();
-    }
-    return delta;
-  }
-
-  function bindTaskToTimer(task, { resetDuration = true } = {}) {
-    if (!task) return;
-    const mins = taskMinutes(task);
-    app.timer.taskId = task.id;
-    app.timer.taskTitle = task.title;
-    app.timer.taskMinutes = mins;
-    app.timer.subject = task.subject;
-    app.timer.logDate = app.date;
-    if (resetDuration) {
-      app.timer.mode = "task";
-      app.timer.totalSeconds = mins * 60;
-      app.timer.seconds = mins * 60;
-      app.timer.accumulatedSeconds = 0;
-      app.timer.committedMinutes = 0;
-      app.timer.segmentStartMs = 0;
-      app.timer.endAtMs = 0;
-      app.timer.running = false;
-      app.timer.customOpen = false;
-    }
-  }
-
-  function syncIdleTimerForDate() {
-    if (app.timer.running || app.timer.accumulatedSeconds > 0 || app.timer.mode === "break") return;
-    const tasks = getDayTasks(app.date);
-    const existing = tasks.find((task) => task.id === app.timer.taskId);
-    const pick = existing || tasks.find((task) => !task.completed) || tasks[0];
-    if (pick) {
-      const keepCustom = existing && (app.timer.mode === "preset" || app.timer.mode === "custom");
-      bindTaskToTimer(pick, { resetDuration: !keepCustom });
-      saveTimerSnapshot();
-    }
-  }
-
-  function updateDocumentTitle() {
-    if (!app.timer.running) {
+  function updateDocumentTitle(snapshot = timerController?.getSnapshot?.()) {
+    if (snapshot?.running) {
+      document.title = `[${formatClock(snapshot.seconds)}] 期末冲刺总控台…`;
+    } else {
       document.title = DEFAULT_TITLE;
-      return;
     }
-    const prefix = app.timer.mode === "break" ? `休 ${formatClock(app.timer.seconds)}` : formatClock(app.timer.seconds);
-    document.title = `[${prefix}] ${DEFAULT_TITLE}`;
+  }
+
+  function appliedTimerEventIds() {
+    try {
+      const value = JSON.parse(localStorage.getItem("final-sprint-timer-applied-v1") || "[]");
+      return new Set(Array.isArray(value) ? value.filter((item) => typeof item === "string") : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveAppliedTimerEventIds(ids) {
+    localStorage.setItem("final-sprint-timer-applied-v1", JSON.stringify([...ids].slice(-256)));
+  }
+
+  function consumeTimerEvents(payload) {
+    const ids = appliedTimerEventIds();
+    let changed = false;
+    for (const event of payload?.focusEvents || []) {
+      if (!event?.id || ids.has(event.id)) continue;
+      const minutes = Math.max(0, Number(event.minutes) || 0);
+      if (minutes > 0 && event.subject) {
+        app.state = State.logFocus(app.state, event.subject, minutes, event.date || app.date);
+        changed = true;
+      }
+      ids.add(event.id);
+    }
+    for (const event of payload?.taskCompletions || []) {
+      if (!event?.id || ids.has(event.id)) continue;
+      if (event.taskId) {
+        app.state = State.toggleCompletion(app.state, event.taskId, event.completed !== false);
+        changed = true;
+      }
+      ids.add(event.id);
+    }
+    saveAppliedTimerEventIds(ids);
+    if (changed) {
+      save();
+      syncTimerData();
+      renderAll();
+    }
   }
 
   function focusOnTask(task) {
-    if (app.timer.taskId === task.id && app.timer.mode !== "break") {
-      if (app.timer.running) {
-        pauseTimer(false);
-        return;
-      }
-      if (currentElapsedSeconds() > 0 && app.timer.seconds > 0) {
-        startTimer();
-        show(`继续专注：${task.title}`);
-        return;
-      }
-    }
-    if (app.timer.running || currentElapsedSeconds() > 0) {
-      const prevLogged = commitUnloggedFocus(false);
-      if (prevLogged > 0) show(`已为上一项记入 ${prevLogged} 分钟专注`);
-    }
-    bindTaskToTimer(task, { resetDuration: true });
-    startTimer();
-    show(`已按本项时长（${app.timer.taskMinutes}m）开始专注：${task.title}`);
-  }
-
-  function startTimer() {
-    if (app.timer.mode !== "break" && !app.timer.taskId) {
-      const first = getDayTasks().find((task) => !task.completed) || getDayTasks()[0];
-      if (first) bindTaskToTimer(first, { resetDuration: true });
-    }
-    if (app.timer.mode !== "break" && !app.timer.taskId) {
-      show("请先选择一个任务");
-      return;
-    }
-    if (app.timer.seconds <= 0) {
-      app.timer.seconds = Math.max(60, app.timer.totalSeconds || app.timer.preset * 60);
-      app.timer.accumulatedSeconds = 0;
-      app.timer.committedMinutes = 0;
-    }
-    const now = Date.now();
-    app.timer.running = true;
-    app.timer.customOpen = false;
-    app.timer.segmentStartMs = now;
-    app.timer.endAtMs = now + app.timer.seconds * 1000;
-    updateDocumentTitle();
-    saveTimerSnapshot();
-    renderToday();
-  }
-
-  function pauseTimer(completedFull, now = Date.now()) {
-    const elapsed = currentElapsedSeconds(now);
-    const wasBreak = app.timer.mode === "break";
-    const boundTaskId = app.timer.taskId;
-    const boundSubject = app.timer.subject;
-    app.timer.accumulatedSeconds = elapsed;
-    app.timer.running = false;
-    app.timer.segmentStartMs = 0;
-    app.timer.endAtMs = 0;
-    const delta = commitUnloggedFocus(Boolean(completedFull), now);
-    const totalLogged = app.timer.committedMinutes || 0;
-    if (completedFull) {
-      app.timer.seconds = 0;
-      app.timer.accumulatedSeconds = 0;
-      app.timer.committedMinutes = 0;
-      playChime();
-    }
-    updateDocumentTitle();
-    saveTimerSnapshot();
-    renderAll();
-    if (completedFull) {
-      if (wasBreak) {
-        show("短休结束，准备回到任务！", "继续本项", () => {
-          const bound = taskById(boundTaskId) || getDayTasks()[0];
-          if (bound) focusOnTask(bound);
-        });
-      } else {
-        const msg = totalLogged > 0
-          ? `本轮专注完成（已记 ${totalLogged}m · ${subjectById(boundSubject).short}）`
-          : "本轮专注完成";
-        if (boundTaskId && !app.state.completed[boundTaskId]) {
-          show(msg, "标记完成", () => {
-            app.state = State.toggleCompletion(app.state, boundTaskId, true);
-            save();
-            renderAll();
-            show("已标记任务完成");
-          });
-        } else {
-          show(msg, "短休 5m", () => {
-            app.timer.mode = "break";
-            app.timer.totalSeconds = 5 * 60;
-            app.timer.seconds = 5 * 60;
-            app.timer.accumulatedSeconds = 0;
-            app.timer.committedMinutes = 0;
-            startTimer();
-          });
-        }
-      }
-    } else if (delta > 0 && !wasBreak) {
-      show(`已暂停并记入 ${delta} 分钟专注 · ${subjectById(boundSubject).short}`);
-    }
-  }
-
-  function finishTimerAndComplete() {
-    if (app.timer.mode === "break" || !app.timer.taskId) return;
-    const now = Date.now();
-    const taskId = app.timer.taskId;
-    const subject = app.timer.subject;
-    const wasDone = Boolean(app.state.completed[taskId]);
-    app.timer.accumulatedSeconds = currentElapsedSeconds(now);
-    app.timer.running = false;
-    app.timer.segmentStartMs = 0;
-    app.timer.endAtMs = 0;
-    const delta = commitUnloggedFocus(true, now);
-    const totalLogged = app.timer.committedMinutes || 0;
-    app.timer.accumulatedSeconds = 0;
-    app.timer.committedMinutes = 0;
-    app.timer.seconds = app.timer.totalSeconds;
-    app.state = State.toggleCompletion(app.state, taskId, true);
-    save();
-    updateDocumentTitle();
-    saveTimerSnapshot();
-    renderAll();
-    const note = totalLogged > 0 ? `已完成并记入 ${totalLogged}m · ${subjectById(subject).short}` : "已标记本项完成";
-    show(note, wasDone ? "" : "撤销完成", wasDone ? null : () => {
-      app.state = State.toggleCompletion(app.state, taskId, false);
-      save();
-      renderAll();
-    });
-    if (delta > 0) playChime();
-  }
-
-  function adjustTimerMinutes(deltaMins) {
-    const deltaSec = Number(deltaMins) * 60;
-    if (!Number.isFinite(deltaSec) || deltaSec === 0) return;
-    const now = Date.now();
-    if (app.timer.running) {
-      const currentRem = Math.max(0, Math.ceil((app.timer.endAtMs - now) / 1000));
-      const nextRem = Math.max(60, Math.min(480 * 60, currentRem + deltaSec));
-      const applied = nextRem - currentRem;
-      app.timer.seconds = nextRem;
-      app.timer.totalSeconds = Math.max(nextRem, Math.min(480 * 60, app.timer.totalSeconds + applied));
-      app.timer.endAtMs = now + nextRem * 1000;
-    } else {
-      const nextTotal = Math.max(60, Math.min(480 * 60, app.timer.totalSeconds + deltaSec));
-      const nextRem = Math.max(60, Math.min(nextTotal, app.timer.seconds + deltaSec));
-      app.timer.totalSeconds = nextTotal;
-      app.timer.seconds = nextRem;
-      if (app.timer.mode === "preset" || app.timer.mode === "task") app.timer.mode = "custom";
-    }
-    updateDocumentTitle();
-    saveTimerSnapshot();
-    renderToday();
-  }
-
-  function restoreTimerSnapshot() {
-    try {
-      const raw = localStorage.getItem(TIMER_STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || typeof saved !== "object") return;
-      app.timer.soundEnabled = saved.soundEnabled !== false;
-      app.timer.preset = [25, 45, 50].includes(Number(saved.preset)) ? Number(saved.preset) : 25;
-      app.timer.mode = ["task", "preset", "custom", "break"].includes(saved.mode) ? saved.mode : "task";
-      app.timer.totalSeconds = Math.max(60, Math.min(480 * 60, Number(saved.totalSeconds) || 25 * 60));
-      app.timer.seconds = Math.max(0, Math.min(app.timer.totalSeconds, Number(saved.seconds) || app.timer.totalSeconds));
-      app.timer.taskId = String(saved.taskId || "");
-      app.timer.taskTitle = String(saved.taskTitle || "");
-      app.timer.taskMinutes = Math.max(1, Math.min(480, Number(saved.taskMinutes) || 25));
-      app.timer.subject = String(saved.subject || "");
-      app.timer.logDate = String(saved.logDate || app.date);
-      app.timer.accumulatedSeconds = Math.max(0, Number(saved.accumulatedSeconds) || 0);
-      app.timer.committedMinutes = Math.max(0, Number(saved.committedMinutes) || 0);
-      if (saved.running && Number(saved.endAtMs) > 0) {
-        const now = Date.now();
-        app.timer.segmentStartMs = Number(saved.segmentStartMs) || now;
-        app.timer.endAtMs = Number(saved.endAtMs);
-        const remaining = Math.max(0, Math.ceil((app.timer.endAtMs - now) / 1000));
-        if (remaining === 0) {
-          app.timer.accumulatedSeconds += Math.max(0, Math.floor((app.timer.endAtMs - app.timer.segmentStartMs) / 1000));
-          app.timer.running = false;
-          app.timer.segmentStartMs = 0;
-          app.timer.endAtMs = 0;
-          app.timer.seconds = app.timer.totalSeconds;
-          const delta = commitUnloggedFocus(true, app.timer.endAtMs || now);
-          app.timer.accumulatedSeconds = 0;
-          app.timer.committedMinutes = 0;
-          saveTimerSnapshot();
-          if (delta > 0) show(`上一段专注已完成，已自动补记 ${delta} 分钟`);
-        } else {
-          app.timer.running = true;
-          app.timer.seconds = remaining;
-          updateDocumentTitle();
-        }
-      }
-    } catch {}
-  }
-
-  function timerTick() {
-    if (!app.timer.running) return;
-    const now = Date.now();
-    const remaining = Math.max(0, Math.ceil((app.timer.endAtMs - now) / 1000));
-    app.timer.seconds = remaining;
-    if (remaining === 0) {
-      pauseTimer(true, now);
-      return;
-    }
-    updateDocumentTitle();
-    const clockText = formatClock(remaining);
-    const clock = $(".timer-clock");
-    if (clock) {
-      clock.textContent = clockText;
-      clock.classList.toggle("is-long", clockText.length > 5);
-    }
-    const fill = $(".timer-ring-fill");
-    if (fill) {
-      const total = Math.max(60, app.timer.totalSeconds || app.timer.preset * 60);
-      const progress = Math.min(1, Math.max(0, (total - remaining) / total));
-      const circumference = 2 * Math.PI * 40;
-      fill.setAttribute("stroke-dashoffset", String(circumference * (1 - progress)));
-    }
-    if (app.timer.mode !== "break" && app.timer.taskId) {
-      const activeBtn = $(`.op-focus.is-running[data-task-id="${CSS.escape(app.timer.taskId)}"]`);
-      if (activeBtn) activeBtn.textContent = `● ${clockText}`;
-    }
+    if (!timerController) return;
+    timerController.focusTask({
+      id: task.id,
+      title: task.title,
+      subject: task.subject,
+      subjectShort: subjectById(task.subject).short || task.subject,
+      subjectColor: subjectById(task.subject).color,
+      minutes: taskMinutes(task),
+      logDate: app.date,
+    }, { toggle: true });
+    show(`已按本项时长（${taskMinutes(task)}m）开始专注：${task.title}`);
   }
 
   function downloadText(text, filename, type) {
@@ -951,117 +639,15 @@
     addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !$("#drawer").hidden) $("#drawer").hidden = true;
       if (event.key === "Escape") setSidebarOpen(false);
-      if (event.key === "Enter" && event.target?.id === "timerCustomInput") {
-        event.preventDefault();
-        $("[data-timer='apply-custom']")?.click();
-      }
     });
     document.addEventListener("click", async (event) => {
       const target = event.target.closest("button, a, input, [data-date], [data-jump-date], #drawer");
       if (!target) return;
       if (target.id === "drawer" && event.target === target) { $("#drawer").hidden = true; return; }
       if (target.dataset.closeDrawer != null) { $("#drawer").hidden = true; return; }
-      if (target.dataset.date) { app.date = target.dataset.date; syncIdleTimerForDate(); renderAll(); return; }
-      if (target.dataset.jumpDate) { app.date = clampDate(target.dataset.jumpDate); syncIdleTimerForDate(); location.hash = "#today"; renderAll(); return; }
+      if (target.dataset.date) { app.date = target.dataset.date; renderAll(); return; }
+      if (target.dataset.jumpDate) { app.date = clampDate(target.dataset.jumpDate); location.hash = "#today"; renderAll(); return; }
       if (target.dataset.action && !["toggle", "toggle-subtask"].includes(target.dataset.action)) { handleTaskAction(target, target.dataset.action); return; }
-      if (target.dataset.timerPreset) {
-        if (app.timer.running) pauseTimer(false);
-        const mins = Number(target.dataset.timerPreset);
-        app.timer.mode = "preset";
-        app.timer.preset = mins;
-        app.timer.totalSeconds = mins * 60;
-        app.timer.seconds = mins * 60;
-        app.timer.accumulatedSeconds = 0;
-        app.timer.committedMinutes = 0;
-        app.timer.customOpen = false;
-        updateDocumentTitle();
-        saveTimerSnapshot();
-        renderToday();
-        return;
-      }
-      if (target.dataset.timer === "use-task") {
-        if (app.timer.running) pauseTimer(false);
-        const bound = taskById(app.timer.taskId) || getDayTasks().find((t) => !t.completed) || getDayTasks()[0];
-        if (bound) bindTaskToTimer(bound, { resetDuration: true });
-        else {
-          app.timer.mode = "task";
-          app.timer.totalSeconds = app.timer.taskMinutes * 60;
-          app.timer.seconds = app.timer.totalSeconds;
-          app.timer.accumulatedSeconds = 0;
-          app.timer.committedMinutes = 0;
-        }
-        updateDocumentTitle();
-        saveTimerSnapshot();
-        renderToday();
-        return;
-      }
-      if (target.dataset.timer === "break") {
-        if (app.timer.running) pauseTimer(false);
-        app.timer.mode = "break";
-        app.timer.totalSeconds = 5 * 60;
-        app.timer.seconds = 5 * 60;
-        app.timer.accumulatedSeconds = 0;
-        app.timer.committedMinutes = 0;
-        app.timer.customOpen = false;
-        updateDocumentTitle();
-        saveTimerSnapshot();
-        renderToday();
-        return;
-      }
-      if (target.dataset.timer === "adjust") {
-        adjustTimerMinutes(Number(target.dataset.delta || 0));
-        return;
-      }
-      if (target.dataset.timer === "toggle-custom") {
-        app.timer.customOpen = !app.timer.customOpen;
-        renderToday();
-        if (app.timer.customOpen) $("#timerCustomInput")?.focus();
-        return;
-      }
-      if (target.dataset.timer === "apply-custom") {
-        const raw = Number($("#timerCustomInput")?.value);
-        if (!Number.isFinite(raw) || raw < 1 || raw > 480) {
-          show("请输入 1–480 之间的分钟数");
-          return;
-        }
-        if (app.timer.running) pauseTimer(false);
-        const mins = Math.round(raw);
-        app.timer.mode = "custom";
-        app.timer.totalSeconds = mins * 60;
-        app.timer.seconds = mins * 60;
-        app.timer.accumulatedSeconds = 0;
-        app.timer.committedMinutes = 0;
-        app.timer.customOpen = false;
-        updateDocumentTitle();
-        saveTimerSnapshot();
-        renderToday();
-        return;
-      }
-      if (target.dataset.timer === "toggle-sound") {
-        app.timer.soundEnabled = !app.timer.soundEnabled;
-        saveTimerSnapshot();
-        if (app.timer.soundEnabled) playChime();
-        renderToday();
-        return;
-      }
-      if (target.dataset.timer === "finish") { finishTimerAndComplete(); return; }
-      if (target.dataset.timer === "start") { app.timer.running ? pauseTimer(false) : startTimer(); return; }
-      if (target.dataset.timer === "reset") {
-        if (app.timer.running || currentElapsedSeconds() > 0) {
-          const logged = commitUnloggedFocus(false);
-          if (logged > 0) show(`重置前已记入 ${logged} 分钟专注`);
-        }
-        app.timer.running = false;
-        app.timer.segmentStartMs = 0;
-        app.timer.endAtMs = 0;
-        app.timer.accumulatedSeconds = 0;
-        app.timer.committedMinutes = 0;
-        app.timer.seconds = app.timer.totalSeconds;
-        updateDocumentTitle();
-        saveTimerSnapshot();
-        renderAll();
-        return;
-      }
       if (target.dataset.viewLink) {
         if (target.dataset.subject) {
           app.subject = target.dataset.subject;
@@ -1151,17 +737,19 @@
       if (id === "importJson") { $("#importFile")?.click(); return; }
       if (id === "resetState") {
         if (confirm("确认清空全部进度与排程修改吗？该操作不可撤销，建议先导出 JSON 备份。")) {
+          const snap = timerController?.getSnapshot?.();
+          const appliedIds = appliedTimerEventIds();
+          for (const event of snap?.focusEvents || []) {
+            if (event?.id) appliedIds.add(event.id);
+          }
+          for (const event of snap?.taskCompletions || []) {
+            if (event?.id) appliedIds.add(event.id);
+          }
+          saveAppliedTimerEventIds(appliedIds);
           app.state = State.blankState();
           app.expandedTasks.clear();
-          app.timer.running = false;
-          app.timer.accumulatedSeconds = 0;
-          app.timer.committedMinutes = 0;
-          app.timer.segmentStartMs = 0;
-          app.timer.endAtMs = 0;
-          app.timer.mode = "task";
-          app.timer.taskId = "";
-          localStorage.removeItem(TIMER_STORAGE_KEY);
-          syncIdleTimerForDate();
+          timerController?.reset();
+          syncTimerData();
           updateDocumentTitle();
           save();
           renderAll();
@@ -1201,20 +789,6 @@
       }
       if (target.dataset.action === "toggle-subtask") {
         handleTaskAction(target, "toggle-subtask");
-        return;
-      }
-      if (target.id === "timerTaskSelect") {
-        const task = taskById(target.value);
-        if (task) {
-          if (app.timer.running || currentElapsedSeconds() > 0) {
-            const logged = commitUnloggedFocus(false);
-            if (logged > 0) show(`已为上一项记入 ${logged} 分钟专注`);
-          }
-          bindTaskToTimer(task, { resetDuration: true });
-          updateDocumentTitle();
-          saveTimerSnapshot();
-          renderToday();
-        }
         return;
       }
       if (target.dataset.milestone) {
@@ -1319,12 +893,9 @@
       document.documentElement.dataset.theme = next;
       localStorage.setItem(THEME_KEY, next);
     });
-    $("#prevDay").addEventListener("click", () => { app.date = clampDate(State.addDays(app.date, -1)); syncIdleTimerForDate(); renderAll(); });
-    $("#nextDay").addEventListener("click", () => { app.date = clampDate(State.addDays(app.date, 1)); syncIdleTimerForDate(); renderAll(); });
-    $("#jumpToday").addEventListener("click", () => { app.date = clampDate(currentShanghaiDate()); syncIdleTimerForDate(); renderAll(); });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && app.timer.running) timerTick();
-    });
+    $("#prevDay").addEventListener("click", () => { app.date = clampDate(State.addDays(app.date, -1)); renderAll(); });
+    $("#nextDay").addEventListener("click", () => { app.date = clampDate(State.addDays(app.date, 1)); renderAll(); });
+    $("#jumpToday").addEventListener("click", () => { app.date = clampDate(currentShanghaiDate()); renderAll(); });
   }
 
   async function init() {
@@ -1333,14 +904,24 @@
     document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
     document.documentElement.dataset.sidebarCollapsed = localStorage.getItem(SIDEBAR_KEY) === "1" ? "1" : "0";
     await loadSchedule();
-    restoreTimerSnapshot();
-    syncIdleTimerForDate();
     app.companion = Companion.create({ onStatus: updateCompanionPill });
     await app.companion.probe();
     if (app.companion.info.online) app.privateExams = (await app.companion.getPrivateExams()).exams || {};
+    timerController = FloatingTimer.mount({
+      role: "hub",
+      subject: "",
+      source: "hub",
+      dayTasks: timerTasks(),
+      todayFocusMinutes: todayFocusMinutes(),
+      companionUrl: app.companion.baseUrl,
+      onConsumeEvents: consumeTimerEvents,
+      onStateChange: (snapshot) => {
+        updateDocumentTitle(snapshot);
+        renderToday();
+      },
+    });
     renderAll();
     bindEvents();
-    setInterval(timerTick, 1000);
   }
 
   init().catch((error) => {
