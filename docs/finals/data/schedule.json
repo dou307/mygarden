@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29 21:06",
+  "generatedAt": "2026-12-29 22:20",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -616,12 +616,12 @@
           "url": "https://dou307.github.io/toc-exercises/#/home"
         },
         {
-          "label": "TOC 核心客观真题 (83题)",
+          "label": "TOC 核心客观真题 (114题)",
           "kind": "exercise",
           "url": "https://dou307.github.io/toc-exercises/#/bank/core"
         },
         {
-          "label": "TOC 全部客观真题 (107题)",
+          "label": "TOC 全部客观真题 (138题)",
           "kind": "exercise",
           "url": "https://dou307.github.io/toc-exercises/#/bank/all"
         },
@@ -657,7 +657,7 @@
           "previewable": true
         },
         {
-          "label": "26-27 郑乾 Quiz 3 全书模拟 (22题含解)",
+          "label": "26-27 郑乾 Quiz 3 原卷PDF (22题·入站21题)",
           "kind": "local",
           "resourceId": "toc-zq-q3",
           "previewable": false
@@ -2142,7 +2142,7 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 核心真题 (83)",
+              "label": "TOC 核心真题 (114)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
@@ -3065,7 +3065,7 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 核心真题 (83)",
+              "label": "TOC 核心真题 (114)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
@@ -3513,7 +3513,7 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 核心真题 (83)",
+              "label": "TOC 核心真题 (114)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
@@ -3760,7 +3760,7 @@
           "tag": null,
           "actions": [
             {
-              "label": "TOC 核心真题 (83)",
+              "label": "TOC 核心真题 (114)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/bank/core"
             },
@@ -5568,14 +5568,14 @@
           "slot": "afternoon",
           "time": "13:30-17:15",
           "hours": 3.8,
-          "title": "TOC 决战上：107 真题清零 + 12-29 郑乾Q3/顾实Q2/25-26A卷官解",
-          "detail": "在 toc-exercises 刷通 107 题真题库 + 20 题模考；重点加刷 12-29 结课三套新真题（郑乾 Quiz 3 22题、顾实 Quiz 2 10题、25-26 A卷官方原卷与 10 页官解）。",
+          "title": "TOC 决战上：138 真题清零（含 Q3/Q2）+ 25-26 A 卷官解",
+          "detail": "在 toc-exercises 刷通全部 138 题真题库（已含 12-29 郑乾 Q3 考纲内 21 题[跳过 P/NP Q19-20、Q22 拆两问] + 顾实 Q2 10 题）+ 20 题模考；精读 25-26 A 卷官方原卷与 10 页官解。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "TOC 全部真题 (107)",
+              "label": "TOC 全部真题 (138)",
               "kind": "exercise",
               "url": "https://dou307.github.io/toc-exercises/#/bank/all"
             },
@@ -5591,7 +5591,7 @@
               "previewable": true
             },
             {
-              "label": "26-27 郑乾 Quiz 3 (22题)",
+              "label": "26-27 郑乾 Quiz 3 原卷PDF (22题·入站21题)",
               "kind": "local",
               "resourceId": "toc-zq-q3",
               "previewable": false
