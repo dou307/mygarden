@@ -614,6 +614,59 @@
     };
   }
 
+  function getExamStatus(examDate, examTime, now = new Date()) {
+    const cleanDate = String(examDate || "").trim();
+    const span = String(examTime || "").trim();
+    const rangeMatch = span.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
+    const singleMatch = !rangeMatch ? span.match(/^(\d{1,2}):(\d{2})$/) : null;
+    const pad2 = (n) => String(n).padStart(2, "0");
+    let startHHMM = "00:00";
+    let endHHMM = "23:59";
+    if (rangeMatch) {
+      startHHMM = `${pad2(rangeMatch[1])}:${rangeMatch[2]}`;
+      endHHMM = `${pad2(rangeMatch[3])}:${rangeMatch[4]}`;
+    } else if (singleMatch) {
+      startHHMM = `${pad2(singleMatch[1])}:${singleMatch[2]}`;
+      endHHMM = `${pad2(Math.min(23, Number(singleMatch[1]) + 2))}:${singleMatch[2]}`;
+    }
+    const nowDate = isoTodayFromDate(now);
+    const diffDays = Math.round(
+      (new Date(`${cleanDate}T12:00:00+08:00`) - new Date(`${nowDate}T12:00:00+08:00`)) / 86400000,
+    );
+    const startMs = Date.parse(`${cleanDate}T${startHHMM}:00+08:00`);
+    let endMs = Date.parse(`${cleanDate}T${endHHMM}:00+08:00`);
+    if (Number.isFinite(startMs) && Number.isFinite(endMs) && endMs <= startMs) {
+      endMs += 86400000;
+    }
+    const nowMs = now instanceof Date ? now.getTime() : Number(now);
+    const sortKey = `${cleanDate}T${startHHMM}`;
+    if (diffDays > 0) {
+      return { state: "upcoming", label: `D-${diffDays}`, finished: false, diffDays, startHHMM, endHHMM, sortKey };
+    }
+    if (diffDays < 0 || (Number.isFinite(endMs) && nowMs >= endMs)) {
+      return { state: "done", label: "已结束", finished: true, diffDays, startHHMM, endHHMM, sortKey };
+    }
+    if (Number.isFinite(startMs) && nowMs >= startMs) {
+      return { state: "live", label: `考试中·${endHHMM}止`, finished: false, diffDays: 0, startHHMM, endHHMM, sortKey };
+    }
+    const minsLeft = Math.max(1, Math.ceil((startMs - nowMs) / 60000));
+    const h = Math.floor(minsLeft / 60);
+    const m = minsLeft % 60;
+    const label = h > 0 ? (m > 0 ? `${h}h${m}m后` : `${h}h后`) : `${m}m后`;
+    return { state: "today", label, finished: false, diffDays: 0, startHHMM, endHHMM, sortKey };
+  }
+
+  function isoTodayFromDate(dt) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(dt instanceof Date ? dt : new Date(dt));
+    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+  }
+
   return {
     VERSION,
     addDays,
@@ -639,6 +692,7 @@
     importState,
     progressForDay,
     isoToday,
+    getExamStatus,
     parseTimeSpanMinutes,
     taskDurationMinutes,
     formatClock,

@@ -28,6 +28,7 @@
     milestoneFilter: "all",
     overviewSubject: "",
     privateExams: {},
+    privateClasses: {},
     companion: null,
     expandedTasks: new Set(),
     calendarOpen: true,
@@ -225,19 +226,26 @@
     $("#backlogCount").textContent = String(backlog.length);
     $("#backlogShortcut").classList.toggle("is-hot", backlog.length > 0);
 
+    const now = new Date();
     const exams = app.schedule.milestones
-      .filter((milestone) => milestone.type === "exam" && milestone.date >= currentShanghaiDate())
-      .sort((left, right) => left.date.localeCompare(right.date))
-      .slice(0, 3);
-    $("#examNavList").innerHTML = exams.length ? exams.map((exam) => {
-      const subject = subjectById(exam.subject);
-      const diff = dateDiff(exam.date, currentShanghaiDate());
-      const count = diff >= 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+      .filter((milestone) => milestone.type === "exam")
+      .map((exam) => {
+        const subject = subjectById(exam.subject);
+        const fullTime = subject.examTime || exam.time || "";
+        const status = State.getExamStatus(exam.date, fullTime, now);
+        return { exam, subject, fullTime, status };
+      })
+      .filter((item) => !item.status.finished)
+      .sort((left, right) => left.status.sortKey.localeCompare(right.status.sortKey))
+      .slice(0, 6);
+    $("#examNavList").innerHTML = exams.length ? exams.map(({ exam, subject, fullTime, status }) => {
       const privateExam = app.privateExams[exam.subject] || {};
       const seatText = formatSeat(privateExam.seat);
-      const place = privateExam.location ? `${privateExam.location}${seatText ? ` · ${seatText}` : ""}` : exam.date.slice(5);
-      return `<a class="exam-nav-item" href="#overview" data-view-link="overview"><i class="subject-dot" style="--subject-color:${esc(subject.color)}"></i><span class="exam-nav-meta"><b>${esc(subject.short || subject.name)}</b><small>${esc(place)}</small></span><strong class="exam-count">${count}</strong></a>`;
-    }).join("") : '<span class="muted" style="padding:0 8px">暂无近期统考</span>';
+      const timeLine = `${exam.date.slice(5)} ${fullTime}`.trim();
+      const placeLine = privateExam.location ? `${privateExam.location}${seatText ? ` · ${seatText}` : ""}` : "";
+      const stateCls = status.state === "live" ? " is-live" : status.state === "today" ? " is-today" : "";
+      return `<a class="exam-nav-item" href="#overview" data-view-link="overview"><i class="subject-dot" style="--subject-color:${esc(subject.color)}"></i><span class="exam-nav-meta"><b>${esc(subject.short || subject.name)}</b><small class="exam-nav-time">${esc(timeLine)}</small>${placeLine ? `<small>${esc(placeLine)}</small>` : ""}</span><strong class="exam-count${stateCls}">${esc(status.label)}</strong></a>`;
+    }).join("") : '<span class="muted" style="padding:0 8px">全部统考已结束</span>';
 
     $("#subjectNavList").innerHTML = app.schedule.subjects.map((subject) => {
       const subjectTasks = global.coreTasks.filter((task) => task.subject === subject.id);
@@ -359,7 +367,7 @@
         ${actionButtons ? `<div class="task-links">${actionButtons}</div>` : ""}
         ${renderSubtasks(task)}
       </div>
-      <div class="task-side"><span class="time-badge">${esc(task.time || "机动")}</span><span class="hours-badge">${(Number(task.hours) || 0).toFixed(1)}h</span><div class="task-ops">${ops}</div></div>
+      <div class="task-side"><span class="time-badge">${esc(task.time || "机动")}</span>${task.buffer ? `<span class="buffer-badge">${esc(task.buffer)}</span>` : ""}<span class="hours-badge">${(Number(task.hours) || 0).toFixed(1)}h</span><div class="task-ops">${ops}</div></div>
     </article>`;
   }
 
@@ -385,15 +393,22 @@
   }
 
   function renderOverview() {
-    const exams = app.schedule.milestones.filter((item) => item.type === "exam");
-    $("#examGrid").innerHTML = exams.map((exam) => {
-      const subject = subjectById(exam.subject);
+    const now = new Date();
+    const exams = app.schedule.milestones
+      .filter((item) => item.type === "exam")
+      .map((exam) => {
+        const subject = subjectById(exam.subject);
+        const fullTime = subject.examTime || exam.time || "";
+        const status = State.getExamStatus(exam.date, fullTime, now);
+        return { exam, subject, fullTime, status };
+      })
+      .sort((left, right) => left.status.sortKey.localeCompare(right.status.sortKey));
+    $("#examGrid").innerHTML = exams.map(({ exam, subject, fullTime, status }) => {
       const privateExam = app.privateExams[exam.subject] || {};
-      const diff = dateDiff(exam.date, currentShanghaiDate());
-      const count = diff >= 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
       const location = privateExam.location || subject.campus || "";
       const seatText = formatSeat(privateExam.seat);
-      return `<article class="exam-card" style="--subject-color:${esc(subject.color)}"><strong>${esc(subject.name || subject.short)}</strong><span class="exam-count">${count}</span><small>${esc(exam.date)} · ${esc(exam.time || subject.examTime || "")}</small><small>${esc(location)}${seatText ? ` · <span class="private-badge">${esc(seatText)}</span>` : ""}</small></article>`;
+      const stateCls = status.state === "done" ? " is-done" : status.state === "live" ? " is-live" : status.state === "today" ? " is-today" : "";
+      return `<article class="exam-card${stateCls}" style="--subject-color:${esc(subject.color)}"><strong>${esc(subject.name || subject.short)}</strong><span class="exam-count${stateCls}">${esc(status.label)}</span><small>${esc(exam.date)} · ${esc(fullTime)}</small><small>${esc(location)}${seatText ? ` · <span class="private-badge">${esc(seatText)}</span>` : ""}</small></article>`;
     }).join("");
     const filters = ["all", "exam", "ddl", "class", "update"];
     $("#milestoneFilters").innerHTML = filters.map((filter) => `<button type="button" data-milestone-filter="${filter}" class="${app.milestoneFilter === filter ? "active" : ""}">${filter === "all" ? "全部" : filter === "exam" ? "考试" : filter === "ddl" ? "DDL" : filter === "class" ? "课程" : "更新"}</button>`).join("");
@@ -755,14 +770,20 @@
       }
       if (id === "probeCompanion") {
         await app.companion.setUrl($("#companionUrl").value);
-        if (app.companion.info.online) app.privateExams = (await app.companion.getPrivateExams()).exams || {};
-        else app.privateExams = {};
+        if (app.companion.info.online) {
+          const privPayload = await app.companion.getPrivateExams();
+          app.privateExams = privPayload.exams || {};
+          app.privateClasses = privPayload.classes || {};
+        } else {
+          app.privateExams = {};
+          app.privateClasses = {};
+        }
         renderAll();
         show(app.companion.info.online ? "本机伴随服务已连接" : "本机服务未响应，保持离线模式");
         return;
       }
       if (id === "downloadDynamicIcs") {
-        downloadText(ICS.generate(app.schedule, app.state, { privateExams: app.privateExams, tasksForDate: State.getTasksForDate }), "ZJU-2026-Finals-Dynamic.ics", "text/calendar;charset=utf-8");
+        downloadText(ICS.generate(app.schedule, app.state, { privateExams: app.privateExams, privateClasses: app.privateClasses, tasksForDate: State.getTasksForDate }), "ZJU-2026-Finals-Dynamic.ics", "text/calendar;charset=utf-8");
         show("已导出动态日历 (.ics)");
         return;
       }
@@ -955,7 +976,11 @@
     await loadSchedule();
     app.companion = Companion.create({ onStatus: updateCompanionPill });
     await app.companion.probe();
-    if (app.companion.info.online) app.privateExams = (await app.companion.getPrivateExams()).exams || {};
+    if (app.companion.info.online) {
+      const privPayload = await app.companion.getPrivateExams();
+      app.privateExams = privPayload.exams || {};
+      app.privateClasses = privPayload.classes || {};
+    }
     timerController = FloatingTimer.mount({
       role: "hub",
       subject: "",

@@ -82,7 +82,25 @@
       ? window.SprintState.getTasksForDate
       : null);
     const privateExams = opts.privateExams || {};
+    const privateClasses = opts.privateClasses || {};
     const stamp = utcStamp();
+    const occupiedByDate = new Map();
+    const markOccupied = (date, startHHMM, endHHMM) => {
+      const s = parseClockMinutes(startHHMM);
+      const e = parseClockMinutes(endHHMM);
+      if (s == null || e == null) return;
+      const list = occupiedByDate.get(date) || [];
+      list.push([s, e <= s ? 1440 : e]);
+      occupiedByDate.set(date, list);
+    };
+    const overlapsOccupied = (date, startMin, endMin) => {
+      const list = occupiedByDate.get(date) || [];
+      return list.some(([os, oe]) => startMin < oe && endMin > os);
+    };
+    const fmtClock = (mins) => {
+      const clamped = Math.max(0, Math.min(24 * 60, mins));
+      return `${String(Math.floor(clamped / 60)).padStart(2, "0")}:${String(clamped % 60).padStart(2, "0")}`;
+    };
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -149,27 +167,37 @@
         location,
         60,
       );
+      markOccupied(subject.examDate, parts[0], parts[1]);
     }
 
     // 2. Mandatory Classes, Hard DDL Advance Checks, Cross-Campus Transfer & Print Reminder
     // Strictly aligned with static public ICS UIDs, times, and alarm offsets.
     const hasPrivate = Object.keys(privateExams).length > 0;
-    pushEvent("cls-mg-1227", "2026-12-27", "13:25", "15:50", "【必到调课】毛概平时分结算 + 期末复习课", "赵永帅班调课，要求必到；现场记录本学期主观题最终范围与教务名单原序号。", "", 30);
-    pushEvent("cls-ldsdt-1231", "2026-12-31", "10:00", "12:25", "【必到点名课】大模型 LDSDT + 确认队友进度", "4次必点名刚需课；课上确认 A/B 队友交付进度，在总控台增减 6h 占位。", "", 20);
+    const mgLoc = hasPrivate ? (privateClasses["cls-mg-1227"] || "") : "";
+    const ldsdtLoc = hasPrivate ? (privateClasses["cls-ldsdt-0104"] || privateClasses["cls-ldsdt-1231"] || "") : "";
+    pushEvent("cls-mg-1227", "2026-12-27", "13:25", "15:50", "【必到调课】毛概平时分结算 + 期末复习课", "赵永帅班调课，要求必到；现场记录本学期主观题最终范围与教务名单原序号。", mgLoc, 30);
+    markOccupied("2026-12-27", "13:25", "15:50");
+    pushEvent("cls-ldsdt-0104", "2027-01-04", "10:00", "12:25", "【必到验收】大模型 LDSDT 期末项目现场验收（补 12-31 周四课）", "12-31 学生节停课，01-04 补周四课（智云 88673 L8）；12-24 课上已明确 01-04 现场验收项目，务必带齐演示与报告材料。", ldsdtLoc, 30);
+    markOccupied("2027-01-04", "10:00", "12:25");
     pushEvent("transfer-0112", "2027-01-12", "10:15", "12:30", "【跨校区转移】玉泉 → 紫金港 + 午餐与 40min 强制午休", "10:00 考完计算理论立刻转场紫金港，午休回血迎战 15:30 Python 机考。", hasPrivate ? "玉泉 → 紫金港" : "", 15);
+    markOccupied("2027-01-12", "10:15", "12:30");
+    pushEvent("arrive-py-0112", "2027-01-12", "15:10", "15:25", "【入场提醒】Python 机考提前 20m 到达考场入口（15:30 开考）", "必带实体身份证/学生证/校园卡（电子卡无效），开考 20 分钟后禁入；理论 15:30-16:40 无缝切实验 16:40-17:30，全程勿退 OMS。", hasPrivate ? (privateExams.py?.location || "") : "", 15);
+    markOccupied("2027-01-12", "15:10", "15:25");
     pushEvent("print-os-a4", "2027-01-14", "12:30", "13:45", "【必做】打印 OS 最终 3 张双面 A4 纸 + 纸面检索压测", "双面打印 6 面 A4（字号≥7.5pt），荧光笔划区后用纸质版跑第二套模考。", hasPrivate ? "打印店" : "", 15);
+    markOccupied("2027-01-14", "12:30", "13:45");
 
     const ddlEvents = [
       ["ddl-py-hw10", "2026-12-27", "22:15", "22:45", "【DDL提前复查】Python PTA 练习 10 (23:00 截止)", "编程 2 题已 AC，最后确认 9 道客观题无遗漏。"],
       ["ddl-cn-lab6", "2026-12-27", "22:45", "23:15", "【DDL提前复查】计网 Lab 6 提交确认 (23:59 截止)", "登录学在浙大确认 Lab 6 已上传。"],
-      ["ddl-py-notice", "2026-12-31", "21:30", "21:45", "【硬DDL提前复查】Python 学在《考试须知》作业 (23:59 截止)", "计平时作业分！本人登录学在浙大回复「我已阅读考试须知，知晓考试时间，并会遵守考试纪律」。"],
-      ["ddl-bs-perf", "2026-12-31", "22:00", "22:30", "【DDL提前复查】B/S 性能实验提交确认 (23:59 截止)", "确认本地归档包已上传学在浙大。"],
-      ["ddl-ldsdt-cn", "2027-01-03", "21:30", "22:15", "【硬DDL提前复查】大模型期末技术报告 & 计网 hw6 (23:59 截止)", "确保两项均在学在浙大显示「已交」。"],
+      ["ddl-py-notice", "2026-12-31", "21:30", "21:45", "【已交复核】Python 学在《考试须知》作业 (23:59 截止)", "12-30 学在核验已显示「已交」；考前留存确认截图即可。"],
+      ["ddl-bs-perf", "2026-12-31", "22:00", "22:30", "【已交复核】B/S 性能实验提交确认 (23:59 截止)", "12-30 学在核验性能对比与期末大程均显示「已交」；复核附件无误即可。"],
+      ["ddl-ldsdt-cn", "2027-01-03", "21:30", "22:15", "【硬DDL提前复查】大模型期末技术报告 & A/B 会话记录6 & 计网 hw6 (23:59 截止)", "确认 C 同学期末报告 PDF 与计网 hw6 在学在显示「已交」，核对 A/B 队友会话记录 6 与明日 01-04 验收演示材料。"],
       ["ddl-toc-hw2", "2027-01-09", "16:45", "17:15", "【DDL提前复查】计算理论 HW2 上传确认 (23:59 截止)", "考完毛概后检查本地 12 页 PDF 并上传学在浙大。"],
       ["ddl-cn-proj", "2027-01-17", "20:00", "21:00", "【DDL提前复查】计网期末 Project 提交确认 (23:59 截止)", "确认报告（1000字+）、视频 demo 与源码包全部上传学在浙大。"],
     ];
     for (const [uid, date, start, end, title, desc] of ddlEvents) {
       pushEvent(uid, date, start, end, title, desc, "", 15);
+      markOccupied(date, start, end);
     }
 
     // 3. Dynamic Daily 3-Block Rhythm Kickoffs (core tier only, reflects postponed & custom tasks)
@@ -180,6 +208,21 @@
       for (const [slotKey, meta] of Object.entries(SLOT_KICKOFF)) {
         const slotTasks = effective.filter((t) => t.slot === slotKey && t.tag !== "正式考试" && t.tier !== "extra");
         if (!slotTasks.length) continue;
+        let startHHMM = meta.start;
+        let endHHMM = meta.end;
+        const firstClock = slotTasks.find((t) => /^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(String(t.time || "").trim()));
+        if (firstClock) {
+          const sMin = parseClockMinutes(String(firstClock.time).split("-")[0]);
+          if (sMin != null) {
+            startHHMM = fmtClock(sMin);
+            endHHMM = fmtClock(sMin + 15);
+          }
+        }
+        const startMin = parseClockMinutes(startHHMM);
+        const endMin = parseClockMinutes(endHHMM);
+        if (startMin != null && endMin != null && overlapsOccupied(day.date, startMin, endMin)) {
+          continue;
+        }
         const totalH = slotTasks.reduce((s, t) => s + Number(t.hours || 0), 0);
         const lead = Array.from(String(slotTasks[0].title || "")).slice(0, 28).join("");
         const detail = `本时段动态排程（约 ${totalH.toFixed(1)}h）：\n`
@@ -187,8 +230,8 @@
         pushEvent(
           `rhythm-${day.date}-${slotKey}`,
           day.date,
-          meta.start,
-          meta.end,
+          startHHMM,
+          endHHMM,
           `【${meta.label}·${totalH.toFixed(1)}h】${lead}`,
           detail,
           "",
