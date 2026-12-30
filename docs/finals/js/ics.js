@@ -175,9 +175,12 @@
     const hasPrivate = Object.keys(privateExams).length > 0;
     const mgLoc = hasPrivate ? (privateClasses["cls-mg-1227"] || "") : "";
     const ldsdtLoc = hasPrivate ? (privateClasses["cls-ldsdt-0104"] || privateClasses["cls-ldsdt-1231"] || "") : "";
+    const ldsdtLab4Loc = hasPrivate ? (privateClasses["cls-ldsdt-lab4-1231"] || ldsdtLoc) : "";
     pushEvent("cls-mg-1227", "2026-12-27", "13:25", "15:50", "【必到调课】毛概平时分结算 + 期末复习课", "赵永帅班调课，要求必到；现场记录本学期主观题最终范围与教务名单原序号。", mgLoc, 30);
     markOccupied("2026-12-27", "13:25", "15:50");
-    pushEvent("cls-ldsdt-0104", "2027-01-04", "10:00", "12:25", "【必到验收】大模型 LDSDT 期末项目现场验收（补 12-31 周四课）", "12-31 学生节停课，01-04 补周四课（智云 88673 L8）；12-24 课上已明确 01-04 现场验收项目，务必带齐演示与报告材料。", ldsdtLoc, 30);
+    pushEvent("cls-ldsdt-lab4-1231", "2026-12-31", "09:00", "12:00", "【必到验收】大模型 LDSDT Lab 4 现场验收（上午全占）", "12-31 学生节停课但上午需现场完成 LDSDT Lab 4 验收演示，上午已清空其他学习安排。", ldsdtLab4Loc, 30);
+    markOccupied("2026-12-31", "09:00", "12:00");
+    pushEvent("cls-ldsdt-0104", "2027-01-04", "10:00", "12:25", "【必到展示】大模型 LDSDT 期末现场展示与验收（补 12-31 周四课）", "12-31 学生节停课，01-04 补周四课（智云 88673 L8）；现场进行期末 PPT 展示与项目验收，务必带齐演示与报告材料。", ldsdtLoc, 30);
     markOccupied("2027-01-04", "10:00", "12:25");
     pushEvent("transfer-0112", "2027-01-12", "10:15", "12:30", "【跨校区转移】玉泉 → 紫金港 + 午餐与 40min 强制午休", "10:00 考完计算理论立刻转场紫金港，午休回血迎战 15:30 Python 机考。", hasPrivate ? "玉泉 → 紫金港" : "", 15);
     markOccupied("2027-01-12", "10:15", "12:30");
