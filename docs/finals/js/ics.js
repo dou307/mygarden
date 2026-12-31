@@ -6,9 +6,9 @@
   "use strict";
 
   const SLOT_KICKOFF = {
-    morning: { start: "08:00", end: "08:15", label: "上午攻坚开干" },
-    afternoon: { start: "13:00", end: "13:15", label: "下午主线开干" },
-    evening: { start: "19:00", end: "19:15", label: "晚间刷题保温开干" },
+    morning: { start: "08:00", end: "08:15", label: "上午" },
+    afternoon: { start: "13:00", end: "13:15", label: "下午" },
+    evening: { start: "19:00", end: "19:15", label: "晚间" },
   };
 
   function escapeText(value) {
@@ -25,7 +25,7 @@
     let current = "";
     const enc = new TextEncoder();
     for (const char of line) {
-      if (enc.encode(current + char).length > 74) {
+      if (enc.encode(current + char).length > 75) {
         chunks.push(current);
         current = ` ${char}`;
       } else {
@@ -83,7 +83,9 @@
       : null);
     const privateExams = opts.privateExams || {};
     const privateClasses = opts.privateClasses || {};
-    const stamp = utcStamp();
+    const stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(schedule.generatedAt)
+      ? utcStamp(new Date(`${schedule.generatedAt.replace(" ", "T")}:00+08:00`))
+      : utcStamp();
     const occupiedByDate = new Map();
     const markOccupied = (date, startHHMM, endHHMM) => {
       const s = parseClockMinutes(startHHMM);
@@ -153,8 +155,10 @@
       if (!examSubjectIds.has(subject.id)) continue;
       const parts = String(subject.examTime || "").split("-");
       const priv = privateExams[subject.id] || {};
+      const seat = String(priv.seat ?? "").trim();
+      const seatLabel = /^\d+$/.test(seat) ? `座${seat}` : seat;
       const location = priv.location
-        ? `${priv.location}${priv.seat ? `（座${priv.seat}）` : ""}`
+        ? `${priv.location}${seatLabel ? `（${seatLabel}）` : ""}`
         : "";
       const desc = `考核形式：${subject.format}${priv.classNote ? `\n备注：${priv.classNote}` : ""}`;
       pushEvent(
@@ -178,15 +182,15 @@
     const ldsdtLab4Loc = hasPrivate ? (privateClasses["cls-ldsdt-lab4-1231"] || ldsdtLoc) : "";
     pushEvent("cls-mg-1227", "2026-12-27", "13:25", "15:50", "【必到调课】毛概平时分结算 + 期末复习课", "赵永帅班调课，要求必到；现场记录本学期主观题最终范围与教务名单原序号。", mgLoc, 30);
     markOccupied("2026-12-27", "13:25", "15:50");
-    pushEvent("cls-ldsdt-lab4-1231", "2026-12-31", "09:00", "12:00", "【必到验收】大模型 LDSDT Lab 4 现场验收（上午全占）", "12-31 学生节停课但上午需现场完成 LDSDT Lab 4 验收演示，上午已清空其他学习安排。", ldsdtLab4Loc, 30);
+    pushEvent("cls-ldsdt-lab4-1231", "2026-12-31", "09:00", "12:00", "【必到验收】大模型 LDSDT Lab 4 现场验收", "携带电脑与演示脚本，完成现场演示并保存验收记录。", ldsdtLab4Loc, 30);
     markOccupied("2026-12-31", "09:00", "12:00");
-    pushEvent("cls-ldsdt-0104", "2027-01-04", "10:00", "12:25", "【必到展示】大模型 LDSDT 期末现场展示与验收（补 12-31 周四课）", "12-31 学生节停课，01-04 补周四课（智云 88673 L8）；现场进行期末 PPT 展示与项目验收，务必带齐演示与报告材料。", ldsdtLoc, 30);
+    pushEvent("cls-ldsdt-0104", "2027-01-04", "10:00", "12:25", "【必到展示】大模型 LDSDT 期末现场展示与验收（补 12-31 周四课）", "09:40 到场调试，带齐 PPT、报告和演示环境。", ldsdtLoc, 30);
     markOccupied("2027-01-04", "10:00", "12:25");
-    pushEvent("transfer-0112", "2027-01-12", "10:15", "12:30", "【跨校区转移】玉泉 → 紫金港 + 午餐与 40min 强制午休", "10:00 考完计算理论立刻转场紫金港，午休回血迎战 15:30 Python 机考。", hasPrivate ? "玉泉 → 紫金港" : "", 15);
+    pushEvent("transfer-0112", "2027-01-12", "10:15", "12:30", "【跨校区转移】玉泉 → 紫金港 + 午餐与 40min 强制午休", "10:00 考完计算理论前往紫金港，午餐后 11:50-12:30 午休。", hasPrivate ? "玉泉 → 紫金港" : "", 15);
     markOccupied("2027-01-12", "10:15", "12:30");
     pushEvent("arrive-py-0112", "2027-01-12", "15:10", "15:25", "【入场提醒】Python 机考提前 20m 到达考场入口（15:30 开考）", "必带实体身份证/学生证/校园卡（电子卡无效），开考 20 分钟后禁入；理论 15:30-16:40 无缝切实验 16:40-17:30，全程勿退 OMS。", hasPrivate ? (privateExams.py?.location || "") : "", 15);
     markOccupied("2027-01-12", "15:10", "15:25");
-    pushEvent("print-os-a4", "2027-01-14", "12:30", "13:45", "【必做】打印 OS 最终 3 张双面 A4 纸 + 纸面检索压测", "双面打印 6 面 A4（字号≥7.5pt），荧光笔划区后用纸质版跑第二套模考。", hasPrivate ? "打印店" : "", 15);
+    pushEvent("print-os-a4", "2027-01-14", "12:30", "13:45", "【必做】打印 OS 最终 3 张双面 A4 纸 + 纸面检索压测", "双面打印 6 面 A4（字号≥7.5pt），荧光笔划 6 区后用纸质版跑第二套模考。", hasPrivate ? "打印店" : "", 15);
     markOccupied("2027-01-14", "12:30", "13:45");
 
     const ddlEvents = [
@@ -194,7 +198,7 @@
       ["ddl-cn-lab6", "2026-12-27", "22:45", "23:15", "【DDL提前复查】计网 Lab 6 提交确认 (23:59 截止)", "登录学在浙大确认 Lab 6 已上传。"],
       ["ddl-py-notice", "2026-12-31", "21:30", "21:45", "【已交复核】Python 学在《考试须知》作业 (23:59 截止)", "12-30 学在核验已显示「已交」；考前留存确认截图即可。"],
       ["ddl-bs-perf", "2026-12-31", "22:00", "22:30", "【已交复核】B/S 性能实验提交确认 (23:59 截止)", "12-30 学在核验性能对比与期末大程均显示「已交」；复核附件无误即可。"],
-      ["ddl-ldsdt-cn", "2027-01-03", "21:30", "22:15", "【硬DDL提前复查】大模型期末技术报告 & A/B 会话记录6 & 计网 hw6 (23:59 截止)", "确认 C 同学期末报告 PDF 与计网 hw6 在学在显示「已交」，核对 A/B 队友会话记录 6 与明日 01-04 验收演示材料。"],
+      ["ddl-ldsdt-cn", "2027-01-03", "21:55", "22:25", "【硬DDL提前复查】大模型期末技术报告 & A/B 会话记录6 & 计网 hw6 (23:59 截止)", "确认 C 同学期末报告 PDF 与计网 hw6 在学在显示「已交」，核对 A/B 队友会话记录 6 与明日 01-04 验收演示材料。"],
       ["ddl-toc-hw2", "2027-01-09", "16:45", "17:15", "【DDL提前复查】计算理论 HW2 上传确认 (23:59 截止)", "考完毛概后检查本地 12 页 PDF 并上传学在浙大。"],
       ["ddl-cn-proj", "2027-01-17", "20:00", "21:00", "【DDL提前复查】计网期末 Project 提交确认 (23:59 截止)", "确认报告（1000字+）、视频 demo 与源码包全部上传学在浙大。"],
     ];
@@ -228,8 +232,7 @@
         }
         const totalH = slotTasks.reduce((s, t) => s + Number(t.hours || 0), 0);
         const lead = Array.from(String(slotTasks[0].title || "")).slice(0, 28).join("");
-        const detail = `本时段动态排程（约 ${totalH.toFixed(1)}h）：\n`
-          + slotTasks.map((t) => `- [${t.time || "机动"}] ${t.title}${t.completed ? " ✓" : ""}`).join("\n");
+        const detail = slotTasks.map((t) => `- [${t.time || "机动"}] ${t.title}`).join("\n");
         pushEvent(
           `rhythm-${day.date}-${slotKey}`,
           day.date,

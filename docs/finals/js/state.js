@@ -7,6 +7,7 @@
 
   const VERSION = 1;
   const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const ISO_TIMESTAMP_RE = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/;
   const SLOT_NAMES = ["morning", "afternoon", "evening"];
   const SAFE_URL_RE = /^https?:\/\//i;
 
@@ -15,6 +16,48 @@
     const [y, m, d] = value.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function isValidTimestamp(value) {
+    if (typeof value !== "string") return false;
+    if (value === "") return true;
+    const match = value.match(ISO_TIMESTAMP_RE);
+    if (!match) return false;
+    const [, datePart, hhStr, mmStr, ssStr, , tz] = match;
+    if (!isValidIsoDate(datePart)) return false;
+    const hh = Number(hhStr);
+    const mm = Number(mmStr);
+    const ss = Number(ssStr);
+    if (hh > 23 || mm > 59 || ss > 59) return false;
+    if (tz !== "Z") {
+      const tzH = Number(tz.slice(1, 3));
+      const tzM = Number(tz.slice(4, 6));
+      if (tzH > 23 || tzM > 59) return false;
+    }
+    return Number.isFinite(Date.parse(value));
+  }
+
+  function canonicalTimestamp(value) {
+    if (!isValidTimestamp(value) || value === "") return "";
+    return new Date(Date.parse(value)).toISOString();
+  }
+
+  function compareTimestamp(aAt, bAt) {
+    const aStr = typeof aAt === "string" ? aAt : "";
+    const bStr = typeof bAt === "string" ? bAt : "";
+    if (aStr === bStr) return 0;
+    if (!aStr) return -1;
+    if (!bStr) return 1;
+    const aValid = isValidTimestamp(aStr);
+    const bValid = isValidTimestamp(bStr);
+    if (aValid && bValid) {
+      const aMs = Date.parse(aStr);
+      const bMs = Date.parse(bStr);
+      if (aMs !== bMs) return aMs > bMs ? 1 : -1;
+      return 0;
+    }
+    if (aValid !== bValid) return aValid ? 1 : -1;
+    return aStr > bStr ? 1 : -1;
   }
 
   function isSafeAction(action) {
@@ -61,12 +104,26 @@
     return new Date().toISOString();
   }
 
+  function nextIso(...prevValues) {
+    let maxMs = Date.now();
+    for (const raw of prevValues) {
+      if (!raw) continue;
+      const ms = Date.parse(String(raw));
+      if (Number.isFinite(ms) && ms >= maxMs) {
+        maxMs = ms + 1;
+      }
+    }
+    return new Date(maxMs).toISOString();
+  }
+
   function blankState() {
     return {
       version: VERSION,
       completed: {},
+      completedMeta: {},
       postponed: {},
       rescheduled: {},
+      scheduleOverrides: {},
       backlog: [],
       customTasks: [],
       deletedCustom: {},
@@ -82,12 +139,41 @@
   function normalizeState(input) {
     const base = blankState();
     const value = input && typeof input === "object" ? input : {};
+    const topUpdatedAt = canonicalTimestamp(value.updatedAt) || base.updatedAt;
+    const completedMeta = {};
+    for (const [taskId, record] of Object.entries(value.completedMeta || {})) {
+      if (record && typeof record === "object" && !Array.isArray(record) && typeof record.value === "boolean") {
+        const entry = {
+          value: record.value,
+          updatedAt: canonicalTimestamp(record.updatedAt),
+        };
+        if (record.implicitToggle === true) entry.implicitToggle = true;
+        completedMeta[taskId] = entry;
+      }
+    }
+    const scheduleOverrides = {};
+    for (const [taskId, record] of Object.entries(value.scheduleOverrides || {})) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) continue;
+      const updatedAt = canonicalTimestamp(record.updatedAt);
+      if (record.mode === "none") {
+        scheduleOverrides[taskId] = {
+          mode: "none",
+          updatedAt,
+        };
+      } else if ((record.mode === "postponed" || record.mode === "rescheduled") && isValidIsoDate(record.date)) {
+        scheduleOverrides[taskId] = {
+          mode: record.mode,
+          date: record.date,
+          updatedAt,
+        };
+      }
+    }
     const taskOrderByDate = {};
     for (const [date, record] of Object.entries(value.taskOrderByDate || {})) {
       if (record && typeof record === "object" && Array.isArray(record.order)) {
         taskOrderByDate[date] = {
           order: record.order.map(String),
-          updatedAt: String(record.updatedAt || value.updatedAt || base.updatedAt),
+          updatedAt: canonicalTimestamp(record.updatedAt) || topUpdatedAt,
         };
       }
     }
@@ -96,7 +182,7 @@
       if (record && typeof record === "object" && SLOT_NAMES.includes(record.slot)) {
         slotOverrides[taskId] = {
           slot: record.slot,
-          updatedAt: String(record.updatedAt || value.updatedAt || base.updatedAt),
+          updatedAt: canonicalTimestamp(record.updatedAt) || topUpdatedAt,
         };
       }
     }
@@ -105,8 +191,10 @@
       ...clone(value),
       version: VERSION,
       completed: { ...(value.completed || {}) },
+      completedMeta,
       postponed: { ...(value.postponed || {}) },
       rescheduled: { ...(value.rescheduled || {}) },
+      scheduleOverrides,
       backlog: Array.isArray(value.backlog) ? clone(value.backlog) : [],
       customTasks: Array.isArray(value.customTasks) ? clone(value.customTasks) : [],
       deletedCustom: { ...(value.deletedCustom || {}) },
@@ -115,7 +203,7 @@
       reflections: { ...(value.reflections || {}) },
       taskOrderByDate,
       slotOverrides,
-      updatedAt: value.updatedAt || base.updatedAt,
+      updatedAt: topUpdatedAt,
     };
   }
 
@@ -126,9 +214,26 @@
     if (input.version != null && Number(input.version) !== VERSION) {
       throw new Error("进度版本不兼容");
     }
-    for (const key of ["completed", "postponed", "rescheduled", "focusMinutes", "focusMinutesByDay", "reflections"]) {
+    for (const key of ["completed", "completedMeta", "postponed", "rescheduled", "scheduleOverrides", "focusMinutes", "focusMinutesByDay", "reflections"]) {
       if (input[key] != null && (typeof input[key] !== "object" || Array.isArray(input[key]))) {
         throw new Error(`${key} 字段格式无效`);
+      }
+    }
+    if (input.updatedAt !== undefined && !isValidTimestamp(input.updatedAt)) {
+      throw new Error("updatedAt 格式无效");
+    }
+    for (const [taskId, record] of Object.entries(input.completedMeta || {})) {
+      if (!taskId || !record || typeof record !== "object" || Array.isArray(record)) {
+        throw new Error("completedMeta 记录格式无效");
+      }
+      if (typeof record.value !== "boolean") {
+        throw new Error("completedMeta.value 必须是布尔值");
+      }
+      if (record.implicitToggle !== undefined && typeof record.implicitToggle !== "boolean") {
+        throw new Error("completedMeta.implicitToggle 格式无效");
+      }
+      if (record.updatedAt !== undefined && !isValidTimestamp(record.updatedAt)) {
+        throw new Error("completedMeta.updatedAt 格式无效");
       }
     }
     for (const [taskId, targetDate] of Object.entries(input.postponed || {})) {
@@ -139,6 +244,17 @@
     for (const [taskId, targetDate] of Object.entries(input.rescheduled || {})) {
       if (!taskId || !isValidIsoDate(targetDate)) {
         throw new Error("rescheduled 记录包含非法日期");
+      }
+    }
+    for (const [taskId, record] of Object.entries(input.scheduleOverrides || {})) {
+      if (!taskId || !record || typeof record !== "object" || Array.isArray(record) || !["postponed", "rescheduled", "none"].includes(record.mode)) {
+        throw new Error("scheduleOverrides 记录格式无效");
+      }
+      if (record.mode !== "none" && !isValidIsoDate(record.date)) {
+        throw new Error("scheduleOverrides 记录包含非法日期");
+      }
+      if (record.updatedAt !== undefined && !isValidTimestamp(record.updatedAt)) {
+        throw new Error("scheduleOverrides.updatedAt 格式无效");
       }
     }
     if (input.backlog != null && !Array.isArray(input.backlog)) throw new Error("backlog 字段格式无效");
@@ -156,7 +272,7 @@
       if (record.order.some((id) => typeof id !== "string" || !id)) {
         throw new Error("taskOrderByDate.order 必须是非空任务 id");
       }
-      if (record.updatedAt != null && typeof record.updatedAt !== "string") {
+      if (record.updatedAt !== undefined && !isValidTimestamp(record.updatedAt)) {
         throw new Error("taskOrderByDate.updatedAt 格式无效");
       }
     }
@@ -164,7 +280,7 @@
       if (!taskId || !record || typeof record !== "object" || !SLOT_NAMES.includes(record.slot)) {
         throw new Error("slotOverrides 记录包含非法 slot");
       }
-      if (record.updatedAt != null && typeof record.updatedAt !== "string") {
+      if (record.updatedAt !== undefined && !isValidTimestamp(record.updatedAt)) {
         throw new Error("slotOverrides.updatedAt 格式无效");
       }
     }
@@ -209,8 +325,13 @@
 
   function naturalTaskSort(a, b) {
     const slotOrder = { morning: 1, afternoon: 2, evening: 3, flex: 4 };
-    return (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9)
-      || String(a.time || "").localeCompare(String(b.time || ""))
+    const slotDiff = (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9);
+    if (slotDiff) return slotDiff;
+    const hasA = Number.isFinite(a.order);
+    const hasB = Number.isFinite(b.order);
+    if (hasA !== hasB) return hasA ? -1 : 1;
+    if (hasA && a.order !== b.order) return a.order - b.order;
+    return String(a.time || "").localeCompare(String(b.time || ""))
       || String(a.id).localeCompare(String(b.id));
   }
 
@@ -227,6 +348,16 @@
       }
     }
     return ordered.concat([...byId.values()].sort(naturalTaskSort));
+  }
+
+  function isCompleted(state, task) {
+    const meta = state.completedMeta && state.completedMeta[task.id];
+    if (meta && meta.implicitToggle) {
+      return Boolean(task.defaultCompleted) !== Boolean(meta.value);
+    }
+    return Object.prototype.hasOwnProperty.call(state.completed, task.id)
+      ? Boolean(state.completed[task.id])
+      : Boolean(task.defaultCompleted);
   }
 
   function getTasksForDate(schedule, stateInput, date) {
@@ -259,7 +390,7 @@
         tier: task.tier === "extra" ? "extra" : "core",
         postponedFrom,
         postponed: Boolean(postponedFrom && postponedFrom !== date),
-        completed: Boolean(state.completed[task.id]),
+        completed: isCompleted(state, task),
       });
     };
     for (const task of Object.values(index.byId)) {
@@ -282,7 +413,7 @@
         tier: source.tier === "extra" ? "extra" : "core",
         postponedFrom: source.date,
         postponed: source.date !== date,
-        completed: Boolean(state.completed[taskId]),
+        completed: isCompleted(state, source),
       });
     }
     return applyTaskOrder(result, state, date);
@@ -292,20 +423,40 @@
     const state = normalizeState(stateInput);
     const records = allTaskRecords(schedule, state);
     return state.backlog
-      .map((item) => ({ ...clone(records[item.id] || item), ...clone(item), completed: Boolean(state.completed[item.id]) }))
+      .map((item) => ({ ...clone(records[item.id] || item), ...clone(item), completed: isCompleted(state, records[item.id] || item) }))
       .filter((item) => item && item.id);
   }
 
   function mutate(stateInput, fn) {
     const state = normalizeState(stateInput);
-    fn(state);
-    state.updatedAt = nowIso();
+    const ts = nextIso(state.updatedAt);
+    fn(state, ts);
+    state.updatedAt = ts;
     return state;
   }
 
-  function toggleCompletion(state, taskId, value) {
-    return mutate(state, (next) => {
-      next.completed[taskId] = value == null ? !next.completed[taskId] : Boolean(value);
+  function toggleCompletion(state, taskId, value, defaultCompleted) {
+    return mutate(state, (next, ts) => {
+      const prevMeta = next.completedMeta[taskId];
+      const entryTs = nextIso(ts, prevMeta?.updatedAt);
+      if (value != null) {
+        const nextVal = Boolean(value);
+        next.completed[taskId] = nextVal;
+        next.completedMeta[taskId] = { value: nextVal, updatedAt: entryTs };
+      } else if (Object.prototype.hasOwnProperty.call(next.completed, taskId)) {
+        const nextVal = !next.completed[taskId];
+        next.completed[taskId] = nextVal;
+        next.completedMeta[taskId] = prevMeta && prevMeta.implicitToggle
+          ? { value: nextVal, implicitToggle: true, updatedAt: entryTs }
+          : { value: nextVal, updatedAt: entryTs };
+      } else if (defaultCompleted != null) {
+        const nextVal = !Boolean(defaultCompleted);
+        next.completed[taskId] = nextVal;
+        next.completedMeta[taskId] = { value: nextVal, updatedAt: entryTs };
+      } else {
+        next.completed[taskId] = true;
+        next.completedMeta[taskId] = { value: true, implicitToggle: true, updatedAt: entryTs };
+      }
     });
   }
 
@@ -314,28 +465,34 @@
       throw new Error("延期日期无效");
     }
     const target = toDate || addDays(fromDate, 1);
-    return mutate(state, (next) => {
+    return mutate(state, (next, ts) => {
       if (!isValidIsoDate(target)) throw new Error("延期日期无效");
+      const entryTs = nextIso(ts, next.scheduleOverrides[taskId]?.updatedAt);
       if (next.rescheduled[taskId]) {
         next.rescheduled[taskId] = target;
         delete next.postponed[taskId];
+        next.scheduleOverrides[taskId] = { mode: "rescheduled", date: target, updatedAt: entryTs };
       } else {
         next.postponed[taskId] = target;
+        next.scheduleOverrides[taskId] = { mode: "postponed", date: target, updatedAt: entryTs };
       }
       next.backlog = next.backlog.filter((item) => item.id !== taskId);
     });
   }
 
   function undoPostpone(state, taskId) {
-    return mutate(state, (next) => {
+    return mutate(state, (next, ts) => {
+      const entryTs = nextIso(ts, next.scheduleOverrides[taskId]?.updatedAt);
       delete next.postponed[taskId];
       delete next.rescheduled[taskId];
+      next.scheduleOverrides[taskId] = { mode: "none", updatedAt: entryTs };
     });
   }
 
   function moveToBacklog(state, task, date) {
-    return mutate(state, (next) => {
+    return mutate(state, (next, ts) => {
       if (!task || !task.id) throw new Error("缺少任务");
+      const entryTs = nextIso(ts, next.scheduleOverrides[task.id]?.updatedAt);
       if (!next.backlog.some((item) => item.id === task.id)) {
         next.backlog.push({
           id: task.id,
@@ -348,19 +505,23 @@
       }
       delete next.postponed[task.id];
       delete next.rescheduled[task.id];
+      next.scheduleOverrides[task.id] = { mode: "none", updatedAt: entryTs };
     });
   }
 
   function restoreBacklog(state, taskId, date) {
-    return mutate(state, (next) => {
+    return mutate(state, (next, ts) => {
       if (date != null && !isValidIsoDate(date)) throw new Error("目标日期无效");
+      const entryTs = nextIso(ts, next.scheduleOverrides[taskId]?.updatedAt);
       const existing = next.backlog.find((item) => item.id === taskId);
       next.backlog = next.backlog.filter((item) => item.id !== taskId);
       delete next.postponed[taskId];
       if (date && (!existing || existing.originalDate !== date)) {
         next.rescheduled[taskId] = date;
+        next.scheduleOverrides[taskId] = { mode: "rescheduled", date, updatedAt: entryTs };
       } else {
         delete next.rescheduled[taskId];
+        next.scheduleOverrides[taskId] = { mode: "none", updatedAt: entryTs };
       }
     });
   }
@@ -397,6 +558,7 @@
       next.customTasks = next.customTasks.filter((task) => task.id !== taskId);
       next.deletedCustom[taskId] = true;
       delete next.completed[taskId];
+      delete next.completedMeta[taskId];
     });
   }
 
@@ -452,25 +614,71 @@
     });
   }
 
+  function canonicalizeRecord(record) {
+    if (!record || typeof record !== "object") return record;
+    const copy = clone(record);
+    if (Object.prototype.hasOwnProperty.call(copy, "updatedAt")) {
+      copy.updatedAt = canonicalTimestamp(copy.updatedAt);
+    }
+    return copy;
+  }
+
   function mergeTimestampedMap(left, right) {
-    const result = { ...(left || {}) };
-    for (const [key, candidate] of Object.entries(right || {})) {
+    const result = {};
+    for (const [key, value] of Object.entries(left || {})) {
+      result[key] = canonicalizeRecord(value);
+    }
+    for (const [key, rawCandidate] of Object.entries(right || {})) {
+      const candidate = canonicalizeRecord(rawCandidate);
       const current = result[key];
-      const candidateAt = String(candidate?.updatedAt || "");
-      const currentAt = String(current?.updatedAt || "");
-      if (!current || candidateAt > currentAt || (candidateAt === currentAt && stableStringify(candidate) > stableStringify(current))) {
-        result[key] = clone(candidate);
+      const cmp = current ? compareTimestamp(candidate?.updatedAt, current?.updatedAt) : 1;
+      if (!current || cmp > 0 || (cmp === 0 && stableStringify(candidate) > stableStringify(current))) {
+        result[key] = candidate;
       }
     }
     return result;
   }
 
+  function pickLatestRecord(leftRecord, rightRecord) {
+    if (!leftRecord) return canonicalizeRecord(rightRecord);
+    if (!rightRecord) return canonicalizeRecord(leftRecord);
+    const leftNorm = canonicalizeRecord(leftRecord);
+    const rightNorm = canonicalizeRecord(rightRecord);
+    const cmp = compareTimestamp(rightNorm.updatedAt, leftNorm.updatedAt);
+    if (cmp > 0) return rightNorm;
+    if (cmp < 0) return leftNorm;
+    if (stableStringify(rightNorm) > stableStringify(leftNorm)) {
+      return rightNorm;
+    }
+    return leftNorm;
+  }
+
   function mergeStates(leftInput, rightInput) {
     const left = normalizeState(leftInput);
     const right = normalizeState(rightInput);
+    const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj || {}, key);
     const completed = {};
-    for (const key of new Set([...Object.keys(left.completed), ...Object.keys(right.completed)])) {
-      completed[key] = Boolean(left.completed[key] || right.completed[key]);
+    const completedMeta = {};
+    const completedKeys = new Set([
+      ...Object.keys(left.completed),
+      ...Object.keys(right.completed),
+      ...Object.keys(left.completedMeta),
+      ...Object.keys(right.completedMeta),
+    ]);
+    for (const key of completedKeys) {
+      const recL = hasOwn(left.completedMeta, key)
+        ? left.completedMeta[key]
+        : (hasOwn(left.completed, key) ? { value: Boolean(left.completed[key]), updatedAt: "" } : null);
+      const recR = hasOwn(right.completedMeta, key)
+        ? right.completedMeta[key]
+        : (hasOwn(right.completed, key) ? { value: Boolean(right.completed[key]), updatedAt: "" } : null);
+      const winner = pickLatestRecord(recL, recR);
+      if (winner) {
+        if (winner.updatedAt || winner.implicitToggle) {
+          completedMeta[key] = winner;
+        }
+        completed[key] = Boolean(winner.value);
+      }
     }
     const deletedCustom = {};
     for (const key of new Set([...Object.keys(left.deletedCustom), ...Object.keys(right.deletedCustom)])) {
@@ -483,6 +691,32 @@
     const rescheduled = { ...left.rescheduled };
     for (const [key, value] of Object.entries(right.rescheduled)) {
       if (!rescheduled[key] || String(value) > String(rescheduled[key])) rescheduled[key] = value;
+    }
+    const scheduleOverrides = {};
+    const overrideKeys = new Set([
+      ...Object.keys(left.scheduleOverrides),
+      ...Object.keys(right.scheduleOverrides),
+    ]);
+    const deriveScheduleRecord = (side, key) => {
+      if (hasOwn(side.scheduleOverrides, key)) return side.scheduleOverrides[key];
+      if (hasOwn(side.rescheduled, key)) return { mode: "rescheduled", date: side.rescheduled[key], updatedAt: "" };
+      if (hasOwn(side.postponed, key)) return { mode: "postponed", date: side.postponed[key], updatedAt: "" };
+      return null;
+    };
+    for (const key of overrideKeys) {
+      const winner = pickLatestRecord(deriveScheduleRecord(left, key), deriveScheduleRecord(right, key));
+      if (!winner) continue;
+      scheduleOverrides[key] = winner;
+      if (winner.mode === "postponed") {
+        postponed[key] = winner.date;
+        delete rescheduled[key];
+      } else if (winner.mode === "rescheduled") {
+        rescheduled[key] = winner.date;
+        delete postponed[key];
+      } else {
+        delete postponed[key];
+        delete rescheduled[key];
+      }
     }
     const focusMinutes = { ...left.focusMinutes };
     for (const [key, value] of Object.entries(right.focusMinutes)) {
@@ -508,19 +742,28 @@
       const current = backlogById.get(item.id);
       if (!current || stableStringify(item) >= stableStringify(current)) backlogById.set(item.id, item);
     }
-    const reflections = { ...left.reflections };
-    for (const [date, value] of Object.entries(right.reflections)) {
+    const reflections = {};
+    for (const [date, value] of Object.entries(left.reflections)) {
+      reflections[date] = canonicalizeRecord(value);
+    }
+    for (const [date, rawValue] of Object.entries(right.reflections)) {
+      const value = canonicalizeRecord(rawValue);
       const current = reflections[date];
-      if (!current || String(value?.updatedAt || "") > String(current?.updatedAt || "")
-        || (String(value?.updatedAt || "") === String(current?.updatedAt || "") && stableStringify(value) > stableStringify(current))) {
+      const cmp = current ? compareTimestamp(value?.updatedAt, current?.updatedAt) : 1;
+      if (!current || cmp > 0 || (cmp === 0 && stableStringify(value) > stableStringify(current))) {
         reflections[date] = value;
       }
     }
+    const leftTop = canonicalTimestamp(left.updatedAt);
+    const rightTop = canonicalTimestamp(right.updatedAt);
+    const mergedUpdatedAt = (compareTimestamp(rightTop, leftTop) > 0 ? rightTop : leftTop) || nowIso();
     return {
       version: VERSION,
       completed,
+      completedMeta,
       postponed,
       rescheduled,
+      scheduleOverrides,
       backlog: [...backlogById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
       customTasks: [...customById.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))),
       deletedCustom,
@@ -529,7 +772,7 @@
       reflections,
       taskOrderByDate: mergeTimestampedMap(left.taskOrderByDate, right.taskOrderByDate),
       slotOverrides: mergeTimestampedMap(left.slotOverrides, right.slotOverrides),
-      updatedAt: [left.updatedAt, right.updatedAt].sort().at(-1) || nowIso(),
+      updatedAt: mergedUpdatedAt,
     };
   }
 
@@ -603,6 +846,7 @@
       totalCount: tasks.length,
       doneHours: done,
       totalHours: total,
+      allPlannedHours: total,
       coreDoneCount: coreDone.length,
       coreTotalCount: coreTasks.length,
       coreDoneHours: sumHours(coreDone),
