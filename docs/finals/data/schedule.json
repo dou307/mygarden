@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31 22:41",
+  "generatedAt": "2027-01-01 01:22",
   "dateRange": {
     "start": "2026-12-27",
     "end": "2027-01-15",
@@ -8,8 +8,8 @@
   },
   "strategy": {
     "mode": "按章学习，核心任务定时完成，选刷按余力安排。",
-    "rhythm": "先读笔记，难点查精简课件，再做高频题和错题复测。1 月常规晚间最迟 23:15 结束，考前夜最迟 22:55 结束。",
-    "ldsdtNote": "12-31 验收 Lab 4。01-01 整理图表，01-02 定稿交 C 同学上传，01-03 演练并核验报告与会话记录 6，01-04 10:00 现场展示。"
+    "rhythm": "先读笔记，难点查精简课件，再做高频题和错题复测。1 月常规晚间最迟 23:20 结束，考前夜最迟 22:50 结束。",
+    "ldsdtNote": "12-31 验收 Lab 4、整理报告骨架与核心图表，01-02 定稿交 C 同学上传，01-03 演练并核验报告与会话记录 6，01-04 10:00 现场展示。"
   },
   "companion": {
     "defaultUrl": "http://127.0.0.1:8768",
@@ -1593,81 +1593,9 @@
       "date": "2026-12-29",
       "weekday": "周二",
       "phase": "黄金夯实期",
-      "theme": "CN 物理层、CV 图像处理、OS 基础与毛概范围",
-      "alert": "14:00 开始，先读章节笔记，再做浙大题。",
+      "theme": "CV 图像处理与边缘检测、毛概范围核对",
+      "alert": "核对 CV 课件索引和毛概主观题范围。",
       "tasks": [
-        {
-          "id": "d01-cn2",
-          "subject": "cn",
-          "slot": "afternoon",
-          "time": "14:00-17:00",
-          "buffer": "",
-          "hours": 3.0,
-          "title": "CN Ch2 物理层：笔记 + 精简 PPT + 浙大 44 题",
-          "detail": "读 Ch2 笔记，查精简 PPT 波形图，做浙大 44 题并复核单位。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian CN Ch2",
-              "kind": "local",
-              "resourceId": "cn-obs-2",
-              "previewable": true
-            },
-            {
-              "label": "韩劲松 Ch2 精简 PPT",
-              "kind": "local",
-              "resourceId": "cn-trim-2",
-              "previewable": false
-            },
-            {
-              "label": "CN PPT 必看导航",
-              "kind": "local",
-              "resourceId": "cn-slides-trim-idx",
-              "previewable": true
-            },
-            {
-              "label": "CN Ch2 浙大 44 题直刷",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d01-cn2-s1",
-              "time": "14:00-14:30",
-              "text": "精读 Obsidian CN Ch2 前半 + 韩劲松 Ch2 精简 PPT（48页）信道容量段：波特率 vs 比特率、Nyquist 与 Shannon 公式、dB 换算 10lg(S/N)，手算 2 道 min(Nyquist, Shannon) 例题。"
-            },
-            {
-              "id": "d01-cn2-s2",
-              "time": "14:30-15:00",
-              "text": "精读编码与调制：NRZ/曼彻斯特/差分曼彻斯特/4B5B 波形对比，ASK/FSK/PSK/QAM 星座图（每符号比特数 log2M）。"
-            },
-            {
-              "id": "d01-cn2-s3",
-              "time": "15:00-15:35",
-              "text": "吃透多路复用与 PCM：FDM/TDM/CDMA 正交码片内积手算（亲自算 1 道 4 站叠加解码）、8000Hz 采样与 T1(1.544Mbps)/E1(2.048Mbps) 帧结构。"
-            },
-            {
-              "id": "d01-cn2-s4",
-              "time": "15:35-16:10",
-              "text": "在 cn-exercises 刷浙大 Ch2 题库第 1-22 题（重点概念与编码调制单选），遇到生词即时抄记。"
-            },
-            {
-              "id": "d01-cn2-s5",
-              "time": "16:10-16:45",
-              "text": "刷完浙大 Ch2 第 23-44 题（重点手算 Nyquist/Shannon、dB 换算与 CDMA 内积计算题）。"
-            },
-            {
-              "id": "d01-cn2-s6",
-              "time": "16:45-17:00",
-              "text": "复盘本批全部错题，把物理层 4 个核心公式与单位换算记入错题卡。"
-            }
-          ],
-          "check": "浙大 Ch2 44 题清零；Nyquist 与 Shannon 同时出现时会先将 dB 转为线性 SNR 再取两者较小值。",
-          "trap": "31% 得分率重灾区：题目给 dB 必须先转 10^(dB/10)，且真实上限 = min(Nyquist, Shannon)。"
-        },
         {
           "id": "d01-cv1",
           "subject": "cv",
@@ -1747,84 +1675,6 @@
             }
           ],
           "check": "能独立复述 Canny 五步、高斯核可分离计算量推导及极坐标 Hough (ρ, θ) 映射图。",
-          "trap": ""
-        },
-        {
-          "id": "d01-os1",
-          "subject": "os",
-          "slot": "evening",
-          "time": "21:00-23:00",
-          "buffer": "",
-          "hours": 2.0,
-          "title": "OS Ch1-2(+2.1) 精简笔记 + 精简课件 + 浙大 30 题",
-          "detail": "查伍赛精简课件，复习系统调用、双模式和 OS 结构，做浙大 30 题。",
-          "priority": "core",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian OS Ch1",
-              "kind": "local",
-              "resourceId": "os-obs-1",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch2",
-              "kind": "local",
-              "resourceId": "os-obs-2",
-              "previewable": true
-            },
-            {
-              "label": "伍赛 Ch1 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-1",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch2 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-2",
-              "previewable": false
-            },
-            {
-              "label": "OS Ch1 浙大 (14)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=zju"
-            },
-            {
-              "label": "OS Ch2 浙大 (13)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=zju"
-            },
-            {
-              "label": "OS Ch2.1 浙大 (3)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2.1&bank=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d01-os1-s1",
-              "time": "21:00-21:25",
-              "text": "精读 Obsidian OS Ch1 与伍赛 Ch1 精简 PDF：中断/陷阱/异常区别、双模式切换（User/Kernel Mode Bit）、系统调用陷入内核路径。"
-            },
-            {
-              "id": "d01-os1-s2",
-              "time": "21:25-21:50",
-              "text": "精读 Obsidian OS Ch2 与伍赛 Ch2 精简 PDF：OS 服务、系统调用传参 3 种方式、宏内核 vs 分层 vs 微内核 vs 模块化结构对比。"
-            },
-            {
-              "id": "d01-os1-s3",
-              "time": "21:50-22:25",
-              "text": "在 os-exercises 刷清浙大专区 Ch1（14 题）+ Ch2.1（3 题），边刷边记英文题干关键词（trap / interrupt / system call / dual-mode）。"
-            },
-            {
-              "id": "d01-os1-s4",
-              "time": "22:25-23:00",
-              "text": "刷清浙大 Ch2（13 题）并集中复盘本批 30 题中的全部错题，总结微内核与系统调用常见干扰选项。"
-            }
-          ],
-          "check": "完成浙大 Ch1-2(+2.1) 30 题清零，区分 trap/interrupt/exception 与 system call 触发路径。",
           "trap": ""
         },
         {
@@ -1912,89 +1762,6 @@
           ],
           "check": "能区分四类时延和各层 PDU。",
           "trap": ""
-        },
-        {
-          "id": "d03-cn2-408",
-          "subject": "cn",
-          "slot": "evening",
-          "time": "选刷",
-          "buffer": "",
-          "hours": 1.5,
-          "title": "【选刷·408】CN Ch2 物理层 408 常规 50 题",
-          "detail": "非重点章 408 拓展题库，按 Nyquist/Shannon/CDMA 薄弱点抽刷。",
-          "priority": "flex",
-          "tier": "extra",
-          "tag": "408 选刷",
-          "actions": [
-            {
-              "label": "CN Ch2 408 直刷 (50)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=core"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-cn2-408-s1",
-              "time": "选刷 30m",
-              "text": "抽刷 CN Ch2 408 常规第 1-25 题（Nyquist/Shannon 与 dB 换算）。"
-            },
-            {
-              "id": "d03-cn2-408-s2",
-              "time": "选刷 30m",
-              "text": "抽刷第 26-50 题（曼彻斯特编码、调制与 CDMA 内积计算）。"
-            },
-            {
-              "id": "d03-cn2-408-s3",
-              "time": "选刷 30m",
-              "text": "复盘本批错题，核验波特率与比特率换算。"
-            }
-          ],
-          "check": "物理层计算题 0 单位换算失误。",
-          "trap": ""
-        },
-        {
-          "id": "d03-os1-408",
-          "subject": "os",
-          "slot": "evening",
-          "time": "选刷",
-          "buffer": "",
-          "hours": 2.0,
-          "title": "【选刷·408】OS Ch1-2 概述与结构 408 常规 91 题",
-          "detail": "非重点章 408 拓展题库（Ch1 56 题 + Ch2 35 题），按错题薄弱概念抽刷。",
-          "priority": "flex",
-          "tier": "extra",
-          "tag": "408 选刷",
-          "actions": [
-            {
-              "label": "OS Ch1 408 直刷 (56)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=408"
-            },
-            {
-              "label": "OS Ch2 408 直刷 (35)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=408"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-os1-408-s1",
-              "time": "选刷 40m",
-              "text": "抽刷 OS Ch1 408 常规前 30 题（中断/异常/系统调用触发路径）。"
-            },
-            {
-              "id": "d03-os1-408-s2",
-              "time": "选刷 40m",
-              "text": "抽刷 OS Ch1 余题 + Ch2 408 前 20 题（用户态/核心态切换与特权指令）。"
-            },
-            {
-              "id": "d03-os1-408-s3",
-              "time": "选刷 40m",
-              "text": "抽刷 Ch2 余题并复盘内核结构辨析错题。"
-            }
-          ],
-          "check": "核心态切换与系统调用辨析无误。",
-          "trap": ""
         }
       ]
     },
@@ -2002,193 +1769,9 @@
       "date": "2026-12-30",
       "weekday": "周三",
       "phase": "黄金夯实期",
-      "theme": "CN 链路层、CV 特征与拼接、OS 进程线程、毛概导论",
-      "alert": "手算 CRC、滑动窗口效率和 STP 选举。",
+      "theme": "OS 进程与线程",
+      "alert": "手推 fork 计数，区分内核级与用户级线程。",
       "tasks": [
-        {
-          "id": "d02-cn3",
-          "subject": "cn",
-          "slot": "morning",
-          "time": "08:00-12:00",
-          "buffer": "",
-          "hours": 4.0,
-          "title": "CN 重点章 Ch3 链路层（上）：笔记 + 精简 PPT + STP + 浙大 85 题",
-          "detail": "精读 Ch3（成帧/CRC/海明、GBN/SR 效率 RTT+2T_frame、CSMA/CD、802.11 帧 3 地址与 RTS/CTS、VLAN、STP 三步选举、自适应树），协议图翻韩劲松 Ch3/Ch4 精简 PPT；完成浙大 Ch3 高频题。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian CN Ch3",
-              "kind": "local",
-              "resourceId": "cn-obs-3",
-              "previewable": true
-            },
-            {
-              "label": "韩劲松 Ch3 精简 PPT",
-              "kind": "local",
-              "resourceId": "cn-trim-3",
-              "previewable": false
-            },
-            {
-              "label": "韩劲松 Ch4 精简 PPT",
-              "kind": "local",
-              "resourceId": "cn-trim-4",
-              "previewable": false
-            },
-            {
-              "label": "许海涛 L16 STP补漏",
-              "kind": "local",
-              "resourceId": "cn-xht-l16",
-              "previewable": false
-            },
-            {
-              "label": "CN Ch3 浙大 85 题直刷",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d02-cn3-s1",
-              "time": "08:00-08:30",
-              "text": "精读 Obsidian CN Ch3 前半 + 韩劲松 Ch3 精简 PPT（103页）成帧与差错控制：字节/位填充（连续五个 1 后插 0）、海明距离（检错 d-1 / 纠错 ⌊(d-1)/2⌋）、海明码校验位定位与 CRC 模 2 除法，草稿纸手算 1 道 CRC 与 1 道海明纠错。"
-            },
-            {
-              "id": "d02-cn3-s2",
-              "time": "08:30-09:05",
-              "text": "吃透可靠传输与滑动窗口（韩劲松 Ch3 精简 PPT 后半）：停等 / GBN / SR 序号空间红线（GBN ≤ 2^n-1，SR ≤ 2^(n-1)），亲自推导双向捎带信道利用率公式 U = W·T_frame / (RTT + 2·T_frame)。"
-            },
-            {
-              "id": "d02-cn3-s3",
-              "time": "09:05-09:35",
-              "text": "精读 Obsidian CN Ch3 MAC 层 + 韩劲松 Ch4 精简 PPT（139页）前半：纯/时隙 ALOHA 效率（1/2e vs 1/e）、CSMA/CD 最小帧长 L ≥ 2τB 与二进制指数退避，以及自适应树搜索（Adaptive Tree Walk）探询过程。"
-            },
-            {
-              "id": "d02-cn3-s4",
-              "time": "09:35-10:10",
-              "text": "吃透 802.11 与交换机（韩劲松 Ch4 精简 PPT 后半 + 许海涛 L16 STP 补漏）：无线隐藏站/暴露站、RTS/CTS 与 802.11 帧 3 地址、交换机自学习/VLAN，手推 1 道 STP 三步选举（Root Bridge → Root Port → Designated Port → 阻断端口）。"
-            },
-            {
-              "id": "d02-cn3-s5",
-              "time": "10:10-10:45",
-              "text": "在 cn-exercises 刷浙大 Ch3 第一批（第 1-30 题：成帧、CRC/海明与滑动窗口），每道计算题在草稿纸落笔验算。"
-            },
-            {
-              "id": "d02-cn3-s6",
-              "time": "10:45-11:20",
-              "text": "刷浙大 Ch3 第二批（第 31-60 题：ALOHA、CSMA/CD 最小帧长与二进制指数退避、802.11 帧地址）。"
-            },
-            {
-              "id": "d02-cn3-s7",
-              "time": "11:20-11:45",
-              "text": "刷清浙大 Ch3 最后 25 题（第 61-85 题：交换机转发、VLAN、STP 选举与自适应树）。"
-            },
-            {
-              "id": "d02-cn3-s8",
-              "time": "11:45-12:00",
-              "text": "集中复盘本批错题，核对 GBN/SR 窗口上限、802.11 3 地址与 STP 端口阻断判断。"
-            }
-          ],
-          "check": "能手算 CRC、双向捎带效率、STP 选举与自适应树探询。",
-          "trap": "STP 与自适应树列入考试范围；SR 发送/接收窗口之和不可超过序号空间 2^n；高艺点名必记 802.11 帧 3 地址。"
-        },
-        {
-          "id": "d02-cv2",
-          "subject": "cv",
-          "slot": "afternoon",
-          "time": "13:00-17:00",
-          "buffer": "",
-          "hours": 4.0,
-          "title": "CV 主线一：Harris + SIFT + RANSAC + 金字塔（笔记+精简 PPT）",
-          "detail": "读 Obsidian CV Ch4-5、讲义 4-6 站与 04a/04b/10 精简版 PPT（Harris 推导卡壳再看 L04 单章正课片段）；默写 Harris M 推导与 RANSAC 概率公式；刷主线一真题对 05 详解。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian CV Ch4 Harris/SIFT",
-              "kind": "local",
-              "resourceId": "cv-obs-4",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian CV Ch5 拼接/RANSAC",
-              "kind": "local",
-              "resourceId": "cv-obs-5",
-              "previewable": true
-            },
-            {
-              "label": "PPT 04a Harris 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-04a",
-              "previewable": false
-            },
-            {
-              "label": "PPT 04b SIFT 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-04b",
-              "previewable": false
-            },
-            {
-              "label": "PPT 10 拼接 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-10",
-              "previewable": false
-            },
-            {
-              "label": "L04 Harris单章正课 (回放 01:07:25-01:36:00)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=1997451",
-              "ts": "回放 01:07:25-01:36:00"
-            },
-            {
-              "label": "真题满分详解",
-              "kind": "local",
-              "resourceId": "cv-solutions",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d02-cv2-s1",
-              "time": "13:00-13:35",
-              "text": "精读 Obsidian CV Ch4 前半 + 04a 精简版 PPT（30页）：Harris 角点局部自相关 E(u,v) 一阶泰勒展开 → 结构张量 M → 特征值 λ1/λ2 判别平坦/边缘/角点 → 响应 R = det(M) - k·trace(M)^2（卡壳按需看 L04 回放 01:07:25-01:36:00）。"
-            },
-            {
-              "id": "d02-cv2-s2",
-              "time": "13:35-14:10",
-              "text": "精读 Obsidian CV Ch4 后半 + 04b 精简版 PPT（15页）：自动尺度选择（LoG 极值）、SIFT 四步（DoG 尺度空间极值→精定位去低对比/边缘→主方向 36 柱直方图→4×4×8=128 维描述子）及不变性对比。"
-            },
-            {
-              "id": "d02-cv2-s3",
-              "time": "14:10-14:40",
-              "text": "精读 Obsidian CV Ch5 + 10 精简版 PPT（13页）与速通讲义第 6 站：图像拼接 5 步、2D 变换自由度（平移/刚体/相似/仿射 6 / 单应 H 8 需 4 对点）、RANSAC 思想与拉普拉斯金字塔多频段融合。"
-            },
-            {
-              "id": "d02-cv2-s4",
-              "time": "14:40-15:10",
-              "text": "白纸闭卷推导默写一遍：Harris 泰勒展开至 M 矩阵与 R 公式（补清各符号含义），以及 RANSAC 迭代次数 N = log(1-p)/log(1-w^s) 完整概率推导。"
-            },
-            {
-              "id": "d02-cv2-s5",
-              "time": "15:10-15:40",
-              "text": "对照《04 速通讲义》挑刺订正后，立刻合书再完整默写一遍 Harris + RANSAC（确认 0 跳步、0 符号错）。"
-            },
-            {
-              "id": "d02-cv2-s6",
-              "time": "15:40-16:20",
-              "text": "限时闭卷手写《02 历年回忆卷》中所有主线一真题（滤波/Canny/Hough/Harris/SIFT/RANSAC/金字塔融合）。"
-            },
-            {
-              "id": "d02-cv2-s7",
-              "time": "16:20-17:00",
-              "text": "逐题对照《05 满分详解》红笔批改，记录遗漏前提条件与简答踩分关键词。"
-            }
-          ],
-          "check": "无提示默写 Harris M/R 推导与 RANSAC 概率公式；主线一代表题已完成红笔订正。",
-          "trap": ""
-        },
         {
           "id": "d02-os2",
           "subject": "os",
@@ -2281,63 +1864,6 @@
           ],
           "check": "能按 fork 调用画进程树并复核线程题。",
           "trap": ""
-        },
-        {
-          "id": "d01-mg1",
-          "subject": "mg",
-          "slot": "evening",
-          "time": "22:00-23:40",
-          "buffer": "",
-          "hours": 1.7,
-          "title": "毛概本班 1 页范围 + 选择题导论/1-2章精背",
-          "detail": "听赵永帅 8 分钟指导，标出教材 P3 和 P17 原句，背导论与第 1、2 章。",
-          "priority": "core",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "赵永帅 12-27 期末范围 (1页)",
-              "kind": "local",
-              "resourceId": "mg-zys-1227",
-              "previewable": false
-            },
-            {
-              "label": "赵永帅本班8m指导 (回放 01:14:09-01:22:17)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86025&sub_id=2076807",
-              "ts": "回放 01:14:09-01:22:17"
-            },
-            {
-              "label": "01 选择题必背",
-              "kind": "local",
-              "resourceId": "mg-choice",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d01-mg1-s1",
-              "time": "22:00-22:15",
-              "text": "速读《赵永帅 12-27 1 页范围单》并听完本班 8m 指导回放（回放 01:14:09-01:22:17），圈出主观题 6 章（导论/1/2/3/4/6）与教材 P3/P17 确定性原句。"
-            },
-            {
-              "id": "d01-mg1-s2",
-              "time": "22:15-22:45",
-              "text": "精背《01 选择题必背》导论：马克思主义中国化时代化内涵、六届六中全会首次提出命题、毛泽东思想与中国特色社会主义理论体系两大成果关系。"
-            },
-            {
-              "id": "d01-mg1-s3",
-              "time": "22:45-23:15",
-              "text": "精背第 1 章（毛泽东思想形成发展 4 阶段著作与会议：八七/古田/遵义/瓦窑堡/洛川/七大/七届二中）与活的灵魂三要素（实事求是/群众路线/独立自主）。"
-            },
-            {
-              "id": "d01-mg1-s4",
-              "time": "23:15-23:40",
-              "text": "精背第 2 章新民主主义革命总路线、三大法宝（勿混入活的灵魂！）与经济政治文化纲领，最后 5m 合书遮年代快抽 10 个会议著作对应。"
-            }
-          ],
-          "check": "导论与 1-2 章关键会议、文章与理论一一对应无串位，三大法宝与活的灵魂零混淆。",
-          "trap": ""
         }
       ]
     },
@@ -2345,8 +1871,8 @@
       "date": "2026-12-31",
       "weekday": "周四",
       "phase": "黄金夯实期",
-      "theme": "LDSDT Lab 4 验收、CN 链路层、毛概与 CV 成像几何",
-      "alert": "08:45 到场调试。晚间复核 B/S 性能实验与 Python《考试须知》回执。",
+      "theme": "LDSDT Lab 4 验收与报告图表、课程提交核验",
+      "alert": "08:45 到场调试，晚间核验 B/S、Python 与其他课程的提交回执。",
       "tasks": [
         {
           "id": "d05-ldsdt-lab4",
@@ -2389,222 +1915,45 @@
           "trap": ""
         },
         {
-          "id": "d05-cn3-408",
-          "subject": "cn",
+          "id": "d06-ldsdt1",
+          "subject": "ldsdt",
           "slot": "afternoon",
-          "time": "13:15-16:45",
+          "time": "16:45-18:10",
           "buffer": "",
-          "hours": 3.5,
-          "title": "CN 重点章 Ch3 链路层（下）：408 重点 163 题攻坚与复盘",
-          "detail": "集中练 CN Ch3 408 核心题库（CRC/海明码、GBN/SR 窗口与效率、CSMA/CD 退避与最小帧长、交换机/VLAN），错题自动收藏即时复盘。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "CN Ch3 408 题库",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=core"
-            },
-            {
-              "label": "Obsidian CN Ch3",
-              "kind": "local",
-              "resourceId": "cn-obs-3",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d05-cn3-408-s1",
-              "time": "13:15-13:50",
-              "text": "在 cn-exercises 攻坚 Ch3 408 第 1 批（约 35 题）：成帧透明传输、海明距离/海明码与 CRC 模 2 除法。"
-            },
-            {
-              "id": "d05-cn3-408-s2",
-              "time": "13:50-14:30",
-              "text": "攻坚 Ch3 408 第 2 批（约 35 题）：停等、GBN 与 SR 窗口上限及信道利用率手算。"
-            },
-            {
-              "id": "d05-cn3-408-s3",
-              "time": "14:30-15:05",
-              "text": "攻坚 Ch3 408 第 3 批（约 35 题）：ALOHA、CSMA/CD 最小帧长与二进制指数退避时间计算。"
-            },
-            {
-              "id": "d05-cn3-408-s4",
-              "time": "15:05-15:45",
-              "text": "攻坚 Ch3 408 第 4 批（约 35 题）：802.11 无线局域网（RTS/CTS、3 地址、隐藏/暴露站）与以太网帧。"
-            },
-            {
-              "id": "d05-cn3-408-s5",
-              "time": "15:45-16:20",
-              "text": "完成 Ch3 408 剩余高频题（约 23 题）：交换机自学习表、广播域/冲突域、VLAN 与 STP。"
-            },
-            {
-              "id": "d05-cn3-408-s6",
-              "time": "16:20-16:45",
-              "text": "集中复盘本轮自动收藏的全部错题，锁定 GBN ≤ 2^n-1、SR ≤ 2^(n-1) 与 CSMA/CD 退避红线。"
-            }
-          ],
-          "check": "能重做窗口、退避与交换机错题，解释每一步计算。",
-          "trap": ""
-        },
-        {
-          "id": "d04-mg2",
-          "subject": "mg",
-          "slot": "afternoon",
-          "time": "16:55-18:15",
-          "buffer": "",
-          "hours": 1.3,
-          "title": "毛概选择 3-8 章必背 + 高永第七章精选",
-          "detail": "速背《01 选择题必背》3-8 章（第 5 章免大题但客观题权重极高）+ 高永第七章精选 + 10 大坑。",
+          "hours": 1.4,
+          "title": "LDSDT 报告骨架与核心图表",
+          "detail": "按报告要求整理方法、实验设置和结果，标明各图的数据来源。",
           "priority": "core",
           "tier": "core",
-          "tag": null,
+          "tag": "期末报告",
           "actions": [
             {
-              "label": "高永第七章客观题精选 (3页)",
+              "label": "LDSDT 项目目录",
               "kind": "local",
-              "resourceId": "mg-gy-ch7",
+              "resourceId": "ldsdt-dir",
               "previewable": false
-            },
-            {
-              "label": "01 选择题必背",
-              "kind": "local",
-              "resourceId": "mg-choice",
-              "previewable": true
-            },
-            {
-              "label": "校内思政刷题器",
-              "kind": "exercise",
-              "url": "https://study.zjueva.net"
             }
           ],
           "subtasks": [
             {
-              "id": "d04-mg2-s1",
-              "time": "16:55-17:20",
-              "text": "精背《01 选择题必背》第 3-5 章：社会主义改造（过渡时期总路线/三大改造步骤）、社会主义建设初步探索（《论十大关系》/八大/《正处》）、中国特色社会主义理论体系形成与邓小平理论（南方谈话/初级阶段/一国两制）。"
+              "id": "d06-ldsdt1-s1",
+              "time": "16:45-17:10",
+              "text": "搭建问题、方法、实验、结论四节，列出各节所需证据。"
             },
             {
-              "id": "d04-mg2-s2",
-              "time": "17:20-17:40",
-              "text": "精背第 6-8 章选择题高频点 + 《高永第七章客观题精选 3 页》+ 10 大隐蔽坑（注意第 5/7/8 章免大题但客观题必考原话）。"
+              "id": "d06-ldsdt1-s2",
+              "time": "17:10-17:50",
+              "text": "汇集核心结果图和对比表，核对指标单位、图注与原始记录。"
             },
             {
-              "id": "d04-mg2-s3",
-              "time": "17:40-18:05",
-              "text": "打开 study.zjueva.net 限时 25m 刷肖 1000 毛概部分第 1-150 题（只刷毛概，跳过习概）。"
-            },
-            {
-              "id": "d04-mg2-s4",
-              "time": "18:05-18:15",
-              "text": "复盘本批错题涉及的易混提法，重点标注混淆的年代与“政治基础 vs 基本方针”。"
-            },
-            {
-              "id": "d04-mg2-u1",
-              "time": "12-28增量",
-              "text": "同步牢记陈晓伟 12-28 高频选择点：民主集中制四个服从顺位、两岸关系政治基础（一个中国原则）vs 基本方针（和平统一、一国两制）、两条腿走路四组并举、四个现代化早期 vs 1964 表述差异。"
+              "id": "d06-ldsdt1-s3",
+              "time": "17:50-18:10",
+              "text": "标记缺失数据和负责人，保存可编辑稿。"
             }
           ],
-          "check": "完成选择题全书 8 章一轮背诵 + 肖 1000 前 150 题与错题订正。",
-          "trap": ""
-        },
-        {
-          "id": "d03-cv3",
-          "subject": "cv",
-          "slot": "evening",
-          "time": "19:00-22:15",
-          "buffer": "",
-          "hours": 3.3,
-          "title": "CV 主线二：成像几何 + 张正友 + 双目/结构光/ICP（笔记+精简 PPT）",
-          "detail": "读 Obsidian CV Ch7-8、讲义主线二并对照 06/07 精简版 PPT 几何光路图（标定与结构光卡壳再看单章正课片段）；手画 4 图并练齐次投影与 s.t. K>1。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian CV Ch7 成像/标定",
-              "kind": "local",
-              "resourceId": "cv-obs-7",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian CV Ch8 双目/结构光",
-              "kind": "local",
-              "resourceId": "cv-obs-8",
-              "previewable": true
-            },
-            {
-              "label": "PPT 06 标定 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-06",
-              "previewable": false
-            },
-            {
-              "label": "PPT 07 双目/结构光 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-07",
-              "previewable": false
-            },
-            {
-              "label": "速通讲义",
-              "kind": "local",
-              "resourceId": "cv-causal",
-              "previewable": true
-            },
-            {
-              "label": "A4 张正友单章正课 (回放 01:15:00-01:36:00)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1810822",
-              "ts": "回放 01:15:00-01:36:00"
-            },
-            {
-              "label": "A6 结构光单章正课 (回放 00:15:00-00:45:00)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1813959",
-              "ts": "回放 00:15:00-00:45:00"
-            },
-            {
-              "label": "真题满分详解",
-              "kind": "local",
-              "resourceId": "cv-solutions",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-cv3-s1",
-              "time": "19:00-19:30",
-              "text": "精读 Obsidian CV Ch7 前半 + 06 精简版 PPT（39页）前半：小孔成像、薄透镜公式 1/f = 1/z + 1/z'、光圈大小与景深关系、视场角 FOV、桶形/枕形畸变（答全透镜形状+光圈相对位置）。"
-            },
-            {
-              "id": "d03-cv3-s2",
-              "time": "19:30-20:05",
-              "text": "精读 06 精简版 PPT 后半：世界→相机→图像→像素 4 坐标系齐次投影矩阵 K[R|t]、单应矩阵 H（8 自由度需 4 点）、张正友标定自由度与 2NK ≥ 6K+4 (s.t. K>1)（卡壳按需看 A4 回放 01:15:00-01:36:00）。"
-            },
-            {
-              "id": "d03-cv3-s3",
-              "time": "20:05-20:35",
-              "text": "精读 Obsidian CV Ch8 + 07 精简版 PPT（19页）：双目视差 Z=bf/d 与 Common FOV、极线几何概念、结构光主动三角测距 Z=bf/(f·cotθ - x') 与 ICP 点云配准两步迭代（卡壳看 A6 回放 00:15:00-00:45:00）。"
-            },
-            {
-              "id": "d03-cv3-s4",
-              "time": "20:35-21:15",
-              "text": "白纸闭卷手画并推导 4 张必考标准图：① 光圈景深图；② FOV 图；③ 双目视差与 Common FOV 图；④ 结构光辅助线完整证明；写出张正友 4 内参≥2 张、5 内参≥3 张 (s.t. K>1)。"
-            },
-            {
-              "id": "d03-cv3-s5",
-              "time": "21:15-21:50",
-              "text": "限时闭卷手写《02 回忆卷》全部主线二真题（成像几何、畸变、张正友标定、双目、结构光与 ICP）。"
-            },
-            {
-              "id": "d03-cv3-s6",
-              "time": "21:50-22:15",
-              "text": "对照《05 满分详解》红笔逐行订正公式符号、辅助线标号与漏写条件。"
-            }
-          ],
-          "check": "4 张标准图+张正友约束+结构光辅助线证明均能独立默写，无双目与结构光混画。",
-          "trap": "张正友标定必须注明 s.t. K > 1（单幅图退化不独立），4 内参至少 2 张、5 内参至少 3 张。"
+          "check": "目录、图表和待补材料清单可交给组员核对。",
+          "trap": "",
+          "defaultCompleted": true
         },
         {
           "id": "d05-bs-ddl",
@@ -2709,70 +2058,937 @@
       "date": "2027-01-01",
       "weekday": "周五",
       "phase": "黄金夯实期",
-      "theme": "CN 网络层、CV 光流与识别、TOC 基础、LDSDT 报告、OS 调度与同步",
-      "alert": "18:10 晚餐，19:00 开始 OS。",
+      "theme": "CN 物理层、TOC 集合与自动机、Python 诊断、毛概导论与 CV 特征",
+      "alert": "手算信道容量，闭卷推导 Harris 与 RANSAC。午休 12:25–13:10，晚餐 18:20–19:10。",
       "tasks": [
         {
-          "id": "d03-cn4",
+          "id": "d01-cn2",
           "subject": "cn",
           "slot": "morning",
-          "time": "08:00-11:30",
+          "time": "07:15-10:15",
           "buffer": "",
-          "hours": 3.5,
-          "title": "CN Ch4 网络层（上）· CIDR、分片与路由",
-          "detail": "精读笔记，难点查精简 PPT，再做浙大 Ch4 核心题。",
+          "hours": 3.0,
+          "title": "CN Ch2 物理层：笔记 + 精简 PPT + 浙大 44 题",
+          "detail": "读 Ch2 笔记，查精简 PPT 波形图，做浙大 44 题并复核单位。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "Obsidian CN Ch4",
+              "label": "Obsidian CN Ch2",
               "kind": "local",
-              "resourceId": "cn-obs-4",
+              "resourceId": "cn-obs-2",
               "previewable": true
             },
             {
-              "label": "韩劲松 Ch5 精简 PPT (195页)",
+              "label": "韩劲松 Ch2 精简 PPT",
               "kind": "local",
-              "resourceId": "cn-trim-5",
+              "resourceId": "cn-trim-2",
               "previewable": false
             },
             {
-              "label": "CN Ch4 浙大 72 题直刷",
+              "label": "CN PPT 必看导航",
+              "kind": "local",
+              "resourceId": "cn-slides-trim-idx",
+              "previewable": true
+            },
+            {
+              "label": "CN Ch2 浙大 44 题直刷",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=zju"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=zju"
             }
           ],
           "subtasks": [
             {
-              "id": "d03-cn4-s1",
-              "time": "08:00-09:00",
-              "text": "对照笔记画 IPv4 首部，查 PPT 理清子网划分与最长前缀匹配。"
+              "id": "d01-cn2-s1",
+              "time": "07:15-07:45",
+              "text": "精读 Obsidian CN Ch2 前半 + 韩劲松 Ch2 精简 PPT（48页）信道容量段：波特率 vs 比特率、Nyquist 与 Shannon 公式、dB 换算 10lg(S/N)，手算 2 道 min(Nyquist, Shannon) 例题。"
             },
             {
-              "id": "d03-cn4-s2",
-              "time": "09:00-09:50",
-              "text": "手算 CIDR 聚合与分片，标出总长度、MF 和偏移。"
+              "id": "d01-cn2-s2",
+              "time": "07:45-08:15",
+              "text": "精读编码与调制：NRZ/曼彻斯特/差分曼彻斯特/4B5B 波形对比，ASK/FSK/PSK/QAM 星座图（每符号比特数 log2M）。"
             },
             {
-              "id": "d03-cn4-s3",
-              "time": "09:50-11:00",
-              "text": "限时做浙大路由、分片和地址计算题。"
+              "id": "d01-cn2-s3",
+              "time": "08:15-08:50",
+              "text": "吃透多路复用与 PCM：FDM/TDM/CDMA 正交码片内积手算（亲自算 1 道 4 站叠加解码）、8000Hz 采样与 T1(1.544Mbps)/E1(2.048Mbps) 帧结构。"
             },
             {
-              "id": "d03-cn4-s4",
-              "time": "11:00-11:30",
-              "text": "遮住答案重算错题，标出单位和掩码错误。"
+              "id": "d01-cn2-s4",
+              "time": "08:50-09:25",
+              "text": "在 cn-exercises 刷浙大 Ch2 题库第 1-22 题（重点概念与编码调制单选），遇到生词即时抄记。"
+            },
+            {
+              "id": "d01-cn2-s5",
+              "time": "09:25-10:00",
+              "text": "刷完浙大 Ch2 第 23-44 题（重点手算 Nyquist/Shannon、dB 换算与 CDMA 内积计算题）。"
+            },
+            {
+              "id": "d01-cn2-s6",
+              "time": "10:00-10:15",
+              "text": "复盘本批全部错题，把物理层 4 个核心公式与单位换算记入错题卡。"
             }
           ],
-          "check": "能从地址算出前缀范围，独立列出分片表和下一跳。",
+          "check": "浙大 Ch2 44 题清零；Nyquist 与 Shannon 同时出现时会先将 dB 转为线性 SNR 再取两者较小值。",
+          "trap": "31% 得分率重灾区：题目给 dB 必须先转 10^(dB/10)，且真实上限 = min(Nyquist, Shannon)。"
+        },
+        {
+          "id": "d05-toc0",
+          "subject": "toc",
+          "slot": "morning",
+          "time": "10:20-11:40",
+          "buffer": "",
+          "hours": 1.3,
+          "title": "TOC Ch1 · 集合、关系与可数性",
+          "detail": "配合精简课件练习集合运算和康托尔对角线证明。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian TOC Ch1",
+              "kind": "local",
+              "resourceId": "toc-obs-1",
+              "previewable": true
+            },
+            {
+              "label": "顾实 Ch1 精简课件 (31页)",
+              "kind": "local",
+              "resourceId": "toc-trim-ch1",
+              "previewable": false
+            },
+            {
+              "label": "TOC 核心真题 (114)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
+              "label": "26-27 郑乾 Quiz1-2",
+              "kind": "local",
+              "resourceId": "toc-zq-40",
+              "previewable": false
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d05-toc0-s1",
+              "time": "10:20-10:50",
+              "text": "用例子辨别等价关系与偏序，复习单射、满射和双射。"
+            },
+            {
+              "id": "d05-toc0-s2",
+              "time": "10:50-11:25",
+              "text": "构造可数集的枚举，再写康托尔对角线反证。"
+            },
+            {
+              "id": "d05-toc0-s3",
+              "time": "11:25-11:40",
+              "text": "做一道可数性真题，核对量词与反例。"
+            }
+          ],
+          "check": "能说明对角线构造为何遗漏于任意枚举。",
           "trap": ""
         },
         {
-          "id": "d04-cv4",
+          "id": "d02-py1",
+          "subject": "py",
+          "slot": "morning",
+          "time": "11:45-12:25",
+          "buffer": "",
+          "hours": 0.7,
+          "title": "Python 错题诊断 · PTA 与阶段测四",
+          "detail": "按官方删节表筛选历史错题和阶段测四新错题。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "PTA 历史错题 (18题)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/wrong/history"
+            },
+            {
+              "label": "12-29 沈睿删节表实拍",
+              "kind": "local",
+              "resourceId": "py-sr-l16-scope",
+              "previewable": false
+            },
+            {
+              "label": "12-29 官方复习指导 PDF",
+              "kind": "local",
+              "resourceId": "py-review-guide",
+              "previewable": false
+            },
+            {
+              "label": "Python 精简课件索引 (164页)",
+              "kind": "local",
+              "resourceId": "py-slides-trim-idx",
+              "previewable": true
+            },
+            {
+              "label": "Python 精简冲刺版目录",
+              "kind": "local",
+              "resourceId": "py-slides-trim-dir",
+              "previewable": false
+            },
+            {
+              "label": "阶段测四·理论 42题",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/source/cc98_sr_s4_theory"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d02-py1-s1",
+              "time": "11:45-12:00",
+              "text": "对照官方删节表，标记 PTA 历史错题和阶段测四新错题的考查范围。"
+            },
+            {
+              "id": "d02-py1-s2",
+              "time": "12:00-12:25",
+              "text": "手推易错输出，用最小输入复现错误并记录原因。"
+            }
+          ],
+          "check": "列出仍需练习的知识点和对应例题。",
+          "trap": ""
+        },
+        {
+          "id": "d01-mg1",
+          "subject": "mg",
+          "slot": "afternoon",
+          "time": "13:10-14:50",
+          "buffer": "",
+          "hours": 1.7,
+          "title": "毛概本班 1 页范围 + 选择题导论/1-2章精背",
+          "detail": "听赵永帅 8 分钟指导，标出教材 P3 和 P17 原句，背导论与第 1、2 章。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "赵永帅 12-27 期末范围 (1页)",
+              "kind": "local",
+              "resourceId": "mg-zys-1227",
+              "previewable": false
+            },
+            {
+              "label": "赵永帅本班8m指导 (回放 01:14:09-01:22:17)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86025&sub_id=2076807",
+              "ts": "回放 01:14:09-01:22:17"
+            },
+            {
+              "label": "01 选择题必背",
+              "kind": "local",
+              "resourceId": "mg-choice",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d01-mg1-s1",
+              "time": "13:10-13:25",
+              "text": "速读《赵永帅 12-27 1 页范围单》并听完本班 8m 指导回放（回放 01:14:09-01:22:17），圈出主观题 6 章（导论/1/2/3/4/6）与教材 P3/P17 确定性原句。"
+            },
+            {
+              "id": "d01-mg1-s2",
+              "time": "13:25-13:55",
+              "text": "精背《01 选择题必背》导论：马克思主义中国化时代化内涵、六届六中全会首次提出命题、毛泽东思想与中国特色社会主义理论体系两大成果关系。"
+            },
+            {
+              "id": "d01-mg1-s3",
+              "time": "13:55-14:25",
+              "text": "精背第 1 章（毛泽东思想形成发展 4 阶段著作与会议：八七/古田/遵义/瓦窑堡/洛川/七大/七届二中）与活的灵魂三要素（实事求是/群众路线/独立自主）。"
+            },
+            {
+              "id": "d01-mg1-s4",
+              "time": "14:25-14:50",
+              "text": "精背第 2 章新民主主义革命总路线、三大法宝（勿混入活的灵魂！）与经济政治文化纲领，最后 5m 合书遮年代快抽 10 个会议著作对应。"
+            }
+          ],
+          "check": "导论与 1-2 章关键会议、文章与理论一一对应无串位，三大法宝与活的灵魂零混淆。",
+          "trap": ""
+        },
+        {
+          "id": "d05-toc2",
+          "subject": "toc",
+          "slot": "afternoon",
+          "time": "14:55-18:20",
+          "buffer": "",
+          "hours": 3.4,
+          "title": "TOC Ch2 · 自动机与正则语言",
+          "detail": "用笔记和精简课件练习构造、等价转换与非正则证明。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "TOC 核心真题 (114)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
+              "label": "语言分类速判 (40)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/classify/languages"
+            },
+            {
+              "label": "Obsidian TOC Ch2",
+              "kind": "local",
+              "resourceId": "toc-obs-2",
+              "previewable": true
+            },
+            {
+              "label": "顾实 Ch2 精简课件",
+              "kind": "local",
+              "resourceId": "toc-trim-ch2",
+              "previewable": false
+            },
+            {
+              "label": "26-27 顾实 Quiz1",
+              "kind": "local",
+              "resourceId": "toc-gs-q1",
+              "previewable": false
+            },
+            {
+              "label": "17-27 分类英文详解(60p)",
+              "kind": "local",
+              "resourceId": "toc-classified-60p",
+              "previewable": false
+            },
+            {
+              "label": "正则语言专题题集",
+              "kind": "local",
+              "resourceId": "toc-regular",
+              "previewable": false
+            },
+            {
+              "label": "金小刚 L08 期中诊断 (回放 00:52:00-01:10:51)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=65571&sub_id=1399964",
+              "ts": "回放 00:52:00-01:10:51"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d05-toc2-s1",
+              "time": "14:55-15:50",
+              "text": "对照笔记画 DFA、NFA 和 ε 闭包，核对接受条件。"
+            },
+            {
+              "id": "d05-toc2-s2",
+              "time": "15:50-16:40",
+              "text": "手推子集构造与正则表达式转换，补全死状态。"
+            },
+            {
+              "id": "d05-toc2-s3",
+              "time": "16:40-17:20",
+              "text": "用泵引理证明一个语言非正则，检查量词顺序。"
+            },
+            {
+              "id": "d05-toc2-s4",
+              "time": "17:20-18:20",
+              "text": "做 Quiz 与历年构造题，用短串反例检查错解。"
+            }
+          ],
+          "check": "能构造完整 DFA，并独立写出一份泵引理反证。",
+          "trap": ""
+        },
+        {
+          "id": "d02-cv2",
+          "subject": "cv",
+          "slot": "evening",
+          "time": "19:10-23:10",
+          "buffer": "",
+          "hours": 4.0,
+          "title": "CV 主线一：Harris + SIFT + RANSAC + 金字塔（笔记+精简 PPT）",
+          "detail": "读 Obsidian CV Ch4-5、讲义 4-6 站与 04a/04b/10 精简版 PPT（Harris 推导卡壳再看 L04 单章正课片段）；默写 Harris M 推导与 RANSAC 概率公式；刷主线一真题对 05 详解。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian CV Ch4 Harris/SIFT",
+              "kind": "local",
+              "resourceId": "cv-obs-4",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch5 拼接/RANSAC",
+              "kind": "local",
+              "resourceId": "cv-obs-5",
+              "previewable": true
+            },
+            {
+              "label": "PPT 04a Harris 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-04a",
+              "previewable": false
+            },
+            {
+              "label": "PPT 04b SIFT 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-04b",
+              "previewable": false
+            },
+            {
+              "label": "PPT 10 拼接 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-10",
+              "previewable": false
+            },
+            {
+              "label": "L04 Harris单章正课 (回放 01:07:25-01:36:00)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=88322&sub_id=1997451",
+              "ts": "回放 01:07:25-01:36:00"
+            },
+            {
+              "label": "真题满分详解",
+              "kind": "local",
+              "resourceId": "cv-solutions",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d02-cv2-s1",
+              "time": "19:10-19:45",
+              "text": "精读 Obsidian CV Ch4 前半 + 04a 精简版 PPT（30页）：Harris 角点局部自相关 E(u,v) 一阶泰勒展开 → 结构张量 M → 特征值 λ1/λ2 判别平坦/边缘/角点 → 响应 R = det(M) - k·trace(M)^2（卡壳按需看 L04 回放 01:07:25-01:36:00）。"
+            },
+            {
+              "id": "d02-cv2-s2",
+              "time": "19:45-20:20",
+              "text": "精读 Obsidian CV Ch4 后半 + 04b 精简版 PPT（15页）：自动尺度选择（LoG 极值）、SIFT 四步（DoG 尺度空间极值→精定位去低对比/边缘→主方向 36 柱直方图→4×4×8=128 维描述子）及不变性对比。"
+            },
+            {
+              "id": "d02-cv2-s3",
+              "time": "20:20-20:50",
+              "text": "精读 Obsidian CV Ch5 + 10 精简版 PPT（13页）与速通讲义第 6 站：图像拼接 5 步、2D 变换自由度（平移/刚体/相似/仿射 6 / 单应 H 8 需 4 对点）、RANSAC 思想与拉普拉斯金字塔多频段融合。"
+            },
+            {
+              "id": "d02-cv2-s4",
+              "time": "20:50-21:20",
+              "text": "白纸闭卷推导默写一遍：Harris 泰勒展开至 M 矩阵与 R 公式（补清各符号含义），以及 RANSAC 迭代次数 N = log(1-p)/log(1-w^s) 完整概率推导。"
+            },
+            {
+              "id": "d02-cv2-s5",
+              "time": "21:20-21:50",
+              "text": "对照《04 速通讲义》挑刺订正后，立刻合书再完整默写一遍 Harris + RANSAC（确认 0 跳步、0 符号错）。"
+            },
+            {
+              "id": "d02-cv2-s6",
+              "time": "21:50-22:30",
+              "text": "限时闭卷手写《02 历年回忆卷》中所有主线一真题（滤波/Canny/Hough/Harris/SIFT/RANSAC/金字塔融合）。"
+            },
+            {
+              "id": "d02-cv2-s7",
+              "time": "22:30-23:10",
+              "text": "逐题对照《05 满分详解》红笔批改，记录遗漏前提条件与简答踩分关键词。"
+            }
+          ],
+          "check": "无提示默写 Harris M/R 推导与 RANSAC 概率公式；主线一代表题已完成红笔订正。",
+          "trap": ""
+        },
+        {
+          "id": "d03-cn2-408",
+          "subject": "cn",
+          "slot": "evening",
+          "time": "选刷",
+          "buffer": "",
+          "hours": 1.5,
+          "title": "【选刷·408】CN Ch2 物理层 408 常规 50 题",
+          "detail": "非重点章 408 拓展题库，按 Nyquist/Shannon/CDMA 薄弱点抽刷。",
+          "priority": "flex",
+          "tier": "extra",
+          "tag": "408 选刷",
+          "actions": [
+            {
+              "label": "CN Ch2 408 直刷 (50)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/2?pool=core"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-cn2-408-s1",
+              "time": "选刷 30m",
+              "text": "抽刷 CN Ch2 408 常规第 1-25 题（Nyquist/Shannon 与 dB 换算）。"
+            },
+            {
+              "id": "d03-cn2-408-s2",
+              "time": "选刷 30m",
+              "text": "抽刷第 26-50 题（曼彻斯特编码、调制与 CDMA 内积计算）。"
+            },
+            {
+              "id": "d03-cn2-408-s3",
+              "time": "选刷 30m",
+              "text": "复盘本批错题，核验波特率与比特率换算。"
+            }
+          ],
+          "check": "物理层计算题 0 单位换算失误。",
+          "trap": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": "周六",
+      "phase": "黄金夯实期",
+      "theme": "OS 基础、LDSDT 报告交接、CV 成像几何、毛概选择与 CN 链路层",
+      "alert": "12:25 前交接报告 PDF，18:00 核对 NLP 提交渠道与回执。午休 12:25–13:15，晚餐 18:15–19:05。",
+      "tasks": [
+        {
+          "id": "d01-os1",
+          "subject": "os",
+          "slot": "morning",
+          "time": "07:00-09:00",
+          "buffer": "",
+          "hours": 2.0,
+          "title": "OS Ch1-2(+2.1) 精简笔记 + 精简课件 + 浙大 30 题",
+          "detail": "查伍赛精简课件，复习系统调用、双模式和 OS 结构，做浙大 30 题。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian OS Ch1",
+              "kind": "local",
+              "resourceId": "os-obs-1",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch2",
+              "kind": "local",
+              "resourceId": "os-obs-2",
+              "previewable": true
+            },
+            {
+              "label": "伍赛 Ch1 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-1",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch2 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-2",
+              "previewable": false
+            },
+            {
+              "label": "OS Ch1 浙大 (14)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=zju"
+            },
+            {
+              "label": "OS Ch2 浙大 (13)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=zju"
+            },
+            {
+              "label": "OS Ch2.1 浙大 (3)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2.1&bank=zju"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d01-os1-s1",
+              "time": "07:00-07:25",
+              "text": "精读 Obsidian OS Ch1 与伍赛 Ch1 精简 PDF：中断/陷阱/异常区别、双模式切换（User/Kernel Mode Bit）、系统调用陷入内核路径。"
+            },
+            {
+              "id": "d01-os1-s2",
+              "time": "07:25-07:50",
+              "text": "精读 Obsidian OS Ch2 与伍赛 Ch2 精简 PDF：OS 服务、系统调用传参 3 种方式、宏内核 vs 分层 vs 微内核 vs 模块化结构对比。"
+            },
+            {
+              "id": "d01-os1-s3",
+              "time": "07:50-08:25",
+              "text": "在 os-exercises 刷清浙大专区 Ch1（14 题）+ Ch2.1（3 题），边刷边记英文题干关键词（trap / interrupt / system call / dual-mode）。"
+            },
+            {
+              "id": "d01-os1-s4",
+              "time": "08:25-09:00",
+              "text": "刷清浙大 Ch2（13 题）并集中复盘本批 30 题中的全部错题，总结微内核与系统调用常见干扰选项。"
+            }
+          ],
+          "check": "完成浙大 Ch1-2(+2.1) 30 题清零，区分 trap/interrupt/exception 与 system call 触发路径。",
+          "trap": ""
+        },
+        {
+          "id": "d07-ldsdt2",
+          "subject": "ldsdt",
+          "slot": "morning",
+          "time": "09:05-12:25",
+          "buffer": "",
+          "hours": 3.3,
+          "title": "LDSDT 报告定稿与 PDF 交接",
+          "detail": "核对正文、图表与引用，导出 PDF 交 C 同学上传。",
+          "priority": "core",
+          "tier": "core",
+          "tag": "期末报告",
+          "actions": [
+            {
+              "label": "LDSDT 项目目录",
+              "kind": "local",
+              "resourceId": "ldsdt-dir",
+              "previewable": false
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d07-ldsdt2-s1",
+              "time": "09:05-10:45",
+              "text": "补齐实验说明和结论，逐项核对数据与图表。"
+            },
+            {
+              "id": "d07-ldsdt2-s2",
+              "time": "10:45-11:55",
+              "text": "统一格式、编号和引用，导出 PDF 后逐页检查。"
+            },
+            {
+              "id": "d07-ldsdt2-s3",
+              "time": "11:55-12:25",
+              "text": "把最终版交 C 同学，确认上传分工并保存交接记录。"
+            }
+          ],
+          "check": "PDF 可正常打开，C 同学确认收到最终版。",
+          "trap": ""
+        },
+        {
+          "id": "d03-cv3",
           "subject": "cv",
           "slot": "afternoon",
-          "time": "12:30-15:10",
+          "time": "13:15-16:30",
+          "buffer": "",
+          "hours": 3.3,
+          "title": "CV 主线二：成像几何 + 张正友 + 双目/结构光/ICP（笔记+精简 PPT）",
+          "detail": "读 Obsidian CV Ch7-8、讲义主线二并对照 06/07 精简版 PPT 几何光路图（标定与结构光卡壳再看单章正课片段）；手画 4 图并练齐次投影与 s.t. K>1。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian CV Ch7 成像/标定",
+              "kind": "local",
+              "resourceId": "cv-obs-7",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch8 双目/结构光",
+              "kind": "local",
+              "resourceId": "cv-obs-8",
+              "previewable": true
+            },
+            {
+              "label": "PPT 06 标定 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-06",
+              "previewable": false
+            },
+            {
+              "label": "PPT 07 双目/结构光 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-07",
+              "previewable": false
+            },
+            {
+              "label": "速通讲义",
+              "kind": "local",
+              "resourceId": "cv-causal",
+              "previewable": true
+            },
+            {
+              "label": "A4 张正友单章正课 (回放 01:15:00-01:36:00)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1810822",
+              "ts": "回放 01:15:00-01:36:00"
+            },
+            {
+              "label": "A6 结构光单章正课 (回放 00:15:00-00:45:00)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=75059&sub_id=1813959",
+              "ts": "回放 00:15:00-00:45:00"
+            },
+            {
+              "label": "真题满分详解",
+              "kind": "local",
+              "resourceId": "cv-solutions",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-cv3-s1",
+              "time": "13:15-13:45",
+              "text": "精读 Obsidian CV Ch7 前半 + 06 精简版 PPT（39页）前半：小孔成像、薄透镜公式 1/f = 1/z + 1/z'、光圈大小与景深关系、视场角 FOV、桶形/枕形畸变（答全透镜形状+光圈相对位置）。"
+            },
+            {
+              "id": "d03-cv3-s2",
+              "time": "13:45-14:20",
+              "text": "精读 06 精简版 PPT 后半：世界→相机→图像→像素 4 坐标系齐次投影矩阵 K[R|t]、单应矩阵 H（8 自由度需 4 点）、张正友标定自由度与 2NK ≥ 6K+4 (s.t. K>1)（卡壳按需看 A4 回放 01:15:00-01:36:00）。"
+            },
+            {
+              "id": "d03-cv3-s3",
+              "time": "14:20-14:50",
+              "text": "精读 Obsidian CV Ch8 + 07 精简版 PPT（19页）：双目视差 Z=bf/d 与 Common FOV、极线几何概念、结构光主动三角测距 Z=bf/(f·cotθ - x') 与 ICP 点云配准两步迭代（卡壳看 A6 回放 00:15:00-00:45:00）。"
+            },
+            {
+              "id": "d03-cv3-s4",
+              "time": "14:50-15:30",
+              "text": "白纸闭卷手画并推导 4 张必考标准图：① 光圈景深图；② FOV 图；③ 双目视差与 Common FOV 图；④ 结构光辅助线完整证明；写出张正友 4 内参≥2 张、5 内参≥3 张 (s.t. K>1)。"
+            },
+            {
+              "id": "d03-cv3-s5",
+              "time": "15:30-16:05",
+              "text": "限时闭卷手写《02 回忆卷》全部主线二真题（成像几何、畸变、张正友标定、双目、结构光与 ICP）。"
+            },
+            {
+              "id": "d03-cv3-s6",
+              "time": "16:05-16:30",
+              "text": "对照《05 满分详解》红笔逐行订正公式符号、辅助线标号与漏写条件。"
+            }
+          ],
+          "check": "4 张标准图+张正友约束+结构光辅助线证明均能独立默写，无双目与结构光混画。",
+          "trap": "张正友标定必须注明 s.t. K > 1（单幅图退化不独立），4 内参至少 2 张、5 内参至少 3 张。"
+        },
+        {
+          "id": "d04-mg2",
+          "subject": "mg",
+          "slot": "afternoon",
+          "time": "16:35-17:55",
+          "buffer": "",
+          "hours": 1.3,
+          "title": "毛概选择 3-8 章必背 + 高永第七章精选",
+          "detail": "速背《01 选择题必背》3-8 章（第 5 章免大题但客观题权重极高）+ 高永第七章精选 + 10 大坑。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "高永第七章客观题精选 (3页)",
+              "kind": "local",
+              "resourceId": "mg-gy-ch7",
+              "previewable": false
+            },
+            {
+              "label": "01 选择题必背",
+              "kind": "local",
+              "resourceId": "mg-choice",
+              "previewable": true
+            },
+            {
+              "label": "校内思政刷题器",
+              "kind": "exercise",
+              "url": "https://study.zjueva.net"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d04-mg2-s1",
+              "time": "16:35-17:00",
+              "text": "精背《01 选择题必背》第 3-5 章：社会主义改造（过渡时期总路线/三大改造步骤）、社会主义建设初步探索（《论十大关系》/八大/《正处》）、中国特色社会主义理论体系形成与邓小平理论（南方谈话/初级阶段/一国两制）。"
+            },
+            {
+              "id": "d04-mg2-s2",
+              "time": "17:00-17:20",
+              "text": "精背第 6-8 章选择题高频点 + 《高永第七章客观题精选 3 页》+ 10 大隐蔽坑（注意第 5/7/8 章免大题但客观题必考原话）。"
+            },
+            {
+              "id": "d04-mg2-s3",
+              "time": "17:20-17:45",
+              "text": "打开 study.zjueva.net 限时 25m 刷肖 1000 毛概部分第 1-150 题（只刷毛概，跳过习概）。"
+            },
+            {
+              "id": "d04-mg2-s4",
+              "time": "17:45-17:55",
+              "text": "复盘本批错题涉及的易混提法，重点标注混淆的年代与“政治基础 vs 基本方针”。"
+            },
+            {
+              "id": "d04-mg2-u1",
+              "time": "12-28增量",
+              "text": "同步牢记陈晓伟 12-28 高频选择点：民主集中制四个服从顺位、两岸关系政治基础（一个中国原则）vs 基本方针（和平统一、一国两制）、两条腿走路四组并举、四个现代化早期 vs 1964 表述差异。"
+            }
+          ],
+          "check": "完成选择题全书 8 章一轮背诵 + 肖 1000 前 150 题与错题订正。",
+          "trap": ""
+        },
+        {
+          "id": "d07-nlp-check",
+          "subject": "ldsdt",
+          "slot": "afternoon",
+          "time": "18:00-18:15",
+          "buffer": "",
+          "hours": 0.3,
+          "title": "核验 NLP 36 分大作业提交渠道与组内回执",
+          "detail": "核对报告、PPT 录屏和代码的提交入口与负责人。",
+          "priority": "ddl",
+          "tier": "core",
+          "tag": "DDL 核验",
+          "actions": [],
+          "subtasks": [
+            {
+              "id": "d07-nlp-check-s1",
+              "time": "18:00-18:07",
+              "text": "对照课程通知核对提交入口、截止时间和文件清单。"
+            },
+            {
+              "id": "d07-nlp-check-s2",
+              "time": "18:07-18:15",
+              "text": "向组内核实上传状态，保存回执并登记缺项。"
+            }
+          ],
+          "check": "留存回执或记录待补项、负责人和跟进时间。",
+          "trap": ""
+        },
+        {
+          "id": "d02-cn3",
+          "subject": "cn",
+          "slot": "evening",
+          "time": "19:05-23:05",
+          "buffer": "",
+          "hours": 4.0,
+          "title": "CN 重点章 Ch3 链路层（上）：笔记 + 精简 PPT + STP + 浙大 85 题",
+          "detail": "精读 Ch3（成帧/CRC/海明、GBN/SR 效率 RTT+2T_frame、CSMA/CD、802.11 帧 3 地址与 RTS/CTS、VLAN、STP 三步选举、自适应树），协议图翻韩劲松 Ch3/Ch4 精简 PPT；完成浙大 Ch3 高频题。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian CN Ch3",
+              "kind": "local",
+              "resourceId": "cn-obs-3",
+              "previewable": true
+            },
+            {
+              "label": "韩劲松 Ch3 精简 PPT",
+              "kind": "local",
+              "resourceId": "cn-trim-3",
+              "previewable": false
+            },
+            {
+              "label": "韩劲松 Ch4 精简 PPT",
+              "kind": "local",
+              "resourceId": "cn-trim-4",
+              "previewable": false
+            },
+            {
+              "label": "许海涛 L16 STP补漏",
+              "kind": "local",
+              "resourceId": "cn-xht-l16",
+              "previewable": false
+            },
+            {
+              "label": "CN Ch3 浙大 85 题直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=zju"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d02-cn3-s1",
+              "time": "19:05-19:35",
+              "text": "精读 Obsidian CN Ch3 前半 + 韩劲松 Ch3 精简 PPT（103页）成帧与差错控制：字节/位填充（连续五个 1 后插 0）、海明距离（检错 d-1 / 纠错 ⌊(d-1)/2⌋）、海明码校验位定位与 CRC 模 2 除法，草稿纸手算 1 道 CRC 与 1 道海明纠错。"
+            },
+            {
+              "id": "d02-cn3-s2",
+              "time": "19:35-20:10",
+              "text": "吃透可靠传输与滑动窗口（韩劲松 Ch3 精简 PPT 后半）：停等 / GBN / SR 序号空间红线（GBN ≤ 2^n-1，SR ≤ 2^(n-1)），亲自推导双向捎带信道利用率公式 U = W·T_frame / (RTT + 2·T_frame)。"
+            },
+            {
+              "id": "d02-cn3-s3",
+              "time": "20:10-20:40",
+              "text": "精读 Obsidian CN Ch3 MAC 层 + 韩劲松 Ch4 精简 PPT（139页）前半：纯/时隙 ALOHA 效率（1/2e vs 1/e）、CSMA/CD 最小帧长 L ≥ 2τB 与二进制指数退避，以及自适应树搜索（Adaptive Tree Walk）探询过程。"
+            },
+            {
+              "id": "d02-cn3-s4",
+              "time": "20:40-21:15",
+              "text": "吃透 802.11 与交换机（韩劲松 Ch4 精简 PPT 后半 + 许海涛 L16 STP 补漏）：无线隐藏站/暴露站、RTS/CTS 与 802.11 帧 3 地址、交换机自学习/VLAN，手推 1 道 STP 三步选举（Root Bridge → Root Port → Designated Port → 阻断端口）。"
+            },
+            {
+              "id": "d02-cn3-s5",
+              "time": "21:15-21:50",
+              "text": "在 cn-exercises 刷浙大 Ch3 第一批（第 1-30 题：成帧、CRC/海明与滑动窗口），每道计算题在草稿纸落笔验算。"
+            },
+            {
+              "id": "d02-cn3-s6",
+              "time": "21:50-22:25",
+              "text": "刷浙大 Ch3 第二批（第 31-60 题：ALOHA、CSMA/CD 最小帧长与二进制指数退避、802.11 帧地址）。"
+            },
+            {
+              "id": "d02-cn3-s7",
+              "time": "22:25-22:50",
+              "text": "刷清浙大 Ch3 最后 25 题（第 61-85 题：交换机转发、VLAN、STP 选举与自适应树）。"
+            },
+            {
+              "id": "d02-cn3-s8",
+              "time": "22:50-23:05",
+              "text": "集中复盘本批错题，核对 GBN/SR 窗口上限、802.11 3 地址与 STP 端口阻断判断。"
+            }
+          ],
+          "check": "能手算 CRC、双向捎带效率、STP 选举与自适应树探询。",
+          "trap": "STP 与自适应树列入考试范围；SR 发送/接收窗口之和不可超过序号空间 2^n；高艺点名必记 802.11 帧 3 地址。"
+        },
+        {
+          "id": "d03-os1-408",
+          "subject": "os",
+          "slot": "evening",
+          "time": "选刷",
+          "buffer": "",
+          "hours": 2.0,
+          "title": "【选刷·408】OS Ch1-2 概述与结构 408 常规 91 题",
+          "detail": "非重点章 408 拓展题库（Ch1 56 题 + Ch2 35 题），按错题薄弱概念抽刷。",
+          "priority": "flex",
+          "tier": "extra",
+          "tag": "408 选刷",
+          "actions": [
+            {
+              "label": "OS Ch1 408 直刷 (56)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=1&bank=408"
+            },
+            {
+              "label": "OS Ch2 408 直刷 (35)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=2&bank=408"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-os1-408-s1",
+              "time": "选刷 40m",
+              "text": "抽刷 OS Ch1 408 常规前 30 题（中断/异常/系统调用触发路径）。"
+            },
+            {
+              "id": "d03-os1-408-s2",
+              "time": "选刷 40m",
+              "text": "抽刷 OS Ch1 余题 + Ch2 408 前 20 题（用户态/核心态切换与特权指令）。"
+            },
+            {
+              "id": "d03-os1-408-s3",
+              "time": "选刷 40m",
+              "text": "抽刷 Ch2 余题并复盘内核结构辨析错题。"
+            }
+          ],
+          "check": "核心态切换与系统调用辨析无误。",
+          "trap": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "周日",
+      "phase": "黄金夯实期",
+      "theme": "CV 光流与深度学习、LDSDT 展示演练、TOC 上下文无关语言与 CN 链路层习题",
+      "alert": "21:55 核验报告、会话记录 6、CN hw6 和明日演示包。午休 11:50–12:35，晚餐 17:35–18:20。",
+      "tasks": [
+        {
+          "id": "d04-cv4",
+          "subject": "cv",
+          "slot": "morning",
+          "time": "06:30-09:10",
           "buffer": "",
           "hours": 2.7,
           "title": "CV 主线三 · 迭代 LK、分割与图像识别",
@@ -2833,22 +3049,22 @@
           "subtasks": [
             {
               "id": "d04-cv4-s1",
-              "time": "12:30-13:25",
+              "time": "06:30-07:25",
               "text": "读光流笔记，推导 LK 方程，手画图像变形、求增量和更新流程。"
             },
             {
               "id": "d04-cv4-s2",
-              "time": "13:25-14:00",
+              "time": "07:25-08:00",
               "text": "对照分割图例说明像素如何分组，整理算法的适用条件。"
             },
             {
               "id": "d04-cv4-s3",
-              "time": "14:00-14:50",
+              "time": "08:00-08:50",
               "text": "推导 PCA 最大方差方向，画出 Eigenface 投影和 BoW 直方图。"
             },
             {
               "id": "d04-cv4-s4",
-              "time": "14:50-15:10",
+              "time": "08:50-09:10",
               "text": "闭卷复述流程，对照真题订正。"
             }
           ],
@@ -2856,380 +3072,10 @@
           "trap": ""
         },
         {
-          "id": "d05-toc0",
-          "subject": "toc",
-          "slot": "afternoon",
-          "time": "15:20-16:40",
-          "buffer": "",
-          "hours": 1.3,
-          "title": "TOC Ch1 · 集合、关系与可数性",
-          "detail": "配合精简课件练习集合运算和康托尔对角线证明。",
-          "priority": "core",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian TOC Ch1",
-              "kind": "local",
-              "resourceId": "toc-obs-1",
-              "previewable": true
-            },
-            {
-              "label": "顾实 Ch1 精简课件 (31页)",
-              "kind": "local",
-              "resourceId": "toc-trim-ch1",
-              "previewable": false
-            },
-            {
-              "label": "TOC 核心真题 (114)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
-            },
-            {
-              "label": "26-27 郑乾 Quiz1-2",
-              "kind": "local",
-              "resourceId": "toc-zq-40",
-              "previewable": false
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d05-toc0-s1",
-              "time": "15:20-15:50",
-              "text": "用例子辨别等价关系与偏序，复习单射、满射和双射。"
-            },
-            {
-              "id": "d05-toc0-s2",
-              "time": "15:50-16:25",
-              "text": "构造可数集的枚举，再写康托尔对角线反证。"
-            },
-            {
-              "id": "d05-toc0-s3",
-              "time": "16:25-16:40",
-              "text": "做一道可数性真题，核对量词与反例。"
-            }
-          ],
-          "check": "能说明对角线构造为何遗漏于任意枚举。",
-          "trap": ""
-        },
-        {
-          "id": "d06-ldsdt1",
-          "subject": "ldsdt",
-          "slot": "afternoon",
-          "time": "16:45-18:10",
-          "buffer": "",
-          "hours": 1.4,
-          "title": "LDSDT 报告骨架与核心图表",
-          "detail": "按报告要求整理方法、实验设置和结果，标明各图的数据来源。",
-          "priority": "core",
-          "tier": "core",
-          "tag": "期末报告",
-          "actions": [
-            {
-              "label": "LDSDT 项目目录",
-              "kind": "local",
-              "resourceId": "ldsdt-dir",
-              "previewable": false
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d06-ldsdt1-s1",
-              "time": "16:45-17:10",
-              "text": "搭建问题、方法、实验、结论四节，列出各节所需证据。"
-            },
-            {
-              "id": "d06-ldsdt1-s2",
-              "time": "17:10-17:50",
-              "text": "汇集核心结果图和对比表，核对指标单位、图注与原始记录。"
-            },
-            {
-              "id": "d06-ldsdt1-s3",
-              "time": "17:50-18:10",
-              "text": "标记缺失数据和负责人，保存可编辑稿。"
-            }
-          ],
-          "check": "目录、图表和待补材料清单可交给组员核对。",
-          "trap": ""
-        },
-        {
-          "id": "d03-os3",
-          "subject": "os",
-          "slot": "evening",
-          "time": "19:00-22:45",
-          "buffer": "",
-          "hours": 3.8,
-          "title": "OS Ch5–8（上）· 调度、同步与死锁",
-          "detail": "读章节笔记，手推典型算法，精练浙大 Ch5–8 题。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian OS Ch5",
-              "kind": "local",
-              "resourceId": "os-obs-5",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch6",
-              "kind": "local",
-              "resourceId": "os-obs-6",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch7",
-              "kind": "local",
-              "resourceId": "os-obs-7",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch8",
-              "kind": "local",
-              "resourceId": "os-obs-8",
-              "previewable": true
-            },
-            {
-              "label": "伍赛 Ch5 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-5",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch6 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-6",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch7 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-7",
-              "previewable": false
-            },
-            {
-              "label": "OS Ch5 浙大 (35)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=zju"
-            },
-            {
-              "label": "OS Ch6 浙大 (25)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=zju"
-            },
-            {
-              "label": "OS Ch7 浙大 (15)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=zju"
-            },
-            {
-              "label": "OS Ch8 浙大 (12)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-os3-s1",
-              "time": "19:00-19:50",
-              "text": "读 Ch5，画带 I/O 阻塞的调度图，计算 WT、TAT 和 RT。"
-            },
-            {
-              "id": "d03-os3-s2",
-              "time": "19:50-20:50",
-              "text": "对照 Ch6–7 写生产者消费者与可复用屏障，检查互斥顺序。"
-            },
-            {
-              "id": "d03-os3-s3",
-              "time": "20:50-21:30",
-              "text": "读 Ch8，算银行家算法 Need 矩阵与安全序列。"
-            },
-            {
-              "id": "d03-os3-s4",
-              "time": "21:30-22:45",
-              "text": "做浙大调度、同步与死锁核心题，重写出错的图或伪代码。"
-            }
-          ],
-          "check": "能画甘特图、写信号量顺序并求出安全序列。",
-          "trap": ""
-        }
-      ]
-    },
-    {
-      "date": "2027-01-02",
-      "weekday": "周六",
-      "phase": "黄金夯实期",
-      "theme": "CN 分片计算、LDSDT 定稿、毛概简答、CV 深度学习与 OS 习题",
-      "alert": "17:35 核验 NLP 交付回执，17:50 晚餐。",
-      "tasks": [
-        {
-          "id": "d07-cn4-408",
-          "subject": "cn",
-          "slot": "morning",
-          "time": "08:00-11:40",
-          "buffer": "",
-          "hours": 3.7,
-          "title": "CN Ch4 网络层（下）· 408 高频计算",
-          "detail": "限时精刷 80–100 题，重点核对 CIDR 与 IPv4 的 1B、4B、8B 单位。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "CN Ch4 408 题库",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=core"
-            },
-            {
-              "label": "Obsidian CN Ch4",
-              "kind": "local",
-              "resourceId": "cn-obs-4",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d07-cn4-408-s1",
-              "time": "08:00-08:35",
-              "text": "手算 CIDR 地址范围和聚合，按最长前缀选路。"
-            },
-            {
-              "id": "d07-cn4-408-s2",
-              "time": "08:35-09:15",
-              "text": "列分片表，分别按 1B 总长度、4B 首部长度、8B 偏移换算。"
-            },
-            {
-              "id": "d07-cn4-408-s3",
-              "time": "09:15-11:10",
-              "text": "限时选做 80–100 道高频题，标记犹豫题。"
-            },
-            {
-              "id": "d07-cn4-408-s4",
-              "time": "11:10-11:40",
-              "text": "复算错题，逐项核对 MTU、末片和偏移。"
-            }
-          ],
-          "check": "能独立重算错题并说明三个长度单位的区别。",
-          "trap": ""
-        },
-        {
-          "id": "d07-ldsdt2",
-          "subject": "ldsdt",
-          "slot": "afternoon",
-          "time": "12:40-16:00",
-          "buffer": "",
-          "hours": 3.3,
-          "title": "LDSDT 报告定稿与 PDF 交接",
-          "detail": "核对正文、图表与引用，导出 PDF 交 C 同学上传。",
-          "priority": "core",
-          "tier": "core",
-          "tag": "期末报告",
-          "actions": [
-            {
-              "label": "LDSDT 项目目录",
-              "kind": "local",
-              "resourceId": "ldsdt-dir",
-              "previewable": false
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d07-ldsdt2-s1",
-              "time": "12:40-14:20",
-              "text": "补齐实验说明和结论，逐项核对数据与图表。"
-            },
-            {
-              "id": "d07-ldsdt2-s2",
-              "time": "14:20-15:30",
-              "text": "统一格式、编号和引用，导出 PDF 后逐页检查。"
-            },
-            {
-              "id": "d07-ldsdt2-s3",
-              "time": "15:30-16:00",
-              "text": "把最终版交 C 同学，确认上传分工并保存交接记录。"
-            }
-          ],
-          "check": "PDF 可正常打开，C 同学确认收到最终版。",
-          "trap": ""
-        },
-        {
-          "id": "d07-mg3",
-          "subject": "mg",
-          "slot": "afternoon",
-          "time": "16:10-17:30",
-          "buffer": "",
-          "hours": 1.3,
-          "title": "毛概肖 1000 第 151–300 题与第 2、3 章简答",
-          "detail": "从题段中选高频易混题，抽背简答和辨析 1–12。",
-          "priority": "core",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "校内思政刷题器",
-              "kind": "exercise",
-              "url": "https://study.zjueva.net"
-            },
-            {
-              "label": "02 主观题高频必背",
-              "kind": "local",
-              "resourceId": "mg-essay",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d07-mg3-s1",
-              "time": "16:10-16:45",
-              "text": "限时筛做肖 1000 第 151–300 题中的易错项，回查教材原句。"
-            },
-            {
-              "id": "d07-mg3-s2",
-              "time": "16:45-17:10",
-              "text": "遮住答案复述第 2、3 章简答，补齐关键词。"
-            },
-            {
-              "id": "d07-mg3-s3",
-              "time": "17:10-17:30",
-              "text": "口答辨析 1–12，给拿不准的论据加星。"
-            }
-          ],
-          "check": "能说出两章简答要点，给出辨析结论和依据。",
-          "trap": ""
-        },
-        {
-          "id": "d07-nlp-check",
-          "subject": "ldsdt",
-          "slot": "afternoon",
-          "time": "17:35-17:50",
-          "buffer": "",
-          "hours": 0.3,
-          "title": "核验 NLP 36 分大作业提交渠道与组内回执",
-          "detail": "核对报告、PPT 录屏和代码的提交入口与负责人。",
-          "priority": "ddl",
-          "tier": "core",
-          "tag": "DDL 核验",
-          "actions": [],
-          "subtasks": [
-            {
-              "id": "d07-nlp-check-s1",
-              "time": "17:35-17:42",
-              "text": "对照课程通知核对提交入口、截止时间和文件清单。"
-            },
-            {
-              "id": "d07-nlp-check-s2",
-              "time": "17:42-17:50",
-              "text": "向组内核实上传状态，保存回执并登记缺项。"
-            }
-          ],
-          "check": "留存回执或记录待补项、负责人和跟进时间。",
-          "trap": ""
-        },
-        {
           "id": "d06-cv5",
           "subject": "cv",
-          "slot": "evening",
-          "time": "18:45-21:20",
+          "slot": "morning",
+          "time": "09:15-11:50",
           "buffer": "",
           "hours": 2.6,
           "title": "CV 主线四 · BP 两道原题、CNN、BN 与 Self-Attention",
@@ -3302,22 +3148,22 @@
           "subtasks": [
             {
               "id": "d06-cv5-s1",
-              "time": "18:45-19:35",
+              "time": "09:15-10:05",
               "text": "手算 (x+y)z 与 Sigmoid 两道 BP 原题，逐节点核对局部梯度。"
             },
             {
               "id": "d06-cv5-s2",
-              "time": "19:35-20:20",
+              "time": "10:05-10:50",
               "text": "计算 CNN 输出尺寸、权重和偏置，比较 BN 训练与测试统计量。"
             },
             {
               "id": "d06-cv5-s3",
-              "time": "20:20-21:00",
+              "time": "10:50-11:30",
               "text": "画出 Self-Attention 的 QKV 运算，标记矩阵形状和缩放项。"
             },
             {
               "id": "d06-cv5-s4",
-              "time": "21:00-21:20",
+              "time": "11:30-11:50",
               "text": "闭卷重算卡住的节点，对照讲评订正。"
             }
           ],
@@ -3325,209 +3171,10 @@
           "trap": ""
         },
         {
-          "id": "d07-os-proc408",
-          "subject": "os",
-          "slot": "evening",
-          "time": "21:30-23:15",
-          "buffer": "",
-          "hours": 1.8,
-          "title": "OS 进程、同步与死锁 · 408 高频题",
-          "detail": "限时精刷 60–75 题，复盘调度、信号量和安全序列。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "OS Ch5 408 (57)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=408"
-            },
-            {
-              "label": "OS Ch6 408 (53)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=408"
-            },
-            {
-              "label": "OS Ch7 408 (28)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=408"
-            },
-            {
-              "label": "OS Ch8 408 (46)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=408"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d07-os-proc408-s1",
-              "time": "21:30-22:45",
-              "text": "按薄弱点限时做 60–75 道 408 高频选择题，标出计算题。"
-            },
-            {
-              "id": "d07-os-proc408-s2",
-              "time": "22:45-23:15",
-              "text": "重画进程状态或资源分配图，核对信号量顺序和死锁条件。"
-            }
-          ],
-          "check": "能重做错题并指出出错的调度时刻或资源条件。",
-          "trap": ""
-        }
-      ]
-    },
-    {
-      "date": "2027-01-03",
-      "weekday": "周日",
-      "phase": "黄金夯实期",
-      "theme": "CN 传输层、TOC 自动机、LDSDT 展示、OS 内存与 Python 诊断",
-      "alert": "21:55 核验报告、会话记录 6 和 CN hw6，三项均于 23:59 截止。",
-      "tasks": [
-        {
-          "id": "d04-cn5",
-          "subject": "cn",
-          "slot": "morning",
-          "time": "08:00-11:30",
-          "buffer": "",
-          "hours": 3.5,
-          "title": "CN Ch5 传输层（上）· 笔记与浙大 51 题",
-          "detail": "画 TCP 状态图，手算拥塞窗口和往返时间。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian CN Ch5",
-              "kind": "local",
-              "resourceId": "cn-obs-5",
-              "previewable": true
-            },
-            {
-              "label": "韩劲松 Ch6 精简 PPT (179页)",
-              "kind": "local",
-              "resourceId": "cn-trim-6",
-              "previewable": false
-            },
-            {
-              "label": "CN Ch5 浙大 51 题直刷",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d04-cn5-s1",
-              "time": "08:00-09:00",
-              "text": "精读 Ch5，对照 PPT 画 TCP 建连、释放与序号变化。"
-            },
-            {
-              "id": "d04-cn5-s2",
-              "time": "09:00-09:50",
-              "text": "手算 Reno 窗口、RTT 更新与超时重传。"
-            },
-            {
-              "id": "d04-cn5-s3",
-              "time": "09:50-11:00",
-              "text": "做浙大 Ch5 51 题，标记时序与窗口题。"
-            },
-            {
-              "id": "d04-cn5-s4",
-              "time": "11:00-11:30",
-              "text": "按事件重画错题的窗口曲线。"
-            }
-          ],
-          "check": "能解释三次重复 ACK 与超时对窗口的不同影响。",
-          "trap": ""
-        },
-        {
-          "id": "d05-toc2",
-          "subject": "toc",
-          "slot": "afternoon",
-          "time": "12:35-16:00",
-          "buffer": "",
-          "hours": 3.4,
-          "title": "TOC Ch2 · 自动机与正则语言",
-          "detail": "用笔记和精简课件练习构造、等价转换与非正则证明。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "TOC 核心真题 (114)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
-            },
-            {
-              "label": "语言分类速判 (40)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/classify/languages"
-            },
-            {
-              "label": "Obsidian TOC Ch2",
-              "kind": "local",
-              "resourceId": "toc-obs-2",
-              "previewable": true
-            },
-            {
-              "label": "顾实 Ch2 精简课件",
-              "kind": "local",
-              "resourceId": "toc-trim-ch2",
-              "previewable": false
-            },
-            {
-              "label": "26-27 顾实 Quiz1",
-              "kind": "local",
-              "resourceId": "toc-gs-q1",
-              "previewable": false
-            },
-            {
-              "label": "17-27 分类英文详解(60p)",
-              "kind": "local",
-              "resourceId": "toc-classified-60p",
-              "previewable": false
-            },
-            {
-              "label": "正则语言专题题集",
-              "kind": "local",
-              "resourceId": "toc-regular",
-              "previewable": false
-            },
-            {
-              "label": "金小刚 L08 期中诊断 (回放 00:52:00-01:10:51)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=65571&sub_id=1399964",
-              "ts": "回放 00:52:00-01:10:51"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d05-toc2-s1",
-              "time": "12:35-13:30",
-              "text": "对照笔记画 DFA、NFA 和 ε 闭包，核对接受条件。"
-            },
-            {
-              "id": "d05-toc2-s2",
-              "time": "13:30-14:20",
-              "text": "手推子集构造与正则表达式转换，补全死状态。"
-            },
-            {
-              "id": "d05-toc2-s3",
-              "time": "14:20-15:00",
-              "text": "用泵引理证明一个语言非正则，检查量词顺序。"
-            },
-            {
-              "id": "d05-toc2-s4",
-              "time": "15:00-16:00",
-              "text": "做 Quiz 与历年构造题，用短串反例检查错解。"
-            }
-          ],
-          "check": "能构造完整 DFA，并独立写出一份泵引理反证。",
-          "trap": ""
-        },
-        {
           "id": "d08-ldsdt-ppt",
           "subject": "ldsdt",
           "slot": "afternoon",
-          "time": "16:10-18:10",
+          "time": "12:35-14:35",
           "buffer": "",
           "hours": 2.0,
           "title": "LDSDT 期末展示 PPT 与讲稿演练",
@@ -3546,17 +3193,17 @@
           "subtasks": [
             {
               "id": "d08-ldsdt-ppt-s1",
-              "time": "16:10-17:05",
+              "time": "12:35-13:30",
               "text": "从报告提取关键问题、方法图和结果表，写每页结论。"
             },
             {
               "id": "d08-ldsdt-ppt-s2",
-              "time": "17:05-17:50",
+              "time": "13:30-14:15",
               "text": "配好演示步骤和讲稿，按分工计时试讲。"
             },
             {
               "id": "d08-ldsdt-ppt-s3",
-              "time": "17:50-18:10",
+              "time": "14:15-14:35",
               "text": "修正超时段，备份 PPT 和演示文件。"
             }
           ],
@@ -3564,76 +3211,136 @@
           "trap": ""
         },
         {
-          "id": "d04-os4",
-          "subject": "os",
-          "slot": "evening",
-          "time": "19:00-21:50",
+          "id": "d07-toc3",
+          "subject": "toc",
+          "slot": "afternoon",
+          "time": "14:40-17:35",
           "buffer": "",
-          "hours": 2.8,
-          "title": "OS Ch9–10（上）· 主存、虚存与浙大 66 题",
-          "detail": "读笔记，练习地址翻译、缺页和页面置换。",
+          "hours": 2.9,
+          "title": "TOC Ch3 · CFL、PDA 与强版泵引理",
+          "detail": "读精简课件，练习文法转换与 Lemma 3.4.1 证明。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "Obsidian OS Ch9",
+              "label": "TOC 核心真题 (114)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
+              "label": "证明自测卡 (18)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
+            {
+              "label": "Obsidian TOC Ch3",
               "kind": "local",
-              "resourceId": "os-obs-9",
+              "resourceId": "toc-obs-3",
               "previewable": true
             },
             {
-              "label": "Obsidian OS Ch10",
+              "label": "顾实 Ch3 精简课件",
               "kind": "local",
-              "resourceId": "os-obs-10",
-              "previewable": true
-            },
-            {
-              "label": "伍赛 Ch8 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-8",
+              "resourceId": "toc-trim-ch3",
               "previewable": false
             },
             {
-              "label": "伍赛 Ch9 精简 PDF",
+              "label": "顾实 L11 强版泵引理 (回放 00:03:40-00:14:48)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87047&sub_id=2000100",
+              "ts": "回放 00:03:40-00:14:48"
+            },
+            {
+              "label": "26-27 郑乾 40题",
               "kind": "local",
-              "resourceId": "os-trim-9",
+              "resourceId": "toc-zq-40",
               "previewable": false
-            },
-            {
-              "label": "OS Ch9 浙大 (32)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=zju"
-            },
-            {
-              "label": "OS Ch10 浙大 (34)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=zju"
             }
           ],
           "subtasks": [
             {
-              "id": "d04-os4-s1",
-              "time": "19:00-19:45",
-              "text": "对照 Ch9 图解拆分页号和偏移，手算 TLB 命中与未命中的访存时间。"
+              "id": "d07-toc3-s1",
+              "time": "14:40-15:30",
+              "text": "写一组 CFG 产生式，画对应 PDA 的入栈和出栈过程。"
             },
             {
-              "id": "d04-os4-s2",
-              "time": "19:45-20:25",
-              "text": "读 Ch10，画 FIFO、LRU 和 Clock 置换表。"
+              "id": "d07-toc3-s2",
+              "time": "15:30-16:10",
+              "text": "对照原书写 Lemma 3.4.1 的前提、构造与结论。"
             },
             {
-              "id": "d04-os4-s3",
-              "time": "20:25-21:35",
-              "text": "做浙大 Ch9–10 共 66 题，圈出混淆概念。"
+              "id": "d07-toc3-s3",
+              "time": "16:10-17:00",
+              "text": "用强版 CFL 泵引理写反证，核对 |vxy|≤n 和非空条件。"
             },
             {
-              "id": "d04-os4-s4",
-              "time": "21:35-21:50",
-              "text": "重算错题，核对访存次数与缺页计数。"
+              "id": "d07-toc3-s4",
+              "time": "17:00-17:35",
+              "text": "做真题，检查分解是否覆盖所有情形。"
             }
           ],
-          "check": "能完成一次多级地址翻译，并正确统计冷启动缺页。",
+          "check": "能写出强版条件 |vxy|≤n 并说明分解的量词。",
+          "trap": ""
+        },
+        {
+          "id": "d05-cn3-408",
+          "subject": "cn",
+          "slot": "evening",
+          "time": "18:20-21:50",
+          "buffer": "",
+          "hours": 3.5,
+          "title": "CN 重点章 Ch3 链路层（下）：408 重点 163 题攻坚与复盘",
+          "detail": "集中练 CN Ch3 408 核心题库（CRC/海明码、GBN/SR 窗口与效率、CSMA/CD 退避与最小帧长、交换机/VLAN），错题自动收藏即时复盘。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "CN Ch3 408 题库",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/3?pool=core"
+            },
+            {
+              "label": "Obsidian CN Ch3",
+              "kind": "local",
+              "resourceId": "cn-obs-3",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d05-cn3-408-s1",
+              "time": "18:20-18:55",
+              "text": "在 cn-exercises 攻坚 Ch3 408 第 1 批（约 35 题）：成帧透明传输、海明距离/海明码与 CRC 模 2 除法。"
+            },
+            {
+              "id": "d05-cn3-408-s2",
+              "time": "18:55-19:35",
+              "text": "攻坚 Ch3 408 第 2 批（约 35 题）：停等、GBN 与 SR 窗口上限及信道利用率手算。"
+            },
+            {
+              "id": "d05-cn3-408-s3",
+              "time": "19:35-20:10",
+              "text": "攻坚 Ch3 408 第 3 批（约 35 题）：ALOHA、CSMA/CD 最小帧长与二进制指数退避时间计算。"
+            },
+            {
+              "id": "d05-cn3-408-s4",
+              "time": "20:10-20:50",
+              "text": "攻坚 Ch3 408 第 4 批（约 35 题）：802.11 无线局域网（RTS/CTS、3 地址、隐藏/暴露站）与以太网帧。"
+            },
+            {
+              "id": "d05-cn3-408-s5",
+              "time": "20:50-21:25",
+              "text": "完成 Ch3 408 剩余高频题（约 23 题）：交换机自学习表、广播域/冲突域、VLAN 与 STP。"
+            },
+            {
+              "id": "d05-cn3-408-s6",
+              "time": "21:25-21:50",
+              "text": "集中复盘本轮自动收藏的全部错题，锁定 GBN ≤ 2^n-1、SR ≤ 2^(n-1) 与 CSMA/CD 退避红线。"
+            }
+          ],
+          "check": "能重做窗口、退避与交换机错题，解释每一步计算。",
           "trap": ""
         },
         {
@@ -3683,69 +3390,6 @@
           "trap": ""
         },
         {
-          "id": "d02-py1",
-          "subject": "py",
-          "slot": "evening",
-          "time": "22:30-23:10",
-          "buffer": "",
-          "hours": 0.7,
-          "title": "Python 错题诊断 · PTA 与阶段测四",
-          "detail": "按官方删节表筛选历史错题和阶段测四新错题。",
-          "priority": "core",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "PTA 历史错题 (18题)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/wrong/history"
-            },
-            {
-              "label": "12-29 沈睿删节表实拍",
-              "kind": "local",
-              "resourceId": "py-sr-l16-scope",
-              "previewable": false
-            },
-            {
-              "label": "12-29 官方复习指导 PDF",
-              "kind": "local",
-              "resourceId": "py-review-guide",
-              "previewable": false
-            },
-            {
-              "label": "Python 精简课件索引 (164页)",
-              "kind": "local",
-              "resourceId": "py-slides-trim-idx",
-              "previewable": true
-            },
-            {
-              "label": "Python 精简冲刺版目录",
-              "kind": "local",
-              "resourceId": "py-slides-trim-dir",
-              "previewable": false
-            },
-            {
-              "label": "阶段测四·理论 42题",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/source/cc98_sr_s4_theory"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d02-py1-s1",
-              "time": "22:30-22:45",
-              "text": "对照官方删节表，标记 PTA 历史错题和阶段测四新错题的考查范围。"
-            },
-            {
-              "id": "d02-py1-s2",
-              "time": "22:45-23:10",
-              "text": "手推易错输出，用最小输入复现错误并记录原因。"
-            }
-          ],
-          "check": "列出仍需练习的知识点和对应例题。",
-          "trap": ""
-        },
-        {
           "id": "d08-py-ch-extra",
           "subject": "py",
           "slot": "evening",
@@ -3786,9 +3430,54 @@
       "date": "2027-01-04",
       "weekday": "周一",
       "phase": "黄金夯实期",
-      "theme": "LDSDT 现场展示、CV 真题、TOC 上下文无关语言与 CN、OS 计算",
-      "alert": "补 12-31 周四课。09:40 到场调试，10:00 开始展示。",
+      "theme": "毛概简答、CV 推导与真题、LDSDT 现场展示、CN 网络层",
+      "alert": "09:40 到场调试，10:00 开始展示。午休 12:25–13:10，晚餐 18:20–19:10。",
       "tasks": [
+        {
+          "id": "d07-mg3",
+          "subject": "mg",
+          "slot": "morning",
+          "time": "06:35-07:55",
+          "buffer": "",
+          "hours": 1.3,
+          "title": "毛概肖 1000 第 151–300 题与第 2、3 章简答",
+          "detail": "从题段中选高频易混题，抽背简答和辨析 1–12。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "校内思政刷题器",
+              "kind": "exercise",
+              "url": "https://study.zjueva.net"
+            },
+            {
+              "label": "02 主观题高频必背",
+              "kind": "local",
+              "resourceId": "mg-essay",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d07-mg3-s1",
+              "time": "06:35-07:10",
+              "text": "限时筛做肖 1000 第 151–300 题中的易错项，回查教材原句。"
+            },
+            {
+              "id": "d07-mg3-s2",
+              "time": "07:10-07:35",
+              "text": "遮住答案复述第 2、3 章简答，补齐关键词。"
+            },
+            {
+              "id": "d07-mg3-s3",
+              "time": "07:35-07:55",
+              "text": "口答辨析 1–12，给拿不准的论据加星。"
+            }
+          ],
+          "check": "能说出两章简答要点，给出辨析结论和依据。",
+          "trap": ""
+        },
         {
           "id": "d06-cv-qa",
           "subject": "cv",
@@ -3889,83 +3578,66 @@
           "trap": ""
         },
         {
-          "id": "d07-toc3",
-          "subject": "toc",
+          "id": "d03-cn4",
+          "subject": "cn",
           "slot": "afternoon",
-          "time": "13:20-16:15",
+          "time": "13:10-16:40",
           "buffer": "",
-          "hours": 2.9,
-          "title": "TOC Ch3 · CFL、PDA 与强版泵引理",
-          "detail": "读精简课件，练习文法转换与 Lemma 3.4.1 证明。",
+          "hours": 3.5,
+          "title": "CN Ch4 网络层（上）· CIDR、分片与路由",
+          "detail": "精读笔记，难点查精简 PPT，再做浙大 Ch4 核心题。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "TOC 核心真题 (114)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
-            },
-            {
-              "label": "证明自测卡 (18)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/cards"
-            },
-            {
-              "label": "Obsidian TOC Ch3",
+              "label": "Obsidian CN Ch4",
               "kind": "local",
-              "resourceId": "toc-obs-3",
+              "resourceId": "cn-obs-4",
               "previewable": true
             },
             {
-              "label": "顾实 Ch3 精简课件",
+              "label": "韩劲松 Ch5 精简 PPT (195页)",
               "kind": "local",
-              "resourceId": "toc-trim-ch3",
+              "resourceId": "cn-trim-5",
               "previewable": false
             },
             {
-              "label": "顾实 L11 强版泵引理 (回放 00:03:40-00:14:48)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87047&sub_id=2000100",
-              "ts": "回放 00:03:40-00:14:48"
-            },
-            {
-              "label": "26-27 郑乾 40题",
-              "kind": "local",
-              "resourceId": "toc-zq-40",
-              "previewable": false
+              "label": "CN Ch4 浙大 72 题直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=zju"
             }
           ],
           "subtasks": [
             {
-              "id": "d07-toc3-s1",
-              "time": "13:20-14:10",
-              "text": "写一组 CFG 产生式，画对应 PDA 的入栈和出栈过程。"
+              "id": "d03-cn4-s1",
+              "time": "13:10-14:10",
+              "text": "对照笔记画 IPv4 首部，查 PPT 理清子网划分与最长前缀匹配。"
             },
             {
-              "id": "d07-toc3-s2",
-              "time": "14:10-14:50",
-              "text": "对照原书写 Lemma 3.4.1 的前提、构造与结论。"
+              "id": "d03-cn4-s2",
+              "time": "14:10-15:00",
+              "text": "手算 CIDR 聚合与分片，标出总长度、MF 和偏移。"
             },
             {
-              "id": "d07-toc3-s3",
-              "time": "14:50-15:40",
-              "text": "用强版 CFL 泵引理写反证，核对 |vxy|≤n 和非空条件。"
+              "id": "d03-cn4-s3",
+              "time": "15:00-16:10",
+              "text": "限时做浙大路由、分片和地址计算题。"
             },
             {
-              "id": "d07-toc3-s4",
-              "time": "15:40-16:15",
-              "text": "做真题，检查分解是否覆盖所有情形。"
+              "id": "d03-cn4-s4",
+              "time": "16:10-16:40",
+              "text": "遮住答案重算错题，标出单位和掩码错误。"
             }
           ],
-          "check": "能写出强版条件 |vxy|≤n 并说明分解的量词。",
+          "check": "能从地址算出前缀范围，独立列出分片表和下一跳。",
           "trap": ""
         },
         {
           "id": "d09-cv6",
           "subject": "cv",
           "slot": "afternoon",
-          "time": "16:25-18:00",
+          "time": "16:45-18:20",
           "buffer": "",
           "hours": 1.6,
           "title": "CV 2020–2023 高频真题闭卷手写",
@@ -3990,12 +3662,12 @@
           "subtasks": [
             {
               "id": "d09-cv6-s1",
-              "time": "16:25-17:30",
+              "time": "16:45-17:50",
               "text": "限时写几何、特征、光流和网络计算题，保留推导过程。"
             },
             {
               "id": "d09-cv6-s2",
-              "time": "17:30-18:00",
+              "time": "17:50-18:20",
               "text": "对照详解标出失分点，重画缺失的辅助线。"
             }
           ],
@@ -4003,92 +3675,53 @@
           "trap": ""
         },
         {
-          "id": "d09-cn5-408",
+          "id": "d07-cn4-408",
           "subject": "cn",
           "slot": "evening",
-          "time": "18:55-21:10",
+          "time": "19:10-22:50",
           "buffer": "",
-          "hours": 2.3,
-          "title": "CN Ch5 传输层（下）· 408 与 Reno、RTT 综合手算",
-          "detail": "精刷 60–70 道高频题，区分快速恢复和超时。",
+          "hours": 3.7,
+          "title": "CN Ch4 网络层（下）· 408 高频计算",
+          "detail": "限时精刷 80–100 题，重点核对 CIDR 与 IPv4 的 1B、4B、8B 单位。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "CN Ch5 408 题库",
+              "label": "CN Ch4 408 题库",
               "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=core"
+              "url": "https://dou307.github.io/cn-exercises/#/practice/4?pool=core"
             },
             {
-              "label": "Obsidian CN Ch5",
+              "label": "Obsidian CN Ch4",
               "kind": "local",
-              "resourceId": "cn-obs-5",
+              "resourceId": "cn-obs-4",
               "previewable": true
             }
           ],
           "subtasks": [
             {
-              "id": "d09-cn5-408-s1",
-              "time": "18:55-20:10",
-              "text": "限时做 60–70 道 TCP、UDP 和滑动窗口题。"
+              "id": "d07-cn4-408-s1",
+              "time": "19:10-19:45",
+              "text": "手算 CIDR 地址范围和聚合，按最长前缀选路。"
             },
             {
-              "id": "d09-cn5-408-s2",
-              "time": "20:10-20:50",
-              "text": "手画 Reno 窗口曲线，逐轮算平滑 RTT 与超时值。"
+              "id": "d07-cn4-408-s2",
+              "time": "19:45-20:25",
+              "text": "列分片表，分别按 1B 总长度、4B 首部长度、8B 偏移换算。"
             },
             {
-              "id": "d09-cn5-408-s3",
-              "time": "20:50-21:10",
-              "text": "重做错题，核对重复 ACK 和完整 ACK 的时刻。"
+              "id": "d07-cn4-408-s3",
+              "time": "20:25-22:20",
+              "text": "限时选做 80–100 道高频题，标记犹豫题。"
+            },
+            {
+              "id": "d07-cn4-408-s4",
+              "time": "22:20-22:50",
+              "text": "复算错题，逐项核对 MTU、末片和偏移。"
             }
           ],
-          "check": "能按事件写出 cwnd、ssthresh 和 RTT 的变化。",
-          "trap": ""
-        },
-        {
-          "id": "d09-os-mem408",
-          "subject": "os",
-          "slot": "evening",
-          "time": "21:15-23:15",
-          "buffer": "",
-          "hours": 2.0,
-          "title": "OS 内存与虚存 · 408 高频题",
-          "detail": "精选 70–80 题，重点练页表、TLB、EAT 和页面置换。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "OS Ch9 408 (99)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=408"
-            },
-            {
-              "label": "OS Ch10 408 (67)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=408"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d09-os-mem408-s1",
-              "time": "21:15-22:40",
-              "text": "限时做 70–80 道内存与虚存高频题，标记不确定的选项。"
-            },
-            {
-              "id": "d09-os-mem408-s2",
-              "time": "22:40-23:05",
-              "text": "手算多级页表与 EAT，重画易错置换序列。"
-            },
-            {
-              "id": "d09-os-mem408-s3",
-              "time": "23:05-23:15",
-              "text": "归纳错因，标出需要写入 A4 的条件。"
-            }
-          ],
-          "check": "能从命中率推算 EAT，并按访问序列复核缺页次数。",
+          "check": "能独立重算错题并说明三个长度单位的区别。",
           "trap": ""
         },
         {
@@ -4132,14 +3765,14 @@
       "date": "2027-01-05",
       "weekday": "周二",
       "phase": "黄金夯实期",
-      "theme": "补课确认、CN 应用与安全、TOC 图灵机、Python 阶段测四、OS 文件与毛概",
-      "alert": "补 01-01 周五课，08:00 核实出勤要求。",
+      "theme": "补课确认、毛概辨析、TOC 图灵机、CN 传输层与 OS 调度同步",
+      "alert": "07:00 确认飞盘、B/S 和 LDSDT 出勤要求。午休 12:15–13:05，晚餐 18:25–19:15。",
       "tasks": [
         {
           "id": "d10-makeup-check",
           "subject": "ldsdt",
           "slot": "morning",
-          "time": "08:00-08:15",
+          "time": "07:00-07:15",
           "buffer": "",
           "hours": 0.3,
           "title": "核实补周五课出勤 · B/S、飞盘与 LDSDT 实验",
@@ -4151,12 +3784,12 @@
           "subtasks": [
             {
               "id": "d10-makeup-check-s1",
-              "time": "08:00-08:08",
+              "time": "07:00-07:08",
               "text": "查飞盘结课通知，核实 B/S 文档及录屏已交、10:00 免现场展示的条件。"
             },
             {
               "id": "d10-makeup-check-s2",
-              "time": "08:08-08:15",
+              "time": "07:08-07:15",
               "text": "确认 14:15 LDSDT 实验是否结课，记录仍需出勤的时间地点。"
             }
           ],
@@ -4164,12 +3797,565 @@
           "trap": ""
         },
         {
+          "id": "d09-mg4",
+          "subject": "mg",
+          "slot": "morning",
+          "time": "07:20-08:50",
+          "buffer": "",
+          "hours": 1.5,
+          "title": "毛概五师互证范围、导论及第 1、4、6 章简答",
+          "detail": "核对五师互证六章主观范围（含王立伟 87647 L15 与 01-04 末课），抽背简答与辨析 13–26。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "赵永帅 12-27 期末范围 (1页)",
+              "kind": "local",
+              "resourceId": "mg-zys-1227",
+              "previewable": false
+            },
+            {
+              "label": "王立伟 87647 L15 五师互证 (回放 00:16:01-00:29:40)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87647&sub_id=2016715",
+              "ts": "回放 00:16:01-00:29:40"
+            },
+            {
+              "label": "陶俊怡 01-04 末课 (01-04回放)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87919&sub_id=2018214",
+              "ts": "01-04回放"
+            },
+            {
+              "label": "02 主观题高频必背",
+              "kind": "local",
+              "resourceId": "mg-essay",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d09-mg4-s1",
+              "time": "07:20-07:35",
+              "text": "对照五师互证六章范围（含王立伟 87647 L15 回放与 01-04 末课）和本班范围单，确认无新增要求。"
+            },
+            {
+              "id": "d09-mg4-s2",
+              "time": "07:35-08:20",
+              "text": "遮答案复述导论及第 1、4、6 章简答，查漏关键词。"
+            },
+            {
+              "id": "d09-mg4-s3",
+              "time": "08:20-08:50",
+              "text": "口答辨析 13–26（含海宁卷新增 25–26 题），按教材措辞订正。"
+            }
+          ],
+          "check": "能按题目列出关键词并给出辨析依据。",
+          "trap": ""
+        },
+        {
+          "id": "d08-toc4",
+          "subject": "toc",
+          "slot": "morning",
+          "time": "08:55-12:15",
+          "buffer": "",
+          "hours": 3.3,
+          "title": "TOC Ch4 · 图灵机、UTM 与原始递归、μ-递归",
+          "detail": "练习机器构造，整理白名单定理的证明骨架。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "TOC 核心真题 (114)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
+            },
+            {
+              "label": "UTM/NTM 自测卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
+            {
+              "label": "Obsidian TOC Ch4",
+              "kind": "local",
+              "resourceId": "toc-obs-4",
+              "previewable": true
+            },
+            {
+              "label": "顾实 Ch4 精简课件",
+              "kind": "local",
+              "resourceId": "toc-trim-ch4",
+              "previewable": false
+            },
+            {
+              "label": "金小刚 L15 UTM+停机 (回放 00:41:18-01:29:00)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=65571&sub_id=1453879",
+              "ts": "回放 00:41:18-01:29:00"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d08-toc4-s1",
+              "time": "08:55-09:55",
+              "text": "精读 Ch4，画图灵机配置转换并口述 UTM 模拟过程。"
+            },
+            {
+              "id": "d08-toc4-s2",
+              "time": "09:55-10:55",
+              "text": "对照原书写多带与单带模拟、无限制文法与 R.E. 等价的证明骨架。"
+            },
+            {
+              "id": "d08-toc4-s3",
+              "time": "10:55-11:40",
+              "text": "用函数例题比较原始递归与 μ-递归的终止条件。"
+            },
+            {
+              "id": "d08-toc4-s4",
+              "time": "11:40-12:15",
+              "text": "做构造题，复查输入编码、停机条件与时间界。"
+            }
+          ],
+          "check": "能写出多带模拟的时间界，区分两类递归函数。",
+          "trap": ""
+        },
+        {
+          "id": "d04-cn5",
+          "subject": "cn",
+          "slot": "afternoon",
+          "time": "13:05-16:05",
+          "buffer": "",
+          "hours": 3.0,
+          "title": "CN Ch5 传输层（上）· 笔记与浙大 51 题",
+          "detail": "画 TCP 状态图，手算拥塞窗口和往返时间。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian CN Ch5",
+              "kind": "local",
+              "resourceId": "cn-obs-5",
+              "previewable": true
+            },
+            {
+              "label": "韩劲松 Ch6 精简 PPT (179页)",
+              "kind": "local",
+              "resourceId": "cn-trim-6",
+              "previewable": false
+            },
+            {
+              "label": "CN Ch5 浙大 51 题直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=zju"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d04-cn5-s1",
+              "time": "13:05-13:50",
+              "text": "精读 Ch5，对照 PPT 画 TCP 建连、释放与序号变化。"
+            },
+            {
+              "id": "d04-cn5-s2",
+              "time": "13:50-14:35",
+              "text": "手算 Reno 窗口、RTT 更新与超时重传。"
+            },
+            {
+              "id": "d04-cn5-s3",
+              "time": "14:35-15:45",
+              "text": "做浙大 Ch5 51 题，标记时序与窗口题。"
+            },
+            {
+              "id": "d04-cn5-s4",
+              "time": "15:45-16:05",
+              "text": "按事件重画错题的窗口曲线。"
+            }
+          ],
+          "check": "能解释三次重复 ACK 与超时对窗口的不同影响。",
+          "trap": ""
+        },
+        {
+          "id": "d09-cn5-408",
+          "subject": "cn",
+          "slot": "afternoon",
+          "time": "16:10-18:25",
+          "buffer": "",
+          "hours": 2.3,
+          "title": "CN Ch5 传输层（下）· 408 与 Reno、RTT 综合手算",
+          "detail": "精刷 60–70 道高频题，区分快速恢复和超时。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "CN Ch5 408 题库",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/practice/5?pool=core"
+            },
+            {
+              "label": "Obsidian CN Ch5",
+              "kind": "local",
+              "resourceId": "cn-obs-5",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d09-cn5-408-s1",
+              "time": "16:10-17:25",
+              "text": "限时做 60–70 道 TCP、UDP 和滑动窗口题。"
+            },
+            {
+              "id": "d09-cn5-408-s2",
+              "time": "17:25-18:05",
+              "text": "手画 Reno 窗口曲线，逐轮算平滑 RTT 与超时值。"
+            },
+            {
+              "id": "d09-cn5-408-s3",
+              "time": "18:05-18:25",
+              "text": "重做错题，核对重复 ACK 和完整 ACK 的时刻。"
+            }
+          ],
+          "check": "能按事件写出 cwnd、ssthresh 和 RTT 的变化。",
+          "trap": ""
+        },
+        {
+          "id": "d03-os3",
+          "subject": "os",
+          "slot": "evening",
+          "time": "19:15-23:00",
+          "buffer": "",
+          "hours": 3.8,
+          "title": "OS Ch5–8（上）· 调度、同步与死锁",
+          "detail": "读章节笔记，手推典型算法，精练浙大 Ch5–8 题。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian OS Ch5",
+              "kind": "local",
+              "resourceId": "os-obs-5",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch6",
+              "kind": "local",
+              "resourceId": "os-obs-6",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch7",
+              "kind": "local",
+              "resourceId": "os-obs-7",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch8",
+              "kind": "local",
+              "resourceId": "os-obs-8",
+              "previewable": true
+            },
+            {
+              "label": "伍赛 Ch5 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-5",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch6 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-6",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch7 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-7",
+              "previewable": false
+            },
+            {
+              "label": "OS Ch5 浙大 (35)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=zju"
+            },
+            {
+              "label": "OS Ch6 浙大 (25)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=zju"
+            },
+            {
+              "label": "OS Ch7 浙大 (15)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=zju"
+            },
+            {
+              "label": "OS Ch8 浙大 (12)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=zju"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-os3-s1",
+              "time": "19:15-20:05",
+              "text": "读 Ch5，画带 I/O 阻塞的调度图，计算 WT、TAT 和 RT。"
+            },
+            {
+              "id": "d03-os3-s2",
+              "time": "20:05-21:05",
+              "text": "对照 Ch6–7 写生产者消费者与可复用屏障，检查互斥顺序。"
+            },
+            {
+              "id": "d03-os3-s3",
+              "time": "21:05-21:45",
+              "text": "读 Ch8，算银行家算法 Need 矩阵与安全序列。"
+            },
+            {
+              "id": "d03-os3-s4",
+              "time": "21:45-23:00",
+              "text": "做浙大调度、同步与死锁核心题，重写出错的图或伪代码。"
+            }
+          ],
+          "check": "能画甘特图、写信号量顺序并求出安全序列。",
+          "trap": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "周三",
+      "phase": "考前封顶决战",
+      "theme": "OS 同步与死锁、CV 两套真题与订正、毛概论述、CN 应用与安全",
+      "alert": "两套 CV 真题各限时 90 分钟，午后按错因复测。午休 12:10–12:55，晚餐 18:20–19:10。",
+      "tasks": [
+        {
+          "id": "d07-os-proc408",
+          "subject": "os",
+          "slot": "morning",
+          "time": "06:50-08:35",
+          "buffer": "",
+          "hours": 1.8,
+          "title": "OS 进程、同步与死锁 · 408 高频题",
+          "detail": "限时精刷 60–75 题，复盘调度、信号量和安全序列。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "OS Ch5 408 (57)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=5&bank=408"
+            },
+            {
+              "label": "OS Ch6 408 (53)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=6&bank=408"
+            },
+            {
+              "label": "OS Ch7 408 (28)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=7&bank=408"
+            },
+            {
+              "label": "OS Ch8 408 (46)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=8&bank=408"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d07-os-proc408-s1",
+              "time": "06:50-08:05",
+              "text": "按薄弱点限时做 60–75 道 408 高频选择题，标出计算题。"
+            },
+            {
+              "id": "d07-os-proc408-s2",
+              "time": "08:05-08:35",
+              "text": "重画进程状态或资源分配图，核对信号量顺序和死锁条件。"
+            }
+          ],
+          "check": "能重做错题并指出出错的调度时刻或资源条件。",
+          "trap": ""
+        },
+        {
+          "id": "d11-cv-mock1",
+          "subject": "cv",
+          "slot": "morning",
+          "time": "08:40-12:10",
+          "buffer": "",
+          "hours": 3.5,
+          "title": "CV 2024、2025 两套真题限时闭卷与批改",
+          "detail": "两卷各限时 90 分钟，按题标记失分原因。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "历年回忆卷题干",
+              "kind": "local",
+              "resourceId": "cv-exams",
+              "previewable": true
+            },
+            {
+              "label": "真题满分详解",
+              "kind": "local",
+              "resourceId": "cv-solutions",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d11-cv-mock1-s1",
+              "time": "08:40-10:10",
+              "text": "闭卷完成 2024 卷，保留全部图示和推导。"
+            },
+            {
+              "id": "d11-cv-mock1-s2",
+              "time": "10:10-11:40",
+              "text": "闭卷完成 2025 卷，记录超时或停顿的题。"
+            },
+            {
+              "id": "d11-cv-mock1-s3",
+              "time": "11:40-12:10",
+              "text": "对照详解批改，按概念、计算、图示归类。"
+            }
+          ],
+          "check": "两份完整答卷均有批改记录和待补题号。",
+          "trap": ""
+        },
+        {
+          "id": "d11-cv-patch",
+          "subject": "cv",
+          "slot": "afternoon",
+          "time": "12:55-15:25",
+          "buffer": "",
+          "hours": 2.5,
+          "title": "CV 错题清零、高频简答与 17_TrainingTips",
+          "detail": "先重做两卷错题，再查精简课件补简答依据。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "CV 考前速查清单",
+              "kind": "local",
+              "resourceId": "cv-obs-cheat",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian CV Ch10",
+              "kind": "local",
+              "resourceId": "cv-obs-10",
+              "previewable": true
+            },
+            {
+              "label": "PPT 16 Attention 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-16",
+              "previewable": false
+            },
+            {
+              "label": "PPT 17 TrainingTips 精简版",
+              "kind": "local",
+              "resourceId": "cv-trim-17",
+              "previewable": false
+            },
+            {
+              "label": "CV PPT 速查索引",
+              "kind": "local",
+              "resourceId": "cv-slides-trim-idx",
+              "previewable": true
+            },
+            {
+              "label": "2022 核心背诵17页",
+              "kind": "local",
+              "resourceId": "cv-note-2022",
+              "previewable": false
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d11-cv-patch-s1",
+              "time": "12:55-14:05",
+              "text": "遮住批注重做上午错题，检查推导条件和单位。"
+            },
+            {
+              "id": "d11-cv-patch-s2",
+              "time": "14:05-14:45",
+              "text": "口答检测、分割、BN 和 Attention 高频简答。"
+            },
+            {
+              "id": "d11-cv-patch-s3",
+              "time": "14:45-15:25",
+              "text": "查 17_TrainingTips，补齐训练技巧及适用条件，回测薄弱项。"
+            }
+          ],
+          "check": "错题可独立重做，高频简答能写齐得分点。",
+          "trap": ""
+        },
+        {
+          "id": "d11-mg5",
+          "subject": "mg",
+          "slot": "afternoon",
+          "time": "15:30-18:20",
+          "buffer": "",
+          "hours": 2.8,
+          "title": "毛概 9 大论述母题与前 3 套真题精校",
+          "detail": "按题干列论点和材料，核对客观题错项。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "陈晓伟 12-28 全题型样卷 (6页)",
+              "kind": "local",
+              "resourceId": "mg-cxw-1228",
+              "previewable": false
+            },
+            {
+              "label": "02 主观题高频必背",
+              "kind": "local",
+              "resourceId": "mg-essay",
+              "previewable": true
+            },
+            {
+              "label": "03 6学期真题精校",
+              "kind": "local",
+              "resourceId": "mg-exams",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d11-mg5-s1",
+              "time": "15:30-16:40",
+              "text": "默写 9 道母题的中心论点、分论点和材料依据。"
+            },
+            {
+              "id": "d11-mg5-s2",
+              "time": "16:40-17:45",
+              "text": "过前 3 套真题，限时做客观题，主观题列答题框架。"
+            },
+            {
+              "id": "d11-mg5-s3",
+              "time": "17:45-18:20",
+              "text": "对照精校答案改错，重写漏答的小问。"
+            }
+          ],
+          "check": "每道母题有提纲，能区分相近概念的教材措辞。",
+          "trap": ""
+        },
+        {
           "id": "d06-cn67",
           "subject": "cn",
-          "slot": "morning",
-          "time": "08:15-11:55",
+          "slot": "evening",
+          "time": "19:10-22:40",
           "buffer": "",
-          "hours": 3.7,
+          "hours": 3.5,
           "title": "CN Ch6–7 · 应用层、安全与 SDN",
           "detail": "读章节笔记，手算 RSA 和 Base64，画先签后加密流程，做浙大题。",
           "priority": "must",
@@ -4219,767 +4405,26 @@
           "subtasks": [
             {
               "id": "d06-cn67-s1",
-              "time": "08:15-09:15",
+              "time": "19:10-20:05",
               "text": "对照 Ch6 梳理 DNS、HTTP 与邮件协议，手算 RTT 和 Base64 编码。"
             },
             {
               "id": "d06-cn67-s2",
-              "time": "09:15-10:05",
+              "time": "20:05-20:55",
               "text": "用课程例题练 RSA 加解密，画先签后加密与接收方验证流程。"
             },
             {
               "id": "d06-cn67-s3",
-              "time": "10:05-10:35",
+              "time": "20:55-21:20",
               "text": "读 SDN 图解，区分控制平面、数据平面和 OpenFlow。"
             },
             {
               "id": "d06-cn67-s4",
-              "time": "10:35-11:55",
+              "time": "21:20-22:40",
               "text": "做浙大 Ch6–7 高频题，复算错题并回查端口表。"
             }
           ],
           "check": "能验算编码结果，说明密钥使用顺序和 SDN 两个平面的职责。",
-          "trap": ""
-        },
-        {
-          "id": "d08-toc4",
-          "subject": "toc",
-          "slot": "afternoon",
-          "time": "13:00-16:20",
-          "buffer": "",
-          "hours": 3.3,
-          "title": "TOC Ch4 · 图灵机、UTM 与原始递归、μ-递归",
-          "detail": "练习机器构造，整理白名单定理的证明骨架。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "TOC 核心真题 (114)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/bank/core"
-            },
-            {
-              "label": "UTM/NTM 自测卡",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/cards"
-            },
-            {
-              "label": "Obsidian TOC Ch4",
-              "kind": "local",
-              "resourceId": "toc-obs-4",
-              "previewable": true
-            },
-            {
-              "label": "顾实 Ch4 精简课件",
-              "kind": "local",
-              "resourceId": "toc-trim-ch4",
-              "previewable": false
-            },
-            {
-              "label": "金小刚 L15 UTM+停机 (回放 00:41:18-01:29:00)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=65571&sub_id=1453879",
-              "ts": "回放 00:41:18-01:29:00"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d08-toc4-s1",
-              "time": "13:00-14:00",
-              "text": "精读 Ch4，画图灵机配置转换并口述 UTM 模拟过程。"
-            },
-            {
-              "id": "d08-toc4-s2",
-              "time": "14:00-15:00",
-              "text": "对照原书写多带与单带模拟、无限制文法与 R.E. 等价的证明骨架。"
-            },
-            {
-              "id": "d08-toc4-s3",
-              "time": "15:00-15:45",
-              "text": "用函数例题比较原始递归与 μ-递归的终止条件。"
-            },
-            {
-              "id": "d08-toc4-s4",
-              "time": "15:45-16:20",
-              "text": "做构造题，复查输入编码、停机条件与时间界。"
-            }
-          ],
-          "check": "能写出多带模拟的时间界，区分两类递归函数。",
-          "trap": ""
-        },
-        {
-          "id": "d03-py2",
-          "subject": "py",
-          "slot": "afternoon",
-          "time": "16:30-18:00",
-          "buffer": "",
-          "hours": 1.5,
-          "title": "Python 沈睿阶段测四 · 42 道理论与 5 道实验",
-          "detail": "限时做理论题，逐题检查实验思路，重跑失分代码。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "阶段测四·理论 42题",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/source/cc98_sr_s4_theory"
-            },
-            {
-              "label": "阶段测四·实验 5题",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/source/cc98_exp_sr_s4"
-            },
-            {
-              "label": "沈睿 L16 阶段测四讲评 (回放 00:56:29-01:30:40)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86924&sub_id=2016128",
-              "ts": "回放 00:56:29-01:30:40"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-py2-s1",
-              "time": "16:30-17:10",
-              "text": "独立作答 42 道理论题，标出输出判断和易混方法。"
-            },
-            {
-              "id": "d03-py2-s2",
-              "time": "17:10-17:45",
-              "text": "过 5 道实验题的输入输出与算法，优先重写失败代码。"
-            },
-            {
-              "id": "d03-py2-s3",
-              "time": "17:45-18:00",
-              "text": "对照讲评复测边界，补充错题记录。"
-            }
-          ],
-          "check": "能解释理论错项，实验错误都有复现输入。",
-          "trap": ""
-        },
-        {
-          "id": "d05-os5",
-          "subject": "os",
-          "slot": "evening",
-          "time": "18:55-21:15",
-          "buffer": "",
-          "hours": 2.3,
-          "title": "OS Ch11–15 · 磁盘、I/O 与文件系统",
-          "detail": "精读笔记与课件图示，做浙大 Ch11–15 共 54 题。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Obsidian OS Ch11",
-              "kind": "local",
-              "resourceId": "os-obs-11",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch12",
-              "kind": "local",
-              "resourceId": "os-obs-12",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch13",
-              "kind": "local",
-              "resourceId": "os-obs-13",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch14",
-              "kind": "local",
-              "resourceId": "os-obs-14",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian OS Ch15",
-              "kind": "local",
-              "resourceId": "os-obs-15",
-              "previewable": true
-            },
-            {
-              "label": "伍赛 Ch10 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-10",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch11 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-11",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch12 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-12",
-              "previewable": false
-            },
-            {
-              "label": "伍赛 Ch13 精简 PDF",
-              "kind": "local",
-              "resourceId": "os-trim-13",
-              "previewable": false
-            },
-            {
-              "label": "OS Ch11 浙大 (11)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=zju"
-            },
-            {
-              "label": "OS Ch12 浙大 (4)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=zju"
-            },
-            {
-              "label": "OS Ch13 浙大 (12)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=zju"
-            },
-            {
-              "label": "OS Ch14 浙大 (21)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=zju"
-            },
-            {
-              "label": "OS Ch15 浙大 (6)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=15&bank=zju"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d05-os5-s1",
-              "time": "18:55-19:30",
-              "text": "画磁盘调度路径，比较 SCAN、LOOK 和循环变体。"
-            },
-            {
-              "id": "d05-os5-s2",
-              "time": "19:30-20:10",
-              "text": "对照笔记梳理 I/O、目录与 inode 索引，手算访盘次数。"
-            },
-            {
-              "id": "d05-os5-s3",
-              "time": "20:10-21:00",
-              "text": "做浙大 54 题，标出 RAID、FAT 与文件索引错项。"
-            },
-            {
-              "id": "d05-os5-s4",
-              "time": "21:00-21:15",
-              "text": "复算出错的块数和容量单位。"
-            }
-          ],
-          "check": "能算磁头移动距离、文件容量和访问次数。",
-          "trap": ""
-        },
-        {
-          "id": "d09-mg4",
-          "subject": "mg",
-          "slot": "evening",
-          "time": "21:25-22:55",
-          "buffer": "",
-          "hours": 1.5,
-          "title": "毛概五师互证范围、导论及第 1、4、6 章简答",
-          "detail": "核对五师互证六章主观范围（含王立伟 87647 L15 与 01-04 末课），抽背简答与辨析 13–26。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "赵永帅 12-27 期末范围 (1页)",
-              "kind": "local",
-              "resourceId": "mg-zys-1227",
-              "previewable": false
-            },
-            {
-              "label": "王立伟 87647 L15 五师互证 (回放 00:16:01-00:29:40)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87647&sub_id=2016715",
-              "ts": "回放 00:16:01-00:29:40"
-            },
-            {
-              "label": "陶俊怡 01-04 末课 (01-04回放)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87919&sub_id=2018214",
-              "ts": "01-04回放"
-            },
-            {
-              "label": "02 主观题高频必背",
-              "kind": "local",
-              "resourceId": "mg-essay",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d09-mg4-s1",
-              "time": "21:25-21:40",
-              "text": "对照五师互证六章范围（含王立伟 87647 L15 回放与 01-04 末课）和本班范围单，确认无新增要求。"
-            },
-            {
-              "id": "d09-mg4-s2",
-              "time": "21:40-22:25",
-              "text": "遮答案复述导论及第 1、4、6 章简答，查漏关键词。"
-            },
-            {
-              "id": "d09-mg4-s3",
-              "time": "22:25-22:55",
-              "text": "口答辨析 13–26（含海宁卷新增 25–26 题），按教材措辞订正。"
-            }
-          ],
-          "check": "能按题目列出关键词并给出辨析依据。",
-          "trap": ""
-        },
-        {
-          "id": "d10-cn6-408",
-          "subject": "cn",
-          "slot": "evening",
-          "time": "选刷",
-          "buffer": "",
-          "hours": 2.0,
-          "title": "CN Ch6 应用层 · 408 选刷",
-          "detail": "从 DNS、HTTP 和邮件协议中选薄弱项。",
-          "priority": "flex",
-          "tier": "extra",
-          "tag": "408 选刷",
-          "actions": [
-            {
-              "label": "CN Ch6 408 直刷 (78)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/practice/6?pool=core"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d10-cn6-408-s1",
-              "time": "",
-              "text": "按易错协议选题，画出请求时序。"
-            },
-            {
-              "id": "d10-cn6-408-s2",
-              "time": "",
-              "text": "复算 RTT，补记端口与连接复用条件。"
-            }
-          ],
-          "check": "能解释一次请求经历的查询与连接过程。",
-          "trap": "",
-          "order": 1
-        },
-        {
-          "id": "d10-os45-408",
-          "subject": "os",
-          "slot": "evening",
-          "time": "选刷",
-          "buffer": "",
-          "hours": 3.0,
-          "title": "OS 磁盘与文件系统 · 408 选刷",
-          "detail": "按需要加练磁盘调度、I/O 和 inode 计算。",
-          "priority": "flex",
-          "tier": "extra",
-          "tag": "408 选刷",
-          "actions": [
-            {
-              "label": "OS Ch11 408 (40)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=408"
-            },
-            {
-              "label": "OS Ch12 408 (75)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
-            },
-            {
-              "label": "OS Ch13 408 (46)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=408"
-            },
-            {
-              "label": "OS Ch14 408 (65)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d10-os45-408-s1",
-              "time": "",
-              "text": "选做调度和 I/O 题，画图核对移动方向。"
-            },
-            {
-              "id": "d10-os45-408-s2",
-              "time": "",
-              "text": "按块大小重算 inode 容量与访盘次数。"
-            },
-            {
-              "id": "d10-os45-408-s3",
-              "time": "",
-              "text": "用同类题复测错因。"
-            }
-          ],
-          "check": "能独立核对磁盘路径和索引块数量。",
-          "trap": "",
-          "order": 2
-        }
-      ]
-    },
-    {
-      "date": "2027-01-06",
-      "weekday": "周三",
-      "phase": "考前封顶决战",
-      "theme": "CV 两套真题与订正、TOC 归约、毛概论述、CN 和 OS 末课核对",
-      "alert": "晚间只回看与错题或考纲差异相关的片段。",
-      "tasks": [
-        {
-          "id": "d11-cv-mock1",
-          "subject": "cv",
-          "slot": "morning",
-          "time": "08:00-11:30",
-          "buffer": "",
-          "hours": 3.5,
-          "title": "CV 2024、2025 两套真题限时闭卷与批改",
-          "detail": "两卷各限时 90 分钟，按题标记失分原因。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "历年回忆卷题干",
-              "kind": "local",
-              "resourceId": "cv-exams",
-              "previewable": true
-            },
-            {
-              "label": "真题满分详解",
-              "kind": "local",
-              "resourceId": "cv-solutions",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d11-cv-mock1-s1",
-              "time": "08:00-09:30",
-              "text": "闭卷完成 2024 卷，保留全部图示和推导。"
-            },
-            {
-              "id": "d11-cv-mock1-s2",
-              "time": "09:30-11:00",
-              "text": "闭卷完成 2025 卷，记录超时或停顿的题。"
-            },
-            {
-              "id": "d11-cv-mock1-s3",
-              "time": "11:00-11:30",
-              "text": "对照详解批改，按概念、计算、图示归类。"
-            }
-          ],
-          "check": "两份完整答卷均有批改记录和待补题号。",
-          "trap": ""
-        },
-        {
-          "id": "d11-cv-patch",
-          "subject": "cv",
-          "slot": "afternoon",
-          "time": "12:40-15:10",
-          "buffer": "",
-          "hours": 2.5,
-          "title": "CV 错题清零、高频简答与 17_TrainingTips",
-          "detail": "先重做两卷错题，再查精简课件补简答依据。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "CV 考前速查清单",
-              "kind": "local",
-              "resourceId": "cv-obs-cheat",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian CV Ch10",
-              "kind": "local",
-              "resourceId": "cv-obs-10",
-              "previewable": true
-            },
-            {
-              "label": "PPT 16 Attention 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-16",
-              "previewable": false
-            },
-            {
-              "label": "PPT 17 TrainingTips 精简版",
-              "kind": "local",
-              "resourceId": "cv-trim-17",
-              "previewable": false
-            },
-            {
-              "label": "CV PPT 速查索引",
-              "kind": "local",
-              "resourceId": "cv-slides-trim-idx",
-              "previewable": true
-            },
-            {
-              "label": "2022 核心背诵17页",
-              "kind": "local",
-              "resourceId": "cv-note-2022",
-              "previewable": false
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d11-cv-patch-s1",
-              "time": "12:40-13:50",
-              "text": "遮住批注重做上午错题，检查推导条件和单位。"
-            },
-            {
-              "id": "d11-cv-patch-s2",
-              "time": "13:50-14:30",
-              "text": "口答检测、分割、BN 和 Attention 高频简答。"
-            },
-            {
-              "id": "d11-cv-patch-s3",
-              "time": "14:30-15:10",
-              "text": "查 17_TrainingTips，补齐训练技巧及适用条件，回测薄弱项。"
-            }
-          ],
-          "check": "错题可独立重做，高频简答能写齐得分点。",
-          "trap": ""
-        },
-        {
-          "id": "d09-toc5",
-          "subject": "toc",
-          "slot": "afternoon",
-          "time": "15:20-17:40",
-          "buffer": "",
-          "hours": 2.3,
-          "title": "TOC Ch5 · 不可判定性、归约与顾实 Quiz 2",
-          "detail": "写停机问题的对角线论证，用 10 道 Quiz 检查归约方向。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "Ch5 归约自测卡",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/cards"
-            },
-            {
-              "label": "Obsidian TOC Ch5",
-              "kind": "local",
-              "resourceId": "toc-obs-5",
-              "previewable": true
-            },
-            {
-              "label": "顾实 Ch5 精简课件",
-              "kind": "local",
-              "resourceId": "toc-trim-ch5",
-              "previewable": false
-            },
-            {
-              "label": "26-27 顾实 Quiz 2 (10题)",
-              "kind": "local",
-              "resourceId": "toc-gs-q2",
-              "previewable": false
-            },
-            {
-              "label": "郑乾 L15 归约分类 (回放 00:09:40-01:06:00)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87205&sub_id=2012639",
-              "ts": "回放 00:09:40-01:06:00"
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d09-toc5-s1",
-              "time": "15:20-16:05",
-              "text": "读 Ch5，复述可识别与可判定的区别，写停机对角线证明。"
-            },
-            {
-              "id": "d09-toc5-s2",
-              "time": "16:05-16:50",
-              "text": "手写一份映射归约，补上非法编码和非停机情况。"
-            },
-            {
-              "id": "d09-toc5-s3",
-              "time": "16:50-17:40",
-              "text": "闭卷做顾实 Quiz 2 共 10 题，对照讲解修正方向。"
-            }
-          ],
-          "check": "能明确写出源问题、构造、双向等价和结论。",
-          "trap": ""
-        },
-        {
-          "id": "d11-mg5",
-          "subject": "mg",
-          "slot": "evening",
-          "time": "18:40-21:30",
-          "buffer": "",
-          "hours": 2.8,
-          "title": "毛概 9 大论述母题与前 3 套真题精校",
-          "detail": "按题干列论点和材料，核对客观题错项。",
-          "priority": "must",
-          "tier": "core",
-          "tag": null,
-          "actions": [
-            {
-              "label": "陈晓伟 12-28 全题型样卷 (6页)",
-              "kind": "local",
-              "resourceId": "mg-cxw-1228",
-              "previewable": false
-            },
-            {
-              "label": "02 主观题高频必背",
-              "kind": "local",
-              "resourceId": "mg-essay",
-              "previewable": true
-            },
-            {
-              "label": "03 6学期真题精校",
-              "kind": "local",
-              "resourceId": "mg-exams",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d11-mg5-s1",
-              "time": "18:40-19:50",
-              "text": "默写 9 道母题的中心论点、分论点和材料依据。"
-            },
-            {
-              "id": "d11-mg5-s2",
-              "time": "19:50-20:55",
-              "text": "过前 3 套真题，限时做客观题，主观题列答题框架。"
-            },
-            {
-              "id": "d11-mg5-s3",
-              "time": "20:55-21:30",
-              "text": "对照精校答案改错，重写漏答的小问。"
-            }
-          ],
-          "check": "每道母题有提纲，能区分相近概念的教材措辞。",
-          "trap": ""
-        },
-        {
-          "id": "d03-zy",
-          "subject": "cn",
-          "slot": "evening",
-          "time": "21:35-22:25",
-          "buffer": "",
-          "hours": 0.8,
-          "title": "CN 高艺 L16、三班实录与 OS L30 样题核对",
-          "detail": "查 12-30 三班收官实录，核对 OS 21 组样题的薄弱点。",
-          "priority": "core",
-          "tier": "core",
-          "tag": "末课核对",
-          "actions": [
-            {
-              "label": "高艺 CN L16 (回放 00:42:22-02:23:53)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87042&sub_id=2016350",
-              "ts": "回放 00:42:22-02:23:53"
-            },
-            {
-              "label": "韩劲松 12-30 L16 总复习 (回放 01:52:09-02:32:18)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87579&sub_id=2016689",
-              "ts": "回放 01:52:09-02:32:18"
-            },
-            {
-              "label": "12-30 韩劲松及三班 L16 实录",
-              "kind": "local",
-              "resourceId": "cn-1230-recap",
-              "previewable": true
-            },
-            {
-              "label": "高艺 143页官方总复习 PDF",
-              "kind": "local",
-              "resourceId": "cn-gy-143p",
-              "previewable": false
-            },
-            {
-              "label": "12-29 高艺 L16 实录",
-              "kind": "local",
-              "resourceId": "cn-1229-gy",
-              "previewable": true
-            },
-            {
-              "label": "伍赛 OS L30 (回放 00:19:31-01:38:21)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86634&sub_id=2015940",
-              "ts": "回放 00:19:31-01:38:21"
-            },
-            {
-              "label": "12-29 伍赛 L30 精要",
-              "kind": "local",
-              "resourceId": "os-1229-l30",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d03-zy-s1",
-              "time": "21:35-22:00",
-              "text": "对照高艺 L16 和三班实录，核对 Reno、SDN 与英文术语。"
-            },
-            {
-              "id": "d03-zy-s2",
-              "time": "22:00-22:25",
-              "text": "扫伍赛 L30 的 21 组样题，标出不能独立作答的题型。"
-            }
-          ],
-          "check": "留下考纲差异与待补样题清单。",
-          "trap": ""
-        },
-        {
-          "id": "d09-os9",
-          "subject": "os",
-          "slot": "evening",
-          "time": "22:25-23:10",
-          "buffer": "",
-          "hours": 0.8,
-          "title": "OS 伍赛 01-04 L31 复习课与 A4 补充清单",
-          "detail": "按 L30 薄弱点定位末课回放，记录新增例题与公式。",
-          "priority": "core",
-          "tier": "core",
-          "tag": "末课核对",
-          "actions": [
-            {
-              "label": "伍赛 L31 最后复习课 (01-04回放)",
-              "kind": "zhiyun",
-              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86634&sub_id=2017754",
-              "ts": "01-04回放"
-            },
-            {
-              "label": "12-29 伍赛 L30 精要",
-              "kind": "local",
-              "resourceId": "os-1229-l30",
-              "previewable": true
-            },
-            {
-              "label": "OS PPT 索引与A4蓝图",
-              "kind": "local",
-              "resourceId": "os-slides-trim-idx",
-              "previewable": true
-            }
-          ],
-          "subtasks": [
-            {
-              "id": "d09-os9-s1",
-              "time": "22:25-22:55",
-              "text": "定位 L31 与薄弱题相关的片段，核对考查范围。"
-            },
-            {
-              "id": "d09-os9-s2",
-              "time": "22:55-23:10",
-              "text": "将公式、适用条件与例题按 A4 六面归类。"
-            }
-          ],
-          "check": "每条补充内容都有 A4 对应页和来源。",
           "trap": ""
         },
         {
@@ -5024,54 +4469,37 @@
           "order": 1
         },
         {
-          "id": "d06-os6",
-          "subject": "os",
+          "id": "d10-cn6-408",
+          "subject": "cn",
           "slot": "evening",
           "time": "选刷",
           "buffer": "",
           "hours": 2.0,
-          "title": "OS Ch12、14、15 补充题",
-          "detail": "按薄弱点选做 I/O、文件实现与文件系统题。",
+          "title": "CN Ch6 应用层 · 408 选刷",
+          "detail": "从 DNS、HTTP 和邮件协议中选薄弱项。",
           "priority": "flex",
           "tier": "extra",
-          "tag": "选刷",
+          "tag": "408 选刷",
           "actions": [
             {
-              "label": "Obsidian OS Ch14",
-              "kind": "local",
-              "resourceId": "os-obs-14",
-              "previewable": true
-            },
-            {
-              "label": "OS Ch14 408 (65)",
+              "label": "CN Ch6 408 直刷 (78)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
-            },
-            {
-              "label": "OS Ch12 408 (75)",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
-            },
-            {
-              "label": "Obsidian OS Ch15",
-              "kind": "local",
-              "resourceId": "os-obs-15",
-              "previewable": true
+              "url": "https://dou307.github.io/cn-exercises/#/practice/6?pool=core"
             }
           ],
           "subtasks": [
             {
-              "id": "d06-os6-s1",
+              "id": "d10-cn6-408-s1",
               "time": "",
-              "text": "从 Ch12、14、15 选一道概念题和代表性计算题。"
+              "text": "按易错协议选题，画出请求时序。"
             },
             {
-              "id": "d06-os6-s2",
+              "id": "d10-cn6-408-s2",
               "time": "",
-              "text": "画出文件块索引路径，核对每次读写开销并订正。"
+              "text": "复算 RTT，补记端口与连接复用条件。"
             }
           ],
-          "check": "能说明索引层数与 I/O 次数的关系。",
+          "check": "能解释一次请求经历的查询与连接过程。",
           "trap": "",
           "order": 2
         }
@@ -5081,14 +4509,14 @@
       "date": "2027-01-07",
       "weekday": "周四",
       "phase": "考前封顶决战",
-      "theme": "CV 白纸自测、CN 英文题、TOC 证明与毛概真题",
-      "alert": "17:30 核验 CV 作业回执，22:55 结束复习。",
+      "theme": "CV 白纸自测与课件查漏、OS 内存与虚存、毛概真题与阅卷规则",
+      "alert": "17:45 核验 CV 作业 FTP 回执，22:50 结束。午休 11:50–12:40，晚餐 18:00–18:50。",
       "tasks": [
         {
           "id": "d12-cv-final1",
           "subject": "cv",
           "slot": "morning",
-          "time": "08:00-11:20",
+          "time": "06:35-09:55",
           "buffer": "",
           "hours": 3.3,
           "title": "CV 白纸盲默 · 7 项推导、5 张图与 4 类数值题",
@@ -5119,22 +4547,22 @@
           "subtasks": [
             {
               "id": "d12-cv-final1-s1",
-              "time": "08:00-09:15",
+              "time": "06:35-07:50",
               "text": "默写 Harris、RANSAC、高斯可分离、Hough、标定约束、光流和 PCA 推导。"
             },
             {
               "id": "d12-cv-final1-s2",
-              "time": "09:15-10:00",
+              "time": "07:50-08:35",
               "text": "画景深、FOV、双目、结构光和迭代 LK 图，标明变量。"
             },
             {
               "id": "d12-cv-final1-s3",
-              "time": "10:00-10:55",
+              "time": "08:35-09:30",
               "text": "手算 BP、CNN、BN 和 Self-Attention 代表题。"
             },
             {
               "id": "d12-cv-final1-s4",
-              "time": "10:55-11:20",
+              "time": "09:30-09:55",
               "text": "对照清单补漏，遮住提示再写一次。"
             }
           ],
@@ -5144,8 +4572,8 @@
         {
           "id": "d12-cv-final2",
           "subject": "cv",
-          "slot": "afternoon",
-          "time": "12:30-14:15",
+          "slot": "morning",
+          "time": "10:05-11:50",
           "buffer": "",
           "hours": 1.8,
           "title": "CV 官方复习 PPT 与 L16 纪要查漏",
@@ -5188,17 +4616,17 @@
           "subtasks": [
             {
               "id": "d12-cv-final2-s1",
-              "time": "12:30-13:10",
+              "time": "10:05-10:45",
               "text": "对照官方复习 PPT 标出遗漏的假设、图注和检测要点。"
             },
             {
               "id": "d12-cv-final2-s2",
-              "time": "13:10-13:55",
+              "time": "10:45-11:30",
               "text": "看 L16 纪要，遮住答案重算两道 BP 计算图。"
             },
             {
               "id": "d12-cv-final2-s3",
-              "time": "13:55-14:15",
+              "time": "11:30-11:50",
               "text": "用简答题复测，整理明早要看的红笔标记。"
             }
           ],
@@ -5206,96 +4634,127 @@
           "trap": ""
         },
         {
-          "id": "d08-cn-lkj",
-          "subject": "cn",
+          "id": "d04-os4",
+          "subject": "os",
           "slot": "afternoon",
-          "time": "14:25-16:30",
+          "time": "12:40-15:30",
           "buffer": "",
-          "hours": 2.1,
-          "title": "CN LKJ 核心英文百题精刷",
-          "detail": "限时读题，卡题查 PDF 的 162 处批注。",
+          "hours": 2.8,
+          "title": "OS Ch9–10（上）· 主存、虚存与浙大 66 题",
+          "detail": "读笔记，练习地址翻译、缺页和页面置换。",
           "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "CN LKJ100 直刷",
-              "kind": "exercise",
-              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/lkj100"
+              "label": "Obsidian OS Ch9",
+              "kind": "local",
+              "resourceId": "os-obs-9",
+              "previewable": true
             },
             {
-              "label": "LKJ100 批注解析PDF",
+              "label": "Obsidian OS Ch10",
               "kind": "local",
-              "resourceId": "cn-lkj100",
+              "resourceId": "os-obs-10",
+              "previewable": true
+            },
+            {
+              "label": "伍赛 Ch8 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-8",
               "previewable": false
+            },
+            {
+              "label": "伍赛 Ch9 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-9",
+              "previewable": false
+            },
+            {
+              "label": "OS Ch9 浙大 (32)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=zju"
+            },
+            {
+              "label": "OS Ch10 浙大 (34)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=zju"
             }
           ],
           "subtasks": [
             {
-              "id": "d08-cn-lkj-s1",
-              "time": "14:25-15:50",
-              "text": "限时做 LKJ 英文百题，标记含否定、单位和条件限制的题。"
+              "id": "d04-os4-s1",
+              "time": "12:40-13:25",
+              "text": "对照 Ch9 图解拆分页号和偏移，手算 TLB 命中与未命中的访存时间。"
             },
             {
-              "id": "d08-cn-lkj-s2",
-              "time": "15:50-16:30",
-              "text": "对照批注订正，重做犹豫题并补充术语表。"
+              "id": "d04-os4-s2",
+              "time": "13:25-14:05",
+              "text": "读 Ch10，画 FIFO、LRU 和 Clock 置换表。"
+            },
+            {
+              "id": "d04-os4-s3",
+              "time": "14:05-15:15",
+              "text": "做浙大 Ch9–10 共 66 题，圈出混淆概念。"
+            },
+            {
+              "id": "d04-os4-s4",
+              "time": "15:15-15:30",
+              "text": "重算错题，核对访存次数与缺页计数。"
             }
           ],
-          "check": "能翻译误读的关键词，独立排除干扰项。",
+          "check": "能完成一次多级地址翻译，并正确统计冷启动缺页。",
           "trap": ""
         },
         {
-          "id": "d12-toc-proof1",
-          "subject": "toc",
+          "id": "d09-os-mem408",
+          "subject": "os",
           "slot": "afternoon",
-          "time": "16:40-17:30",
+          "time": "15:40-17:40",
           "buffer": "",
-          "hours": 0.8,
-          "title": "TOC 原书证明默写 · 前四项",
-          "detail": "按定理条件、核心构造与结论默写证明提纲。",
-          "priority": "core",
+          "hours": 2.0,
+          "title": "OS 内存与虚存 · 408 高频题",
+          "detail": "精选 70–80 题，重点练页表、TLB、EAT 和页面置换。",
+          "priority": "must",
           "tier": "core",
           "tag": null,
           "actions": [
             {
-              "label": "证明自测卡 (18)",
+              "label": "OS Ch9 408 (99)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/toc-exercises/#/cards"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=9&bank=408"
             },
             {
-              "label": "Obsidian TOC Ch3",
-              "kind": "local",
-              "resourceId": "toc-obs-3",
-              "previewable": true
-            },
-            {
-              "label": "Obsidian TOC Ch4",
-              "kind": "local",
-              "resourceId": "toc-obs-4",
-              "previewable": true
+              "label": "OS Ch10 408 (67)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=10&bank=408"
             }
           ],
           "subtasks": [
             {
-              "id": "d12-toc-proof1-s1",
-              "time": "16:40-17:05",
-              "text": "写 Lemma 3.4.1 和强版 CFL 泵引理，核对 |vxy|≤n。"
+              "id": "d09-os-mem408-s1",
+              "time": "15:40-17:05",
+              "text": "限时做 70–80 道内存与虚存高频题，标记不确定的选项。"
             },
             {
-              "id": "d12-toc-proof1-s2",
+              "id": "d09-os-mem408-s2",
               "time": "17:05-17:30",
-              "text": "写多带↔单带模拟的时间界与无限制文法↔R.E. 的双向构造。"
+              "text": "手算多级页表与 EAT，重画易错置换序列。"
+            },
+            {
+              "id": "d09-os-mem408-s3",
+              "time": "17:30-17:40",
+              "text": "归纳错因，标出需要写入 A4 的条件。"
             }
           ],
-          "check": "四份提纲均能指出关键不等式或模拟关系。",
+          "check": "能从命中率推算 EAT，并按访问序列复核缺页次数。",
           "trap": ""
         },
         {
           "id": "d12-cv-ftp-check",
           "subject": "cv",
           "slot": "afternoon",
-          "time": "17:30-17:45",
+          "time": "17:45-18:00",
           "buffer": "",
           "hours": 0.3,
           "title": "CV 平时作业校内 FTP 提交回执终检",
@@ -5314,12 +4773,12 @@
           "subtasks": [
             {
               "id": "d12-cv-ftp-check-s1",
-              "time": "17:30-17:38",
+              "time": "17:45-17:53",
               "text": "按 FTP 规则核对 HW1–4 的文件名、大小和目录。"
             },
             {
               "id": "d12-cv-ftp-check-s2",
-              "time": "17:38-17:45",
+              "time": "17:53-18:00",
               "text": "核对上传时间并保存回执，缺件及时补传。"
             }
           ],
@@ -5330,9 +4789,9 @@
           "id": "d12-mg6",
           "subject": "mg",
           "slot": "evening",
-          "time": "18:45-22:15",
+          "time": "18:50-22:10",
           "buffer": "",
-          "hours": 3.5,
+          "hours": 3.3,
           "title": "毛概后 3 套真题与伏佳佳遮答案抽背",
           "detail": "按真题校正客观题，抽背主观题论点。",
           "priority": "must",
@@ -5361,12 +4820,12 @@
           "subtasks": [
             {
               "id": "d12-mg6-s1",
-              "time": "18:45-20:20",
+              "time": "18:50-20:25",
               "text": "限时做后 3 套真题客观题，主观题分问列提纲。"
             },
             {
               "id": "d12-mg6-s2",
-              "time": "20:20-21:10",
+              "time": "20:25-21:10",
               "text": "对照精校答案，把相近概念的差异写回笔记。"
             },
             {
@@ -5376,7 +4835,7 @@
             },
             {
               "id": "d12-mg6-s4",
-              "time": "21:55-22:15",
+              "time": "21:55-22:10",
               "text": "回测错题和漏掉的要点。"
             }
           ],
@@ -5387,7 +4846,7 @@
           "id": "d10-mg-rev",
           "subject": "mg",
           "slot": "evening",
-          "time": "22:20-22:55",
+          "time": "22:15-22:50",
           "buffer": "",
           "hours": 0.6,
           "title": "毛概阅卷规则与 26-27 海宁主观卷速览",
@@ -5436,17 +4895,17 @@
           "subtasks": [
             {
               "id": "d10-mg-rev-s1",
-              "time": "22:20-22:25",
+              "time": "22:15-22:20",
               "text": "听王晓梅 5 分钟讲评，圈出扣分项。"
             },
             {
               "id": "d10-mg-rev-s2",
-              "time": "22:25-22:40",
+              "time": "22:20-22:35",
               "text": "对照 A3 样卷练填试卷、答题卷左上角的任课老师、时段和教务原序号。"
             },
             {
               "id": "d10-mg-rev-s3",
-              "time": "22:40-22:55",
+              "time": "22:35-22:50",
               "text": "速览 26-27 海宁主观卷（#y2627aw-hn），试写新增辨析 25–26 题首句与母题 ②「两个务必 + 窑洞对与自我革命」分题提纲。"
             }
           ],
@@ -5623,14 +5082,77 @@
       "date": "2027-01-08",
       "weekday": "周五",
       "phase": "考试周决战",
-      "theme": "计算机视觉统考与毛概辨析、论述",
-      "alert": "13:30 到场。18:30–19:30 晚餐休整，22:45 结束。",
+      "theme": "TOC 归约、CV 统考、CN 与 OS 末课核对、毛概辨析与论述",
+      "alert": "13:30 到场候考，22:45 结束。午休 12:25–13:20，晚餐 18:30–19:30。",
       "tasks": [
+        {
+          "id": "d09-toc5",
+          "subject": "toc",
+          "slot": "morning",
+          "time": "06:25-08:45",
+          "buffer": "",
+          "hours": 2.3,
+          "title": "TOC Ch5 · 不可判定性、归约与顾实 Quiz 2",
+          "detail": "写停机问题的对角线论证，用 10 道 Quiz 检查归约方向。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Ch5 归约自测卡",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
+            {
+              "label": "Obsidian TOC Ch5",
+              "kind": "local",
+              "resourceId": "toc-obs-5",
+              "previewable": true
+            },
+            {
+              "label": "顾实 Ch5 精简课件",
+              "kind": "local",
+              "resourceId": "toc-trim-ch5",
+              "previewable": false
+            },
+            {
+              "label": "26-27 顾实 Quiz 2 (10题)",
+              "kind": "local",
+              "resourceId": "toc-gs-q2",
+              "previewable": false
+            },
+            {
+              "label": "郑乾 L15 归约分类 (回放 00:09:40-01:06:00)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87205&sub_id=2012639",
+              "ts": "回放 00:09:40-01:06:00"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d09-toc5-s1",
+              "time": "06:25-07:10",
+              "text": "读 Ch5，复述可识别与可判定的区别，写停机对角线证明。"
+            },
+            {
+              "id": "d09-toc5-s2",
+              "time": "07:10-07:55",
+              "text": "手写一份映射归约，补上非法编码和非停机情况。"
+            },
+            {
+              "id": "d09-toc5-s3",
+              "time": "07:55-08:45",
+              "text": "闭卷做顾实 Quiz 2 共 10 题，对照讲解修正方向。"
+            }
+          ],
+          "check": "能明确写出源问题、构造、双向等价和结论。",
+          "trap": ""
+        },
         {
           "id": "d13-cv-pre",
           "subject": "cv",
           "slot": "morning",
-          "time": "08:00-11:30",
+          "time": "08:55-12:25",
           "buffer": "",
           "hours": 3.5,
           "title": "CV 考前复盘 · 速查清单、红笔错题与 5 张图",
@@ -5661,22 +5183,22 @@
           "subtasks": [
             {
               "id": "d13-cv-pre-s1",
-              "time": "08:00-09:00",
+              "time": "08:55-09:55",
               "text": "扫速查清单，复述特征、几何、光流和网络的关键公式。"
             },
             {
               "id": "d13-cv-pre-s2",
-              "time": "09:00-09:50",
+              "time": "09:55-10:45",
               "text": "默画景深、FOV、双目、结构光和迭代 LK 五图。"
             },
             {
               "id": "d13-cv-pre-s3",
-              "time": "09:50-11:00",
+              "time": "10:45-11:55",
               "text": "重做红笔题，检查 BP 梯度、参数量和标定约束。"
             },
             {
               "id": "d13-cv-pre-s4",
-              "time": "11:00-11:30",
+              "time": "11:55-12:25",
               "text": "回顾简答漏点，收好证件、黑笔和直尺。"
             }
           ],
@@ -5709,6 +5231,77 @@
             }
           ],
           "check": "核对题号、图注和答卷信息后交卷。",
+          "trap": ""
+        },
+        {
+          "id": "d03-zy",
+          "subject": "cn",
+          "slot": "afternoon",
+          "time": "16:20-17:10",
+          "buffer": "",
+          "hours": 0.8,
+          "title": "CN 高艺 L16、三班实录与 OS L30 样题核对",
+          "detail": "查 12-30 三班收官实录，核对 OS 21 组样题的薄弱点。",
+          "priority": "core",
+          "tier": "core",
+          "tag": "末课核对",
+          "actions": [
+            {
+              "label": "高艺 CN L16 (回放 00:42:22-02:23:53)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87042&sub_id=2016350",
+              "ts": "回放 00:42:22-02:23:53"
+            },
+            {
+              "label": "韩劲松 12-30 L16 总复习 (回放 01:52:09-02:32:18)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=87579&sub_id=2016689",
+              "ts": "回放 01:52:09-02:32:18"
+            },
+            {
+              "label": "12-30 韩劲松及三班 L16 实录",
+              "kind": "local",
+              "resourceId": "cn-1230-recap",
+              "previewable": true
+            },
+            {
+              "label": "高艺 143页官方总复习 PDF",
+              "kind": "local",
+              "resourceId": "cn-gy-143p",
+              "previewable": false
+            },
+            {
+              "label": "12-29 高艺 L16 实录",
+              "kind": "local",
+              "resourceId": "cn-1229-gy",
+              "previewable": true
+            },
+            {
+              "label": "伍赛 OS L30 (回放 00:19:31-01:38:21)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86634&sub_id=2015940",
+              "ts": "回放 00:19:31-01:38:21"
+            },
+            {
+              "label": "12-29 伍赛 L30 精要",
+              "kind": "local",
+              "resourceId": "os-1229-l30",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-zy-s1",
+              "time": "16:20-16:45",
+              "text": "对照高艺 L16 和三班实录，核对 Reno、SDN 与英文术语。"
+            },
+            {
+              "id": "d03-zy-s2",
+              "time": "16:45-17:10",
+              "text": "扫伍赛 L30 的 21 组样题，标出不能独立作答的题型。"
+            }
+          ],
+          "check": "留下考纲差异与待补样题清单。",
           "trap": ""
         },
         {
@@ -5856,14 +5449,54 @@
       "date": "2027-01-09",
       "weekday": "周六",
       "phase": "考试周决战",
-      "theme": "毛概统考、TOC HW2 与证明、CN 回忆卷",
-      "alert": "13:30 到场。考后上传 HW2，17:15–18:30 晚餐休整。",
+      "theme": "CN 英文题与回忆卷、毛概统考、TOC HW2 与八项证明",
+      "alert": "13:30 到场候考，16:45 上传 HW2 并保存回执。午休 12:20–13:20，晚餐 18:10–19:00。",
       "tasks": [
+        {
+          "id": "d08-cn-lkj",
+          "subject": "cn",
+          "slot": "morning",
+          "time": "06:25-08:30",
+          "buffer": "",
+          "hours": 2.1,
+          "title": "CN LKJ 核心英文百题精刷",
+          "detail": "限时读题，卡题查 PDF 的 162 处批注。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "CN LKJ100 直刷",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/cn-exercises/#/zju-practice/lkj100"
+            },
+            {
+              "label": "LKJ100 批注解析PDF",
+              "kind": "local",
+              "resourceId": "cn-lkj100",
+              "previewable": false
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d08-cn-lkj-s1",
+              "time": "06:25-07:50",
+              "text": "限时做 LKJ 英文百题，标记含否定、单位和条件限制的题。"
+            },
+            {
+              "id": "d08-cn-lkj-s2",
+              "time": "07:50-08:30",
+              "text": "对照批注订正，重做犹豫题并补充术语表。"
+            }
+          ],
+          "check": "能翻译误读的关键词，独立排除干扰项。",
+          "trap": ""
+        },
         {
           "id": "d14-mg-pre",
           "subject": "mg",
           "slot": "morning",
-          "time": "08:00-11:45",
+          "time": "08:35-12:20",
           "buffer": "",
           "hours": 3.8,
           "title": "毛概考前速览 · 4 页目录、时间线与阅卷规则",
@@ -5906,22 +5539,22 @@
           "subtasks": [
             {
               "id": "d14-mg-pre-s1",
-              "time": "08:00-09:20",
+              "time": "08:35-09:55",
               "text": "按 4 页目录树回忆各章核心论点，补看打星题。"
             },
             {
               "id": "d14-mg-pre-s2",
-              "time": "09:20-10:30",
+              "time": "09:55-11:05",
               "text": "默写时间线，对照教材核查 10 个易错点。"
             },
             {
               "id": "d14-mg-pre-s3",
-              "time": "10:30-11:20",
+              "time": "11:05-11:55",
               "text": "抽查辨析与论述首句，按小问列出论据。"
             },
             {
               "id": "d14-mg-pre-s4",
-              "time": "11:20-11:45",
+              "time": "11:55-12:20",
               "text": "复述双写规则，核实教务原序号和证件。"
             }
           ],
@@ -5992,10 +5625,56 @@
           "trap": ""
         },
         {
+          "id": "d12-toc-proof1",
+          "subject": "toc",
+          "slot": "afternoon",
+          "time": "17:20-18:10",
+          "buffer": "",
+          "hours": 0.8,
+          "title": "TOC 原书证明默写 · 前四项",
+          "detail": "按定理条件、核心构造与结论默写证明提纲。",
+          "priority": "core",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "证明自测卡 (18)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/toc-exercises/#/cards"
+            },
+            {
+              "label": "Obsidian TOC Ch3",
+              "kind": "local",
+              "resourceId": "toc-obs-3",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian TOC Ch4",
+              "kind": "local",
+              "resourceId": "toc-obs-4",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d12-toc-proof1-s1",
+              "time": "17:20-17:45",
+              "text": "写 Lemma 3.4.1 和强版 CFL 泵引理，核对 |vxy|≤n。"
+            },
+            {
+              "id": "d12-toc-proof1-s2",
+              "time": "17:45-18:10",
+              "text": "写多带↔单带模拟的时间界与无限制文法↔R.E. 的双向构造。"
+            }
+          ],
+          "check": "四份提纲均能指出关键不等式或模拟关系。",
+          "trap": ""
+        },
+        {
           "id": "d14-cn-sprint1",
           "subject": "cn",
           "slot": "evening",
-          "time": "18:30-22:00",
+          "time": "19:00-22:30",
           "buffer": "",
           "hours": 3.5,
           "title": "CN 4.5 · 25-26 与 24-25 回忆卷手算",
@@ -6041,17 +5720,17 @@
           "subtasks": [
             {
               "id": "d14-cn-sprint1-s1",
-              "time": "18:30-20:10",
+              "time": "19:00-20:40",
               "text": "手算两卷网络层与传输层大题，保留单位和计算步骤。"
             },
             {
               "id": "d14-cn-sprint1-s2",
-              "time": "20:10-21:00",
+              "time": "20:40-21:30",
               "text": "复核信道上限、Reno、RTT 权重、未满窗和 IPv4 单位。"
             },
             {
               "id": "d14-cn-sprint1-s3",
-              "time": "21:00-22:00",
+              "time": "21:30-22:30",
               "text": "对照解析重做错题，补记英文限定词和先签后加密顺序。"
             }
           ],
@@ -6062,7 +5741,7 @@
           "id": "d14-toc-proof2",
           "subject": "toc",
           "slot": "evening",
-          "time": "22:10-22:55",
+          "time": "22:35-23:20",
           "buffer": "",
           "hours": 0.8,
           "title": "TOC 后四项证明与 Ch5 两道归约",
@@ -6091,12 +5770,12 @@
           "subtasks": [
             {
               "id": "d14-toc-proof2-s1",
-              "time": "22:10-22:30",
+              "time": "22:35-22:55",
               "text": "写 Thm 5.7.2、5.7.4 的条件与结论，复述停机对角线、NTM BFS 和 Rice 通用证法。"
             },
             {
               "id": "d14-toc-proof2-s2",
-              "time": "22:30-22:55",
+              "time": "22:55-23:20",
               "text": "手写两道 Ch5 高频归约，核对构造、双向等价和非法编码。"
             }
           ],
@@ -6194,14 +5873,132 @@
       "date": "2027-01-10",
       "weekday": "周日",
       "phase": "考试周决战",
-      "theme": "CN 真题、计算与术语，TOC 封闭性和语言分类",
-      "alert": "17:00–18:30 晚餐休整，22:45 结束，备好明日考试证件。",
+      "theme": "OS 磁盘与文件系统、CN 真题与计算、TOC 封闭性和语言分类",
+      "alert": "22:30 结束，备好明日考试证件。午休 12:30–13:25，晚餐 17:05–18:15。",
       "tasks": [
+        {
+          "id": "d05-os5",
+          "subject": "os",
+          "slot": "morning",
+          "time": "06:30-08:50",
+          "buffer": "",
+          "hours": 2.3,
+          "title": "OS Ch11–15 · 磁盘、I/O 与文件系统",
+          "detail": "精读笔记与课件图示，做浙大 Ch11–15 共 54 题。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "Obsidian OS Ch11",
+              "kind": "local",
+              "resourceId": "os-obs-11",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch12",
+              "kind": "local",
+              "resourceId": "os-obs-12",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch13",
+              "kind": "local",
+              "resourceId": "os-obs-13",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch14",
+              "kind": "local",
+              "resourceId": "os-obs-14",
+              "previewable": true
+            },
+            {
+              "label": "Obsidian OS Ch15",
+              "kind": "local",
+              "resourceId": "os-obs-15",
+              "previewable": true
+            },
+            {
+              "label": "伍赛 Ch10 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-10",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch11 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-11",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch12 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-12",
+              "previewable": false
+            },
+            {
+              "label": "伍赛 Ch13 精简 PDF",
+              "kind": "local",
+              "resourceId": "os-trim-13",
+              "previewable": false
+            },
+            {
+              "label": "OS Ch11 浙大 (11)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=zju"
+            },
+            {
+              "label": "OS Ch12 浙大 (4)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=zju"
+            },
+            {
+              "label": "OS Ch13 浙大 (12)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=zju"
+            },
+            {
+              "label": "OS Ch14 浙大 (21)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=zju"
+            },
+            {
+              "label": "OS Ch15 浙大 (6)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=15&bank=zju"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d05-os5-s1",
+              "time": "06:30-07:05",
+              "text": "画磁盘调度路径，比较 SCAN、LOOK 和循环变体。"
+            },
+            {
+              "id": "d05-os5-s2",
+              "time": "07:05-07:45",
+              "text": "对照笔记梳理 I/O、目录与 inode 索引，手算访盘次数。"
+            },
+            {
+              "id": "d05-os5-s3",
+              "time": "07:45-08:35",
+              "text": "做浙大 54 题，标出 RAID、FAT 与文件索引错项。"
+            },
+            {
+              "id": "d05-os5-s4",
+              "time": "08:35-08:50",
+              "text": "复算出错的块数和容量单位。"
+            }
+          ],
+          "check": "能算磁头移动距离、文件容量和访问次数。",
+          "trap": ""
+        },
         {
           "id": "d15-cn-mock",
           "subject": "cn",
           "slot": "morning",
-          "time": "08:00-11:30",
+          "time": "09:00-12:30",
           "buffer": "",
           "hours": 3.5,
           "title": "CN 历年精选、本班 HW 错题与 40 题英文仿真",
@@ -6240,22 +6037,22 @@
           "subtasks": [
             {
               "id": "d15-cn-mock-s1",
-              "time": "08:00-09:15",
+              "time": "09:00-10:15",
               "text": "选做两年回忆卷大题，写全公式与单位。"
             },
             {
               "id": "d15-cn-mock-s2",
-              "time": "09:15-10:00",
+              "time": "10:15-11:00",
               "text": "重做本班 HW 错题，核对中间值。"
             },
             {
               "id": "d15-cn-mock-s3",
-              "time": "10:00-11:00",
+              "time": "11:00-12:00",
               "text": "限时完成一套 40 题英文仿真。"
             },
             {
               "id": "d15-cn-mock-s4",
-              "time": "11:00-11:30",
+              "time": "12:00-12:30",
               "text": "批改并记录误读的术语和失分步骤。"
             }
           ],
@@ -6266,9 +6063,9 @@
           "id": "d15-cn-calc",
           "subject": "cn",
           "slot": "afternoon",
-          "time": "13:00-17:00",
+          "time": "13:25-17:05",
           "buffer": "",
-          "hours": 4.0,
+          "hours": 3.7,
           "title": "CN 30 分计算大题 · 五类手算与全站错题清零",
           "detail": "每类选代表题，补查 SDN 和安全流程。",
           "priority": "must",
@@ -6307,22 +6104,22 @@
           "subtasks": [
             {
               "id": "d15-cn-calc-s1",
-              "time": "13:00-14:00",
+              "time": "13:25-14:20",
               "text": "手算信道容量和链路窗口效率，核对速率单位与往返时延。"
             },
             {
               "id": "d15-cn-calc-s2",
-              "time": "14:00-15:30",
+              "time": "14:20-15:50",
               "text": "做 CIDR 与分片、TCP 窗口与 RTT、应用层时延三类代表题。"
             },
             {
               "id": "d15-cn-calc-s3",
-              "time": "15:30-16:30",
+              "time": "15:50-16:40",
               "text": "按错题本分类重做，记录每类错因。"
             },
             {
               "id": "d15-cn-calc-s4",
-              "time": "16:30-17:00",
+              "time": "16:40-17:05",
               "text": "画 SDN 控制与数据平面，复述先签后加密和接收端验证顺序。"
             }
           ],
@@ -6333,7 +6130,7 @@
           "id": "d15-cn-wrap",
           "subject": "cn",
           "slot": "evening",
-          "time": "18:30-20:30",
+          "time": "18:15-20:15",
           "buffer": "",
           "hours": 2.0,
           "title": "CN 14 页突击与中英术语、端口速记",
@@ -6358,17 +6155,17 @@
           "subtasks": [
             {
               "id": "d15-cn-wrap-s1",
-              "time": "18:30-19:30",
+              "time": "18:15-19:15",
               "text": "按 14 页提纲复述各层重点，标注容易混淆的条件。"
             },
             {
               "id": "d15-cn-wrap-s2",
-              "time": "19:30-20:10",
+              "time": "19:15-19:55",
               "text": "中英互译专业词，默填协议与端口表。"
             },
             {
               "id": "d15-cn-wrap-s3",
-              "time": "20:10-20:30",
+              "time": "19:55-20:15",
               "text": "回查漏项，整理明早复习清单。"
             }
           ],
@@ -6379,7 +6176,7 @@
           "id": "d15-toc-warm",
           "subject": "toc",
           "slot": "evening",
-          "time": "20:45-22:45",
+          "time": "20:30-22:30",
           "buffer": "",
           "hours": 2.0,
           "title": "TOC 封闭性 3/5/4、语言分类与 25-26 A 卷",
@@ -6426,17 +6223,17 @@
           "subtasks": [
             {
               "id": "d15-toc-warm-s1",
-              "time": "20:45-21:10",
+              "time": "20:30-20:55",
               "text": "默填 CFL、Recursive、R.E. 对五种运算的封闭性。"
             },
             {
               "id": "d15-toc-warm-s2",
-              "time": "21:10-22:00",
+              "time": "20:55-21:45",
               "text": "限时做语言分类 40 题，标出需要反例的判断。"
             },
             {
               "id": "d15-toc-warm-s3",
-              "time": "22:00-22:45",
+              "time": "21:45-22:30",
               "text": "试做 25-26 A 卷前半，圈出明日需查官解的题。"
             }
           ],
@@ -6484,42 +6281,57 @@
           "order": 1
         },
         {
-          "id": "d10-py5",
-          "subject": "py",
+          "id": "d10-os45-408",
+          "subject": "os",
           "slot": "evening",
           "time": "选刷",
           "buffer": "",
-          "hours": 2.0,
-          "title": "Python 120 分钟全真限时模拟",
-          "detail": "按正式机考时长连续完成理论与实验。",
+          "hours": 3.0,
+          "title": "OS 磁盘与文件系统 · 408 选刷",
+          "detail": "按需要加练磁盘调度、I/O 和 inode 计算。",
           "priority": "flex",
           "tier": "extra",
-          "tag": "选刷",
+          "tag": "408 选刷",
           "actions": [
             {
-              "label": "理论 70 分仿真",
+              "label": "OS Ch11 408 (40)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/exam/theory"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=11&bank=408"
             },
             {
-              "label": "实验 50 分钟仿真",
+              "label": "OS Ch12 408 (75)",
               "kind": "exercise",
-              "url": "https://dou307.github.io/py-exercises/#/exam/lab"
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
+            },
+            {
+              "label": "OS Ch13 408 (46)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=13&bank=408"
+            },
+            {
+              "label": "OS Ch14 408 (65)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
             }
           ],
           "subtasks": [
             {
-              "id": "d10-py5-s1",
+              "id": "d10-os45-408-s1",
               "time": "",
-              "text": "理论限时 70 分钟，检查选择和填空的保存状态。"
+              "text": "选做调度和 I/O 题，画图核对移动方向。"
             },
             {
-              "id": "d10-py5-s2",
+              "id": "d10-os45-408-s2",
               "time": "",
-              "text": "接续 50 分钟实验，逐题运行样例并提交，记录失败用例。"
+              "text": "按块大小重算 inode 容量与访盘次数。"
+            },
+            {
+              "id": "d10-os45-408-s3",
+              "time": "",
+              "text": "用同类题复测错因。"
             }
           ],
-          "check": "两段均按时提交并留存错题记录。",
+          "check": "能独立核对磁盘路径和索引块数量。",
           "trap": "",
           "order": 2
         }
@@ -6529,9 +6341,59 @@
       "date": "2027-01-11",
       "weekday": "周一",
       "phase": "考试周决战",
-      "theme": "计算机网络统考、TOC 真题与 Python 理论和编程",
-      "alert": "10:15 到场。22:40 结束复习，23:00 熄灯，明早 08:00 考 TOC。",
+      "theme": "Python 阶段测与真题、CN 统考、TOC 模考与证明",
+      "alert": "10:15 到场，22:40 结束复习，23:00 熄灯，明早 08:00 考 TOC。午休 12:40–13:30，晚餐 17:55–19:00。",
       "tasks": [
+        {
+          "id": "d03-py2",
+          "subject": "py",
+          "slot": "morning",
+          "time": "06:20-07:50",
+          "buffer": "",
+          "hours": 1.5,
+          "title": "Python 沈睿阶段测四 · 42 道理论与 5 道实验",
+          "detail": "限时做理论题，逐题检查实验思路，重跑失分代码。",
+          "priority": "must",
+          "tier": "core",
+          "tag": null,
+          "actions": [
+            {
+              "label": "阶段测四·理论 42题",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/source/cc98_sr_s4_theory"
+            },
+            {
+              "label": "阶段测四·实验 5题",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/source/cc98_exp_sr_s4"
+            },
+            {
+              "label": "沈睿 L16 阶段测四讲评 (回放 00:56:29-01:30:40)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86924&sub_id=2016128",
+              "ts": "回放 00:56:29-01:30:40"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d03-py2-s1",
+              "time": "06:20-07:00",
+              "text": "独立作答 42 道理论题，标出输出判断和易混方法。"
+            },
+            {
+              "id": "d03-py2-s2",
+              "time": "07:00-07:35",
+              "text": "过 5 道实验题的输入输出与算法，优先重写失败代码。"
+            },
+            {
+              "id": "d03-py2-s3",
+              "time": "07:35-07:50",
+              "text": "对照讲评复测边界，补充错题记录。"
+            }
+          ],
+          "check": "能解释理论错项，实验错误都有复现输入。",
+          "trap": ""
+        },
         {
           "id": "d16-cn-pre",
           "subject": "cn",
@@ -6870,6 +6732,98 @@
           "check": "能说出最易错的 Python 语义和 OS 判断条件。",
           "trap": "",
           "order": 1
+        },
+        {
+          "id": "d10-py5",
+          "subject": "py",
+          "slot": "evening",
+          "time": "选刷",
+          "buffer": "",
+          "hours": 2.0,
+          "title": "Python 120 分钟全真限时模拟",
+          "detail": "按正式机考时长连续完成理论与实验。",
+          "priority": "flex",
+          "tier": "extra",
+          "tag": "选刷",
+          "actions": [
+            {
+              "label": "理论 70 分仿真",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/exam/theory"
+            },
+            {
+              "label": "实验 50 分钟仿真",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/py-exercises/#/exam/lab"
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d10-py5-s1",
+              "time": "",
+              "text": "理论限时 70 分钟，检查选择和填空的保存状态。"
+            },
+            {
+              "id": "d10-py5-s2",
+              "time": "",
+              "text": "接续 50 分钟实验，逐题运行样例并提交，记录失败用例。"
+            }
+          ],
+          "check": "两段均按时提交并留存错题记录。",
+          "trap": "",
+          "order": 2
+        },
+        {
+          "id": "d06-os6",
+          "subject": "os",
+          "slot": "evening",
+          "time": "选刷",
+          "buffer": "",
+          "hours": 2.0,
+          "title": "OS Ch12、14、15 补充题",
+          "detail": "按薄弱点选做 I/O、文件实现与文件系统题。",
+          "priority": "flex",
+          "tier": "extra",
+          "tag": "选刷",
+          "actions": [
+            {
+              "label": "Obsidian OS Ch14",
+              "kind": "local",
+              "resourceId": "os-obs-14",
+              "previewable": true
+            },
+            {
+              "label": "OS Ch14 408 (65)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=14&bank=408"
+            },
+            {
+              "label": "OS Ch12 408 (75)",
+              "kind": "exercise",
+              "url": "https://dou307.github.io/os-exercises/#/queue?mode=chapter&ch=12&bank=408"
+            },
+            {
+              "label": "Obsidian OS Ch15",
+              "kind": "local",
+              "resourceId": "os-obs-15",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d06-os6-s1",
+              "time": "",
+              "text": "从 Ch12、14、15 选一道概念题和代表性计算题。"
+            },
+            {
+              "id": "d06-os6-s2",
+              "time": "",
+              "text": "画出文件块索引路径，核对每次读写开销并订正。"
+            }
+          ],
+          "check": "能说明索引层数与 I/O 次数的关系。",
+          "trap": "",
+          "order": 3
         }
       ]
     },
@@ -6877,8 +6831,8 @@
       "date": "2027-01-12",
       "weekday": "周二",
       "phase": "考试周决战",
-      "theme": "玉泉计算理论统考、紫金港 Python 机考与 OS 真题",
-      "alert": "07:45 到场。转场后午休 40 分钟，14:10 停学，15:10 东门入场。",
+      "theme": "玉泉 TOC 统考、紫金港 Python 机考、OS 末课与整卷模考",
+      "alert": "07:45 到场，11:40–12:30 闭眼午休，14:40 停学，15:10 东门入场。转场后休整 12:30–13:20，晚餐 17:40–18:35。",
       "tasks": [
         {
           "id": "d17-toc-pre",
@@ -6960,7 +6914,7 @@
           "time": "10:15-12:30",
           "buffer": "",
           "hours": 2.3,
-          "title": "🚌 玉泉 → 紫金港转场、午餐与 40 分钟强制午休",
+          "title": "🚌 玉泉 → 紫金港转场、午餐与 50 分钟强制午休",
           "detail": "到紫金港后吃午饭、补水，设好午休闹钟。",
           "priority": "must",
           "tier": "core",
@@ -6974,27 +6928,27 @@
             },
             {
               "id": "d17-transfer-s2",
-              "time": "10:55-11:50",
+              "time": "10:55-11:40",
               "text": "吃午餐、补水，准备实体证件。"
             },
             {
               "id": "d17-transfer-s3",
-              "time": "11:50-12:30",
-              "text": "设闹钟，闭眼午休 40 分钟。"
+              "time": "11:40-12:30",
+              "text": "设闹钟，闭眼午休 50 分钟。"
             }
           ],
-          "check": "确认机考入口，完成午餐与 40 分钟午休。",
+          "check": "确认机考入口，完成午餐与 50 分钟午休。",
           "trap": ""
         },
         {
           "id": "d17-py-pre",
           "subject": "py",
           "slot": "afternoon",
-          "time": "12:50-14:10",
+          "time": "13:20-14:40",
           "buffer": "",
           "hours": 1.3,
           "title": "Python 考前 80 分钟 · 错题、模板与上机须知",
-          "detail": "做一道短编程题热手，14:10 停学休息，15:10 东门入场。",
+          "detail": "做一道短编程题热手，14:40 停学休息，15:10 东门入场。",
           "priority": "must",
           "tier": "core",
           "tag": null,
@@ -7032,23 +6986,23 @@
           "subtasks": [
             {
               "id": "d17-py-pre-s1",
-              "time": "12:50-13:10",
+              "time": "13:20-13:40",
               "text": "查错题，复述字符串不可变、原地方法返回值、可变默认参数和文件模式四类易错点。"
             },
             {
               "id": "d17-py-pre-s2",
-              "time": "13:10-13:30",
+              "time": "13:40-14:00",
               "text": "默写求和过滤、字符串清洗、字典计数和多键排序模板。"
             },
             {
               "id": "d17-py-pre-s3",
-              "time": "13:30-13:55",
+              "time": "14:00-14:25",
               "text": "写一道短编程题，验证样例和边界输入。"
             },
             {
               "id": "d17-py-pre-s4",
-              "time": "13:55-14:10",
-              "text": "核对 OMS 须知、实体证件和入口，14:10 停学休息。"
+              "time": "14:25-14:40",
+              "text": "核对 OMS 须知、实体证件和入口，14:40 停学休息。"
             }
           ],
           "check": "短题通过样例，能复述 OMS 保存、切换和提交步骤。",
@@ -7080,6 +7034,53 @@
             }
           ],
           "check": "理论已保存，实验每题均核对提交状态。",
+          "trap": ""
+        },
+        {
+          "id": "d09-os9",
+          "subject": "os",
+          "slot": "evening",
+          "time": "18:35-19:20",
+          "buffer": "",
+          "hours": 0.8,
+          "title": "OS 伍赛 01-04 L31 复习课与 A4 补充清单",
+          "detail": "按 L30 薄弱点定位末课回放，记录新增例题与公式。",
+          "priority": "core",
+          "tier": "core",
+          "tag": "末课核对",
+          "actions": [
+            {
+              "label": "伍赛 L31 最后复习课 (01-04回放)",
+              "kind": "zhiyun",
+              "url": "https://classroom.zju.edu.cn/livingroom?course_id=86634&sub_id=2017754",
+              "ts": "01-04回放"
+            },
+            {
+              "label": "12-29 伍赛 L30 精要",
+              "kind": "local",
+              "resourceId": "os-1229-l30",
+              "previewable": true
+            },
+            {
+              "label": "OS PPT 索引与A4蓝图",
+              "kind": "local",
+              "resourceId": "os-slides-trim-idx",
+              "previewable": true
+            }
+          ],
+          "subtasks": [
+            {
+              "id": "d09-os9-s1",
+              "time": "18:35-19:05",
+              "text": "定位 L31 与薄弱题相关的片段，核对考查范围。"
+            },
+            {
+              "id": "d09-os9-s2",
+              "time": "19:05-19:20",
+              "text": "将公式、适用条件与例题按 A4 六面归类。"
+            }
+          ],
+          "check": "每条补充内容都有 A4 对应页和来源。",
           "trap": ""
         },
         {
@@ -7140,7 +7141,7 @@
       "weekday": "周三",
       "phase": "OS 5.0 专属收官",
       "theme": "OS 五类大题、浙大错题与三张双面 A4 初稿",
-      "alert": "17:35–18:45 晚餐，晚间按六面分配复习材料。",
+      "alert": "晚间按六面分配复习材料，完成 A4 初稿。午休 11:45–13:00，晚餐 17:35–18:45。",
       "tasks": [
         {
           "id": "d18-os-big5",
@@ -7374,7 +7375,7 @@
       "weekday": "周四",
       "phase": "OS 5.0 专属收官",
       "theme": "OS 三张双面 A4 定稿、打印与限时模考",
-      "alert": "12:30 打印，22:45 结束，23:00 熄灯。",
+      "alert": "12:30 打印，22:45 结束，23:00 熄灯。午休 11:30–12:30，晚餐 17:30–19:00。",
       "tasks": [
         {
           "id": "d19-os-a4",
@@ -7608,7 +7609,7 @@
       "weekday": "周五",
       "phase": "OS 5.0 专属收官",
       "theme": "操作系统统考与 CN Project 交付清单",
-      "alert": "10:15 到场，带齐三张双面 A4。CN Project 于 01-17 23:59 截止。",
+      "alert": "10:15 到场，带齐三张双面 A4。CN Project 于 01-17 23:59 截止。午休 12:40–13:40，晚餐 18:00–19:00。",
       "tasks": [
         {
           "id": "d20-os-pre",
@@ -7727,8 +7728,8 @@
     "extraTasks": 20,
     "subjectHours": {
       "cv": 35.9,
-      "mg": 25.9,
-      "cn": 57.2,
+      "mg": 25.7,
+      "cn": 56.2,
       "toc": 27.7,
       "py": 17.0,
       "os": 62.0,
@@ -7736,8 +7737,8 @@
     },
     "coreSubjectHours": {
       "cv": 35.9,
-      "mg": 25.9,
-      "cn": 50.7,
+      "mg": 25.7,
+      "cn": 49.7,
       "toc": 25.7,
       "py": 10.1,
       "os": 50.0,
@@ -7752,8 +7753,8 @@
       "os": 12.0,
       "ldsdt": 0.0
     },
-    "totalHours": 240.0,
-    "coreHours": 212.6,
+    "totalHours": 238.8,
+    "coreHours": 211.4,
     "extraHours": 27.4
   }
 }
